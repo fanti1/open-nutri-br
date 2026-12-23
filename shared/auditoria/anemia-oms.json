@@ -1,7 +1,7 @@
 {
   "slug": "anemia-oms",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Cortes de gravidade (Tabela 3) e ajustes da hemoglobina pela altitude da residência (Tabela 4) e pelo tabagismo (Tabela 5) conferidos na diretriz da OMS de 2024, que substitui a de 2011.",
   "formula": "Sem anemia / leve / moderada a partir de (g/dL): 6–23 meses 10,5 / 9,5 / 7,0 · 24–59 meses 11,0 / 10,0 / 7,0 · 5–11 anos 11,5 / 11,0 / 8,0 · 12–14 anos 12,0 / 11,0 / 8,0 · mulheres ≥ 15 anos 12,0 / 11,0 / 8,0 · homens ≥ 15 anos 13,0 / 11,0 / 8,0 · gestantes no 1º e 3º trimestres 11,0 / 10,0 / 7,0 · no 2º trimestre 10,5 / 9,5 / 7,0; abaixo do último, grave. Antes de classificar, desconta-se da hemoglobina o ajuste da altitude (0,4 a 3,3 g/dL, de 500 a 4.999 m) e do tabagismo (0,3 a 0,6 g/dL), quando informados.",
   "sources": [

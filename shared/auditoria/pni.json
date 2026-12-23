@@ -1,8 +1,8 @@
 {
   "slug": "pni",
-  "status": "pendente",
-  "verified_at": "2026-09-24",
-  "summary": "Fórmula conferida só em reproduções, que divergem no coeficiente da transferrina (0,20 em duas, 0,22 em uma); o artigo original não é aberto. As faixas de risco usadas antes (< 30, 30–59, ≥ 60) não tinham fonte e foram retiradas.",
+  "status": "conferido_com_ressalvas",
+  "verified_at": "2026-12-23",
+  "summary": "Fórmula conferida em quatro reproduções concordantes (transferrina 0,20); só uma usa 0,22. O artigo original não é aberto. Sem classificação de risco.",
   "formula": "PNI (%) = 158 − 16,6 × albumina (g/dL) − 0,78 × prega tricipital (mm) − 0,20 × transferrina (mg/dL) − 5,8 × hipersensibilidade cutânea tardia (0 anérgico, 1 induração < 5 mm, 2 ≥ 5 mm). Sem classificação.",
   "sources": [
     {
@@ -24,11 +24,38 @@
       "pmid": "40615648",
       "evidence": "reproducao",
       "checked": "Mesma fórmula, mas com 0,22 × transferrina; hipersensibilidade pontuada de 0 a 2."
+    },
+    {
+      "citation": "Xue W, Tan P, Xu H, Yang L. Impact of the preoperative prognostic nutritional index on survival outcomes in upper tract urothelial carcinomas. Cancer Med. 2019;8(6):2971-8.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6558464/",
+      "pmid": "31070304",
+      "evidence": "reproducao",
+      "checked": "Fórmula de Buzby com 0,20 × transferrina."
+    },
+    {
+      "citation": "Zhao P, Wu Z, Wang Z, Wu C. Prognostic role of the prognostic nutritional index in patients with pancreatic cancer who underwent curative resection without preoperative neoadjuvant treatment. Front Surg. 2022;9:992641.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9500291/",
+      "pmid": "36157419",
+      "evidence": "reproducao",
+      "checked": "Fórmula de Buzby com 0,20 × transferrina."
+    },
+    {
+      "citation": "Dowd PS, Kelleher J, Walker BE, Guillou PJ. Nutrition and cellular immunity in hospital patients. Br J Nutr. 1986;55:515-27.",
+      "url": "https://doi.org/10.1079/BJN19860059",
+      "evidence": "reproducao",
+      "checked": "Variante sem o teste cutâneo: 150 − 1,66 × albumina (g/L) − 0,78 × prega − 20 × transferrina (g/L), ou seja, os mesmos 16,6 e 0,20 em g/dL e mg/dL."
+    },
+    {
+      "citation": "Mullen JL, Buzby GP, Matthews DC, Smale BF. Reduction of operative morbidity and mortality by combined preoperative and postoperative nutritional support. Ann Surg. 1980;192(5):604-13.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6776917/",
+      "pmid": "6776917",
+      "evidence": "resumo",
+      "checked": "Os autores do índice chamam de alto risco o PNI ≥ 50%."
     }
   ],
   "notes": [
-    "O coeficiente da transferrina precisa ser conferido no artigo original: o app usa 0,20, como na maioria das reproduções.",
-    "Uma calculadora on-line (ScyMed MediCalc) usa faixas < 40% baixo, 40–49% moderado e > 50% alto risco e pontua a hipersensibilidade como anérgico = 1, reativo = 2 — diferente da pontuação 0–2 das reproduções em artigos. Nenhuma das faixas foi adotada sem o artigo original."
+    "O coeficiente da transferrina é 0,20 em todas as reproduções lidas, menos uma (0,22). O artigo original segue sem leitura.",
+    "O app não classifica o resultado: os autores usaram ≥ 50% como alto risco em um estudo cirúrgico, e outras publicações usam 40% e 60%. Não há faixa única conferida."
   ],
   "changes": [
     {

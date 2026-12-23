@@ -1,21 +1,41 @@
 {
   "slug": "perda-de-peso",
-  "status": "pendente",
-  "verified_at": "2026-09-24",
-  "summary": "O cálculo do percentual é aritmético, mas a tabela de significância de Blackburn (1977) não pôde ser conferida na fonte original.",
-  "formula": "% perda = (peso habitual − peso atual) / peso habitual × 100. Cortes usados (Blackburn, 1977): até 7 dias 1% significativa / 2% grave; até 1 mês 5%; até 3 meses 7,5%; até 6 meses 10%.",
+  "status": "conferido_com_ressalvas",
+  "verified_at": "2026-12-23",
+  "summary": "Tabela de Blackburn (1977) conferida em duas reproduções concordantes; o artigo original não é aberto.",
+  "formula": "% perda = (peso habitual − peso atual) / peso habitual × 100. Significativa / grave: até 7 dias 1–2% / > 2%; até 1 mês 5% / > 5%; até 3 meses 7,5% / > 7,5%; até 6 meses 10% / > 10%; mais de 6 meses 10–20% / > 20%.",
   "sources": [
     {
       "citation": "Blackburn GL, Bistrian BR, Maini BS et al. Nutritional and metabolic assessment of the hospitalized patient. JPEN. 1977;1(1):11-22.",
       "url": "https://doi.org/10.1177/014860717700100101",
       "evidence": "nao_acessado",
       "checked": "Tabela de perda de peso significativa × grave; artigo não acessível em versão aberta."
+    },
+    {
+      "citation": "Platek ME, Reid ME, Wilding GE et al. Pretreatment nutritional status and locoregional failure of patients with head and neck cancer undergoing definitive concurrent chemoradiation therapy. Head Neck. 2011;33(11):1561-8.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403643/",
+      "pmid": "21990220",
+      "evidence": "reproducao",
+      "checked": "Tabela 1 (cita Blackburn 1977 e Fogt 1995): 1 semana 1–2 / > 2%; 1 mês 5 / > 5%; 3 meses 7,5 / > 7,5%; 6 meses 10 / > 10%; tempo ilimitado 10–20 / > 20%."
+    },
+    {
+      "citation": "Academy of Nutrition and Dietetics. Determining severity of unintended weight loss (critérios AND/ASPEN, 2012).",
+      "url": "https://andeal.org/files/Docs/ON%20Determining%20severity%20of%20UWL_07032013.pdf",
+      "evidence": "documento_oficial",
+      "checked": "Mesmos cortes, com o valor exato como perda moderada e \"acima de\" como grave; em 1 ano, 20% / > 20%."
     }
   ],
   "notes": [
-    "No valor exato do corte único (5%, 7,5% ou 10%) o app classifica como perda grave; em várias reproduções o valor exato é perda significativa e só acima dele é grave. Aguarda conferência na fonte."
+    "Um período entre duas janelas usa a janela seguinte (ex.: 10 dias usa a de 1 mês), porque a tabela só dá os marcos de 1 semana, 1, 3 e 6 meses.",
+    "O consenso GLIM usa outra escala (5–10% em 6 meses é moderada; > 10% é grave). Para o diagnóstico de desnutrição, veja a calculadora GLIM."
   ],
-  "changes": [],
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "version": "v2",
+      "text": "Perda grave só acima do corte (2%, 5%, 7,5% ou 10%); no valor exato é significativa. Acima de 6 meses, grave passa a ser mais de 20% (antes, 10%)."
+    }
+  ],
   "example": {
     "spec_case": 0,
     "calculation": "(100 − 99,5) ÷ 100 × 100 = 0,5% em 7 dias. Menor que 1% → sem perda significativa."

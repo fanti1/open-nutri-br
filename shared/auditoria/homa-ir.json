@@ -1,8 +1,8 @@
 {
   "slug": "homa-ir",
-  "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
-  "summary": "Corte brasileiro de 2,71 conferido (BRAMS); a constante 405 é a conversão de 22,5 (glicose em mmol/L) para mg/dL, e o 22,5 de Matthews (1985) não foi conferido no texto original.",
+  "status": "conferido",
+  "verified_at": "2026-12-23",
+  "summary": "Constante 22,5 conferida no artigo original (Matthews, 1985) e corte brasileiro de 2,71 no texto do BRAMS.",
   "formula": "HOMA-IR = glicemia de jejum (mg/dL) × insulina de jejum (µUI/mL) ÷ 405. Resistência à insulina se > 2,71.",
   "sources": [
     {
@@ -21,13 +21,22 @@
     },
     {
       "citation": "Matthews DR, Hosker JP, Rudenski AS et al. Homeostasis model assessment: insulin resistance and beta-cell function from fasting plasma glucose and insulin concentrations in man. Diabetologia. 1985;28(7):412-9.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/3899825/",
+      "url": "https://doi.org/10.1007/BF00280883",
       "pmid": "3899825",
+      "evidence": "texto_completo",
+      "checked": "Resistência = insulina ÷ (22,5 × e^(−ln glicose)), o mesmo que glicose (mmol/L) × insulina ÷ 22,5; aproximação do modelo. Com 1 mmol/L = 18 mg/dL, 22,5 × 18 = 405."
+    },
+    {
+      "citation": "Schrank Y, Fontes R, Perozo AFDF et al. Proposal for fasting insulin and HOMA-IR reference intervals based on an extensive Brazilian laboratory database. Arch Endocrinol Metab. 2024;68:e230483.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11554367/",
+      "pmid": "39529982",
       "evidence": "resumo",
-      "checked": "Modelo HOMA; o resumo não traz a constante 22,5."
+      "checked": "21.684 adultos do Rio de Janeiro: intervalo de referência do HOMA-IR de 0,39 a 2,86, compatível com o corte de 2,71."
     }
   ],
-  "notes": [],
+  "notes": [
+    "O HOMA-IR depende do método de dosagem da insulina; compare resultados do mesmo laboratório."
+  ],
   "changes": [],
   "example": {
     "spec_case": 0,

@@ -1,7 +1,7 @@
 {
   "slug": "cockcroft-gault",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Redução de 15% para mulheres conferida no resumo; a fórmula (que no artigo está numa figura) foi conferida por equivalência com uma reprodução aberta em unidades SI.",
   "formula": "ClCr (mL/min) = (140 − idade) × peso ÷ (72 × Scr em mg/dL) × 0,85 se mulher.",
   "sources": [

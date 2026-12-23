@@ -1,7 +1,7 @@
 {
   "slug": "dieta-enteral",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Conta aritmética, sem constante clínica.",
   "formula": "Taxa (mL/h) = volume-alvo (mL) ÷ duração da infusão (h).",
   "sources": [],

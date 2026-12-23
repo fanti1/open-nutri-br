@@ -1,7 +1,7 @@
 {
   "slug": "oms-imc-idade-0-5",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Tabela oficial da OMS e algoritmo do pacote anthro; classificação do SISVAN (Quadro 7).",
   "formula": "Escore-Z pelo método LMS: z = ((medida/M)^L − 1) / (L × S). Nos indicadores de peso, além de ±3 DP usa-se o escore restrito da OMS (distância entre 2 e 3 DP). Mesmas faixas do peso-para-estatura (magreza acentuada a obesidade).",
   "sources": [

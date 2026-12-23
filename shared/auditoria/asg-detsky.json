@@ -1,7 +1,7 @@
 {
   "slug": "asg-detsky",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "A classificação (A, B ou C) passou a ser a que o avaliador atribui, como no método original; o app só registra os domínios e conta quantos ficaram em cada categoria. Conferido no resumo do artigo de 1987.",
   "formula": "Classificação = julgamento global do avaliador: A bem nutrido · B moderadamente desnutrido ou suspeita · C gravemente desnutrido. Contagem de domínios em A, B e C apenas como apoio.",
   "sources": [

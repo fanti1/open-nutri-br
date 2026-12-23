@@ -1,7 +1,7 @@
 {
   "slug": "must",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Pontuações e faixas de risco conferidas no formulário oficial da BAPEN.",
   "formula": "IMC: > 20 → 0 · 18,5–20 → 1 · < 18,5 → 2. Perda de peso não intencional em 3–6 meses: < 5% → 0 · 5–10% → 1 · > 10% → 2. Doença aguda sem ingestão > 5 dias → 2. Total 0 baixo · 1 médio · ≥ 2 alto risco.",
   "sources": [

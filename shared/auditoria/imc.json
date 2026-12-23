@@ -1,7 +1,7 @@
 {
   "slug": "imc",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Pontos de corte conferidos na Tabela 2.1 da OMS (TRS 894), nas notas oficiais do SISVAN e na NICE NG246.",
   "formula": "IMC = peso (kg) / altura (m)². < 18,5 baixo peso · 18,5–24,99 eutrofia · 25,0–29,99 sobrepeso · ≥ 30,0 obesidade.",
   "sources": [

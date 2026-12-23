@@ -1,7 +1,7 @@
 {
   "slug": "gordura-corporal",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Equação de adultos de Deurenberg conferida no resumo do artigo original.",
   "formula": "%G = 1,20 × IMC + 0,23 × idade − 10,8 × sexo − 5,4 (sexo: homem = 1, mulher = 0). IMC arredondado a 2 casas.",
   "sources": [

@@ -1,7 +1,7 @@
 {
   "slug": "ingestao-liquidos",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Conta aritmética (peso × mL/kg/dia) com o volume escolhido pelo profissional. A faixa de 30–35 mL/kg, que era atribuída à ESPEN sem constar da diretriz citada, foi retirada.",
   "formula": "Líquidos (mL/dia) = peso (kg) × volume (mL/kg/dia), com o volume entre 10 e 60 mL/kg/dia.",
   "sources": [

@@ -1,7 +1,7 @@
 {
   "slug": "oms-peso-idade-5-10",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Tabela oficial da OMS 2007 (publicada só até 10 anos) e algoritmo do pacote anthroplus; classificação do SISVAN (Quadro 5).",
   "formula": "Escore-Z pelo método LMS: z = ((medida/M)^L − 1) / (L × S). Nos indicadores de peso, além de ±3 DP usa-se o escore restrito da OMS (distância entre 2 e 3 DP). < −3 muito baixo peso · −3 a < −2 baixo peso · −2 a +2 adequado · > +2 peso elevado.",
   "sources": [

@@ -19,38 +19,38 @@ Grau de acesso a cada fonte: texto completo da fonte · documento oficial · res
 
 ## Resumo
 
-55 métodos — Conferido na fonte: 31 · Conferido, com ressalvas: 19 · Conferência pendente: 5 · Divergência encontrada: 0.
+55 métodos — Conferido na fonte: 37 · Conferido, com ressalvas: 18 · Conferência pendente: 0 · Divergência encontrada: 0.
 
 | Método | Área | Público | Versão | Situação |
 |---|---|---|---|---|
 | [IMC](#imc) | Consultório | A | v1 | Conferido na fonte |
 | [IMC do Idoso](#imc-idoso) | Consultório | I | v1 | Conferido na fonte |
 | [Peso Ideal](#peso-ideal) | Consultório | A, I | v1 | Conferido, com ressalvas |
-| [Perda de Peso %](#perda-de-peso) | Consultório | A, I | v1 | Conferência pendente |
+| [Perda de Peso %](#perda-de-peso) | Consultório | A, I | v2 | Conferido, com ressalvas |
 | [Cintura-Quadril](#cintura-quadril) | Consultório | A, I | v2 | Conferido, com ressalvas |
 | [Cintura-Estatura](#relacao-cintura-estatura) | Consultório | A, I | v2 | Conferido na fonte |
 | [Índice de Conicidade](#indice-conicidade) | Consultório | A, I | v1 | Conferido na fonte |
 | [Gordura Corporal %](#gordura-corporal) | Consultório | A, I | v1 | Conferido na fonte |
 | [Jackson-Pollock (3 dobras)](#jackson-pollock-3) | Consultório | A | v1 | Conferido, com ressalvas |
 | [Jackson-Pollock (7 dobras)](#jackson-pollock-7) | Consultório | A | v1 | Conferido, com ressalvas |
-| [Durnin-Womersley](#durnin-womersley) | Consultório | A, I | v1 | Conferido, com ressalvas |
+| [Durnin-Womersley](#durnin-womersley) | Consultório | A, I | v1 | Conferido na fonte |
 | [Harris-Benedict](#harris-benedict) | Consultório | A, I | v1 | Conferido, com ressalvas |
 | [Mifflin-St Jeor](#mifflin-st-jeor) | Consultório | A, I | v1 | Conferido na fonte |
 | [Schofield](#schofield) | Consultório | C, A, I | v1 | Conferido na fonte |
 | [Cunningham](#cunningham) | Consultório | A | v1 | Conferido na fonte |
 | [Fórmula de Bolso](#formula-de-bolso) | Consultório | A, I | v1 | Conferido, com ressalvas |
 | [Valor Calórico Total](#valor-calorico-total) | Consultório | A, I | v2 | Conferido na fonte |
-| [Distribuição de Macros](#distribuicao-macros) | Consultório | A, I | v1 | Conferido, com ressalvas |
+| [Distribuição de Macros](#distribuicao-macros) | Consultório | A, I | v1 | Conferido na fonte |
 | [Necessidades Proteicas](#necessidades-proteicas) | Consultório | A, I | v2 | Conferido na fonte |
 | [Ingestão de Líquidos](#ingestao-liquidos) | Consultório | A, I | v2 | Conferido na fonte |
 | [NRS-2002](#nrs-2002) | Hospitalar e Terapia Intensiva | A, I | v1 | Conferido, com ressalvas |
 | [MUST](#must) | Hospitalar e Terapia Intensiva | A, I | v1 | Conferido na fonte |
 | [MNA-SF](#mna-sf) | Hospitalar e Terapia Intensiva | I | v1 | Conferido na fonte |
 | [ASG (Detsky)](#asg-detsky) | Hospitalar e Terapia Intensiva | A, I | v2 | Conferido, com ressalvas |
-| [PG-SGA SF](#pg-sga-sf) | Hospitalar e Terapia Intensiva | A, I | v1 | Conferência pendente |
+| [PG-SGA SF](#pg-sga-sf) | Hospitalar e Terapia Intensiva | A, I | v2 | Conferido na fonte |
 | [GLIM](#glim) | Hospitalar e Terapia Intensiva | A, I | v1 | Conferido na fonte |
 | [CONUT](#conut) | Hospitalar e Terapia Intensiva | A, I | v2 | Conferido na fonte |
-| [PNI](#pni) | Hospitalar e Terapia Intensiva | A, I | v2 | Conferência pendente |
+| [PNI](#pni) | Hospitalar e Terapia Intensiva | A, I | v2 | Conferido, com ressalvas |
 | [mNUTRIC](#mnutric) | Hospitalar e Terapia Intensiva | A, I | v1 | Conferido, com ressalvas |
 | [Penn State](#penn-state) | Hospitalar e Terapia Intensiva | A, I | v1 | Conferido na fonte |
 | [Swinamer](#swinamer) | Hospitalar e Terapia Intensiva | A, I | v1 | Conferido na fonte |
@@ -64,17 +64,17 @@ Grau de acesso a cada fonte: texto completo da fonte · documento oficial · res
 | [Comprimento/Idade (OMS)](#oms-comprimento-idade-0-5) | Pediatria | C | v1 | Conferido na fonte |
 | [Peso/Comprimento (OMS)](#oms-peso-comprimento-0-5) | Pediatria | C | v1 | Conferido na fonte |
 | [IMC/Idade (OMS 0–5)](#oms-imc-idade-0-5) | Pediatria | C | v1 | Conferido na fonte |
-| [Perímetro Cefálico (OMS)](#oms-perimetro-cefalico-0-5) | Pediatria | C | v1 | Conferido, com ressalvas |
+| [Perímetro Cefálico (OMS)](#oms-perimetro-cefalico-0-5) | Pediatria | C | v1 | Conferido na fonte |
 | [IMC/Idade (OMS 5–19)](#oms-imc-idade-5-19) | Pediatria | C | v1 | Conferido na fonte |
 | [Estatura/Idade (OMS 5–19)](#oms-estatura-idade-5-19) | Pediatria | C | v1 | Conferido na fonte |
 | [Peso/Idade (OMS 5–10)](#oms-peso-idade-5-10) | Pediatria | C | v1 | Conferido na fonte |
-| [Gomez](#gomez) | Pediatria | C | v1 | Conferência pendente |
-| [Waterlow](#waterlow) | Pediatria | C | v1 | Conferência pendente |
+| [Gomez](#gomez) | Pediatria | C | v2 | Conferido na fonte |
+| [Waterlow](#waterlow) | Pediatria | C | v1 | Conferido, com ressalvas |
 | [Necessidade Energética Infantil](#necessidade-energetica-infantil) | Pediatria | C | v1 | Conferido na fonte |
 | [Anemia (OMS)](#anemia-oms) | Exames laboratoriais | C, A, I | v2 | Conferido na fonte |
 | [Ferritina (OMS)](#ferritina-oms) | Exames laboratoriais | C, A, I | v1 | Conferido na fonte |
 | [Diagnóstico Glicêmico](#glicemia-diagnostico) | Exames laboratoriais | A, I | v1 | Conferido na fonte |
-| [HOMA-IR](#homa-ir) | Exames laboratoriais | A, I | v1 | Conferido, com ressalvas |
+| [HOMA-IR](#homa-ir) | Exames laboratoriais | A, I | v1 | Conferido na fonte |
 | [Perfil Lipídico](#perfil-lipidico) | Exames laboratoriais | A, I | v2 | Conferido, com ressalvas |
 | [CKD-EPI 2021](#ckd-epi-2021) | Exames laboratoriais | A, I | v1 | Conferido na fonte |
 | [Cockcroft-Gault](#cockcroft-gault) | Exames laboratoriais | A, I | v1 | Conferido, com ressalvas |
@@ -85,7 +85,7 @@ Público: C criança/adolescente · A adulto · I idoso.
 
 ## IMC
 
-`imc` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`imc` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Pontos de corte conferidos na Tabela 2.1 da OMS (TRS 894), nas notas oficiais do SISVAN e na NICE NG246.
 
@@ -112,7 +112,7 @@ Pontos de corte conferidos na Tabela 2.1 da OMS (TRS 894), nas notas oficiais do
 
 ## IMC do Idoso
 
-`imc-idoso` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`imc-idoso` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Cortes do idoso (Lipschitz, 1994) conferidos nas notas oficiais do SISVAN.
 
@@ -133,7 +133,7 @@ Cortes do idoso (Lipschitz, 1994) conferidos nas notas oficiais do SISVAN.
 
 ## Peso Ideal
 
-`peso-ideal` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`peso-ideal` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
 Fórmula de Devine conferida em reprodução aberta; o artigo original (1974) não é indexado e não foi acessado.
 
@@ -158,19 +158,26 @@ Fórmula de Devine conferida em reprodução aberta; o artigo original (1974) n�
 
 ## Perda de Peso %
 
-`perda-de-peso` · versão v1 · **Conferência pendente** (conferido em 24/09/2026)
+`perda-de-peso` · versão v2 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
-O cálculo do percentual é aritmético, mas a tabela de significância de Blackburn (1977) não pôde ser conferida na fonte original.
+Tabela de Blackburn (1977) conferida em duas reproduções concordantes; o artigo original não é aberto.
 
-**Fórmula e pontos de corte:** % perda = (peso habitual − peso atual) / peso habitual × 100. Cortes usados (Blackburn, 1977): até 7 dias 1% significativa / 2% grave; até 1 mês 5%; até 3 meses 7,5%; até 6 meses 10%.
+**Fórmula e pontos de corte:** % perda = (peso habitual − peso atual) / peso habitual × 100. Significativa / grave: até 7 dias 1–2% / > 2%; até 1 mês 5% / > 5%; até 3 meses 7,5% / > 7,5%; até 6 meses 10% / > 10%; mais de 6 meses 10–20% / > 20%.
 
 **Fontes:**
 
 - Blackburn GL, Bistrian BR, Maini BS et al. Nutritional and metabolic assessment of the hospitalized patient. JPEN. 1977;1(1):11-22. [link](https://doi.org/10.1177/014860717700100101) — *fonte não acessada*. Tabela de perda de peso significativa × grave; artigo não acessível em versão aberta.
+- Platek ME, Reid ME, Wilding GE et al. Pretreatment nutritional status and locoregional failure of patients with head and neck cancer undergoing definitive concurrent chemoradiation therapy. Head Neck. 2011;33(11):1561-8. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC4403643/) — *reprodução em artigo aberto*. Tabela 1 (cita Blackburn 1977 e Fogt 1995): 1 semana 1–2 / > 2%; 1 mês 5 / > 5%; 3 meses 7,5 / > 7,5%; 6 meses 10 / > 10%; tempo ilimitado 10–20 / > 20%.
+- Academy of Nutrition and Dietetics. Determining severity of unintended weight loss (critérios AND/ASPEN, 2012). [link](https://andeal.org/files/Docs/ON%20Determining%20severity%20of%20UWL_07032013.pdf) — *documento oficial*. Mesmos cortes, com o valor exato como perda moderada e "acima de" como grave; em 1 ano, 20% / > 20%.
 
 **Ressalvas:**
 
-- No valor exato do corte único (5%, 7,5% ou 10%) o app classifica como perda grave; em várias reproduções o valor exato é perda significativa e só acima dele é grave. Aguarda conferência na fonte.
+- Um período entre duas janelas usa a janela seguinte (ex.: 10 dias usa a de 1 mês), porque a tabela só dá os marcos de 1 semana, 1, 3 e 6 meses.
+- O consenso GLIM usa outra escala (5–10% em 6 meses é moderada; > 10% é grave). Para o diagnóstico de desnutrição, veja a calculadora GLIM.
+
+**Mudanças:**
+
+- 23/12/2026 (v2): Perda grave só acima do corte (2%, 5%, 7,5% ou 10%); no valor exato é significativa. Acima de 6 meses, grave passa a ser mais de 20% (antes, 10%).
 
 **Exemplo resolvido:**
 
@@ -182,7 +189,7 @@ O cálculo do percentual é aritmético, mas a tabela de significância de Black
 
 ## Cintura-Quadril
 
-`cintura-quadril` · versão v2 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`cintura-quadril` · versão v2 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
 Cortes conferidos na Tabela A1 do relatório da OMS (2008): RCQ ≥ 0,90 (homens) e ≥ 0,85 (mulheres) indicam risco substancialmente aumentado de complicações metabólicas. O próprio relatório diz que a tabela reúne cortes "atribuídos à OMS" e não faz recomendação nova.
 
@@ -211,15 +218,15 @@ Cortes conferidos na Tabela A1 do relatório da OMS (2008): RCQ ≥ 0,90 (homens
 
 ## Cintura-Estatura
 
-`relacao-cintura-estatura` · versão v2 · **Conferido na fonte** (conferido em 24/09/2026)
+`relacao-cintura-estatura` · versão v2 · **Conferido na fonte** (conferido em 23/12/2026)
 
-Faixas conferidas no texto oficial da NICE NG246 (recomendação 1.9.11).
+Faixas conferidas no texto oficial da NICE NG246 (recomendação 1.9.14).
 
 **Fórmula e pontos de corte:** RCE = cintura (cm) / estatura (cm). < 0,4 fora da faixa classificada · 0,4–0,49 saudável · 0,5–0,59 aumentada · ≥ 0,6 alta.
 
 **Fontes:**
 
-- NICE. Overweight and obesity management (NG246), 2025 — seção 1.9, recomendações 1.9.10 e 1.9.11. [link](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) — *documento oficial*. Adultos com IMC < 35: 0,4 a 0,49 adiposidade central saudável; 0,5 a 0,59 aumentada; 0,6 ou mais alta.
+- NICE. Overweight and obesity management (NG246), atualizada em 08/01/2026 — recomendação 1.9.14. [link](https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity) — *documento oficial*. Adultos com IMC < 35: 0,4 a 0,49 adiposidade central saudável; 0,5 a 0,59 aumentada; 0,6 ou mais alta.
 - Ashwell M, Gunn P, Gibson S. Waist-to-height ratio is a better screening tool than waist circumference and BMI for adult cardiometabolic risk factors. Obes Rev. 2012;13(3):275-86. [link](https://pubmed.ncbi.nlm.nih.gov/22106927/) — *resumo da fonte (PubMed)*. Base científica da relação cintura-estatura (meta-análise).
 
 **Ressalvas:**
@@ -240,7 +247,7 @@ Faixas conferidas no texto oficial da NICE NG246 (recomendação 1.9.11).
 
 ## Índice de Conicidade
 
-`indice-conicidade` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`indice-conicidade` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Fórmula (constante 0,109) e pontos de corte conferidos no texto completo de Pitanga & Lessa (2004).
 
@@ -250,10 +257,12 @@ Fórmula (constante 0,109) e pontos de corte conferidos no texto completo de Pit
 
 - Pitanga FJG, Lessa I. Sensibilidade e especificidade do índice de conicidade como discriminador do risco coronariano de adultos em Salvador, Brasil. Rev Bras Epidemiol. 2004;7(3):259-69. [link](https://www.scielo.br/j/rbepid/a/S9YjKJfDvBn6p6Hg3PfxkqG/?lang=pt) — *texto completo da fonte*. Fórmula do índice C com a constante 0,109 e melhores pontos de corte 1,25 (homens) e 1,18 (mulheres), adultos de 30 a 74 anos.
 - Valdez R. A simple model-based index of abdominal adiposity. J Clin Epidemiol. 1991;44(9):955-6. [link](https://pubmed.ncbi.nlm.nih.gov/1890438/) — *fonte não acessada*. Proposta original do índice; não acessada (sem resumo).
+- Silva YFR, Martins CA, Cattafesta M, Haraguchi FK. Cut-off values of the conicity index for cardiovascular risk assessment and abdominal obesity in the Brazilian population. Nutrition. 2025;139:112853. [link](https://pubmed.ncbi.nlm.nih.gov/40554928/) — *resumo da fonte (PubMed)*. Pesquisa Nacional de Saúde 2013 (6.111 adultos de 30 a 74 anos): propõe cortes de 1,344 (homens) e 1,285 (mulheres).
 
 **Ressalvas:**
 
 - Pontos de corte derivados de adultos de 30 a 74 anos de Salvador (BA).
+- Um estudo nacional de 2025 propõe cortes maiores (1,344 / 1,285). Como recebeu comentário e réplica na mesma revista, o app mantém 1,25 / 1,18; perto do corte, considere os dois.
 
 **Exemplo resolvido:**
 
@@ -265,7 +274,7 @@ Fórmula (constante 0,109) e pontos de corte conferidos no texto completo de Pit
 
 ## Gordura Corporal %
 
-`gordura-corporal` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`gordura-corporal` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Equação de adultos de Deurenberg conferida no resumo do artigo original.
 
@@ -293,15 +302,15 @@ Equação de adultos de Deurenberg conferida no resumo do artigo original.
 
 ## Jackson-Pollock (3 dobras)
 
-`jackson-pollock-3` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`jackson-pollock-3` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
-Coeficientes conferidos em duas reproduções abertas independentes; os artigos originais só têm resumo aberto.
+Homens: coeficientes conferidos na Tabela 4 do artigo original. Mulheres: conferidos em duas reproduções abertas; o original só tem resumo aberto.
 
 **Fórmula e pontos de corte:** Homens (peitoral + abdominal + coxa): D = 1,10938 − 0,0008267·Σ + 0,0000016·Σ² − 0,0002574·idade. Mulheres (tríceps + suprailíaca + coxa): D = 1,0994921 − 0,0009929·Σ + 0,0000023·Σ² − 0,0001392·idade. %G (Siri) = (4,95/D − 4,50) × 100.
 
 **Fontes:**
 
-- Jackson AS, Pollock ML. Generalized equations for predicting body density of men. Br J Nutr. 1978;40(3):497-504. [link](https://pubmed.ncbi.nlm.nih.gov/718832/) — *resumo da fonte (PubMed)*. Artigo original dos homens (18 a 61 anos); coeficientes não estão no resumo.
+- Jackson AS, Pollock ML. Generalized equations for predicting body density of men. Br J Nutr. 1978;40(3):497-504. [link](https://doi.org/10.1079/bjn19780152) — *texto completo da fonte*. Tabela 4, 3 dobras: 1,10938 / 0,0008267 / 0,0000016 / 0,0002574 (homens de 18 a 61 anos).
 - Jackson AS, Pollock ML, Ward A. Generalized equations for predicting body density of women. Med Sci Sports Exerc. 1980;12(3):175-81. [link](https://pubmed.ncbi.nlm.nih.gov/7402053/) — *resumo da fonte (PubMed)*. Artigo original das mulheres (18 a 55 anos); coeficientes não estão no resumo.
 - Reprodução aberta das equações de Jackson-Pollock de 3 dobras (com termo de idade), de Durnin-Womersley (faixas até 19 e 20-29 anos) e da equação de Siri. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC10453806/) — *reprodução em artigo aberto*. Equações de 3 dobras de homens e mulheres com termo de idade, e a equação de Siri.
 - Reprodução aberta das equações de Jackson-Pollock de 3 e 7 dobras (homens e mulheres, com termo de idade). [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC11374165/) — *reprodução em artigo aberto*. Mesmos coeficientes de 3 dobras.
@@ -309,6 +318,7 @@ Coeficientes conferidos em duas reproduções abertas independentes; os artigos 
 **Ressalvas:**
 
 - As equações das mulheres foram validadas de 18 a 55 anos; o app aceita até 61 (limite dos homens).
+- No artigo das mulheres os autores pedem cautela acima de 40 anos.
 
 **Exemplo resolvido:**
 
@@ -320,15 +330,15 @@ Coeficientes conferidos em duas reproduções abertas independentes; os artigos 
 
 ## Jackson-Pollock (7 dobras)
 
-`jackson-pollock-7` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`jackson-pollock-7` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
-Coeficientes conferidos em reprodução aberta; os artigos originais só têm resumo aberto.
+Homens: coeficientes conferidos na Tabela 4 do artigo original. Mulheres: conferidos em reprodução aberta; o original só tem resumo aberto.
 
 **Fórmula e pontos de corte:** Σ de 7 dobras (peitoral, axilar média, tríceps, subescapular, abdominal, suprailíaca, coxa). Homens: D = 1,112 − 0,00043499·Σ + 0,00000055·Σ² − 0,00028826·idade. Mulheres: D = 1,097 − 0,00046971·Σ + 0,00000056·Σ² − 0,00012828·idade. %G (Siri) = (4,95/D − 4,50) × 100.
 
 **Fontes:**
 
-- Jackson AS, Pollock ML. Generalized equations for predicting body density of men. Br J Nutr. 1978;40(3):497-504. [link](https://pubmed.ncbi.nlm.nih.gov/718832/) — *resumo da fonte (PubMed)*. Artigo original dos homens; coeficientes não estão no resumo.
+- Jackson AS, Pollock ML. Generalized equations for predicting body density of men. Br J Nutr. 1978;40(3):497-504. [link](https://doi.org/10.1079/bjn19780152) — *texto completo da fonte*. Tabela 4, 7 dobras: 1,112 / 0,00043499 / 0,00000055 / 0,00028826 (homens de 18 a 61 anos).
 - Jackson AS, Pollock ML, Ward A. Generalized equations for predicting body density of women. Med Sci Sports Exerc. 1980;12(3):175-81. [link](https://pubmed.ncbi.nlm.nih.gov/7402053/) — *resumo da fonte (PubMed)*. Artigo original das mulheres; coeficientes não estão no resumo.
 - Reprodução aberta das equações de Jackson-Pollock de 3 e 7 dobras (homens e mulheres, com termo de idade). [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC11374165/) — *reprodução em artigo aberto*. Equações de 7 dobras de homens e mulheres, com termo de idade.
 - Reprodução aberta das equações de Jackson-Pollock de 3 dobras (com termo de idade), de Durnin-Womersley (faixas até 19 e 20-29 anos) e da equação de Siri. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC10453806/) — *reprodução em artigo aberto*. Equação de Siri.
@@ -336,6 +346,7 @@ Coeficientes conferidos em reprodução aberta; os artigos originais só têm re
 **Ressalvas:**
 
 - As equações das mulheres foram validadas de 18 a 55 anos; o app aceita até 61.
+- No artigo das mulheres os autores pedem cautela acima de 40 anos.
 
 **Exemplo resolvido:**
 
@@ -347,21 +358,21 @@ Coeficientes conferidos em reprodução aberta; os artigos originais só têm re
 
 ## Durnin-Womersley
 
-`durnin-womersley` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`durnin-womersley` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
-Os 10 pares de coeficientes (5 faixas etárias × 2 sexos) conferidos em duas reproduções abertas; o artigo original (1974) não foi acessado.
+Os 10 pares de coeficientes (5 faixas etárias × 2 sexos) conferidos na Tabela 5 do artigo original.
 
 **Fórmula e pontos de corte:** D = c − m × log10(Σ bíceps + tríceps + subescapular + suprailíaca), com c e m por sexo e faixa etária (17–19, 20–29, 30–39, 40–49, 50+). %G (Siri) = (4,95/D − 4,50) × 100.
 
 **Fontes:**
 
-- Durnin JV, Womersley J. Body fat assessed from total body density and its estimation from skinfold thickness. Br J Nutr. 1974;32(1):77-97. [link](https://pubmed.ncbi.nlm.nih.gov/4843734/) — *fonte não acessada*. Tabela original de c e m; artigo não acessível em versão aberta.
+- Durnin JV, Womersley J. Body fat assessed from total body density and its estimation from skinfold thickness. Br J Nutr. 1974;32(1):77-97. [link](https://doi.org/10.1079/bjn19740060) — *texto completo da fonte*. Tabela 5, soma das 4 dobras: os 10 pares c / m iguais aos do app; a última faixa é "50+".
 - Reprodução aberta das equações de Jackson-Pollock de 3 dobras (com termo de idade), de Durnin-Womersley (faixas até 19 e 20-29 anos) e da equação de Siri. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC10453806/) — *reprodução em artigo aberto*. Homens até 19 anos 1,1620 / 0,0630 e 20–29 anos 1,1631 / 0,0632; mulheres até 19 anos 1,1549 / 0,0678 e 20–29 anos 1,1599 / 0,0717; equação de Siri.
 - Naz H, Mushtaq K, Butt BA, Khawaja KI. Estimation of body fat in Pakistani adult: a comparison of equations based upon skinfold thickness measurements. Pak J Med Sci. 2017;33(3):635-9. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC5510117/) — *reprodução em artigo aberto*. Tabela de Durnin-Womersley por idade e sexo: homens 17–19 1,1620/0,0630; 20–29 1,1631/0,0632; 30–39 1,1422/0,0544; 40–49 1,1620/0,0700; 50+ 1,1715/0,0779; mulheres 17–19 1,1549/0,0678; 20–29 1,1599/0,0717; 30–39 1,1423/0,0632; 40–49 1,1333/0,0612; 50+ 1,1339/0,0645.
 
 **Ressalvas:**
 
-- A reprodução escreve a última faixa como "> 50"; o app usa 50 anos ou mais, como é usual para a tabela original (a faixa anterior termina em 49).
+- No artigo a primeira faixa das mulheres é de 16 a 19 anos; o app aceita a partir de 17.
 
 **Exemplo resolvido:**
 
@@ -373,7 +384,7 @@ Os 10 pares de coeficientes (5 faixas etárias × 2 sexos) conferidos em duas re
 
 ## Harris-Benedict
 
-`harris-benedict` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`harris-benedict` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
 Coeficientes da revisão de Roza & Shizgal (1984) conferidos em reprodução aberta; o resumo original não os traz.
 
@@ -398,7 +409,7 @@ Coeficientes da revisão de Roza & Shizgal (1984) conferidos em reprodução abe
 
 ## Mifflin-St Jeor
 
-`mifflin-st-jeor` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`mifflin-st-jeor` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Equações simplificadas por sexo conferidas no resumo do artigo original.
 
@@ -418,7 +429,7 @@ Equações simplificadas por sexo conferidas no resumo do artigo original.
 
 ## Schofield
 
-`schofield` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`schofield` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Os 12 coeficientes conferidos na Tabela 5.2 do relatório FAO/OMS/ONU (2004).
 
@@ -439,7 +450,7 @@ Os 12 coeficientes conferidos na Tabela 5.2 do relatório FAO/OMS/ONU (2004).
 
 ## Cunningham
 
-`cunningham` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`cunningham` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Equação conferida no resumo do artigo original.
 
@@ -463,7 +474,7 @@ Equação conferida no resumo do artigo original.
 
 ## Fórmula de Bolso
 
-`formula-de-bolso` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`formula-de-bolso` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
 Conta aritmética (peso × fator escolhido pelo profissional). As faixas de kcal/kg foram conferidas nas diretrizes da ESPEN.
 
@@ -493,7 +504,7 @@ Conta aritmética (peso × fator escolhido pelo profissional). As faixas de kcal
 
 ## Valor Calórico Total
 
-`valor-calorico-total` · versão v2 · **Conferido na fonte** (conferido em 24/09/2026)
+`valor-calorico-total` · versão v2 · **Conferido na fonte** (conferido em 23/12/2026)
 
 VCT = TMB × PAL, com o PAL na faixa e nas categorias de estilo de vida da Tabela 5.3 da FAO/OMS/ONU; o exemplo resolvido é o do próprio relatório (seção 5.4.1).
 
@@ -523,9 +534,9 @@ VCT = TMB × PAL, com o PAL na faixa e nas categorias de estilo de vida da Tabel
 
 ## Distribuição de Macros
 
-`distribuicao-macros` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`distribuicao-macros` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
-Faixas AMDR (45–65% carboidrato, 20–35% lipídio, 10–35% proteína) conferidas em reprodução aberta; fatores de Atwater (4 e 9 kcal/g) convencionais.
+Faixas AMDR (45–65% carboidrato, 20–35% lipídio, 10–35% proteína) e fatores de Atwater (4 e 9 kcal/g) conferidos em documentos oficiais.
 
 **Fórmula e pontos de corte:** gramas = VCT × % / 100 ÷ 4 (carboidrato, proteína) ou ÷ 9 (lipídio). Faixas aceitas: carboidrato 45–65%, proteína 10–35%, lipídio 20–35%; a soma precisa ser 100%.
 
@@ -533,6 +544,8 @@ Faixas AMDR (45–65% carboidrato, 20–35% lipídio, 10–35% proteína) confer
 
 - Institute of Medicine. Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids. Washington: National Academies Press, 2005. [link](https://doi.org/10.17226/10490) — *fonte não acessada*. Faixas AMDR para adultos; documento não acessado.
 - Alcalá-Santiago Á, Rodríguez-Martín NM, Casas-Albertos E et al. Nutrient adequacy and environmental foot-print of Mediterranean, pesco-, ovo-lacto-, and vegan menus: a modelling study. Front Nutr. 2025;12:1681512. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC12644066/) — *reprodução em artigo aberto*. AMDR do IOM: carboidratos 45–65% da energia, lipídios 20–35%, proteínas 10–35%.
+- U.S. Department of Agriculture; U.S. Department of Health and Human Services. Dietary Guidelines for Americans, 2020-2025. [link](https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf) — *documento oficial*. Apêndice, metas diárias (19 anos ou mais): AMDR de proteína 10–35%, carboidrato 45–65% e lipídio 20–35% da energia.
+- FAO. Food energy: methods of analysis and conversion factors. FAO Food and Nutrition Paper 77. Rome, 2003. [link](https://www.fao.org/4/y5022e/y5022e04.htm) — *documento oficial*. Seção 3.5.1, sistema geral de Atwater: 4 kcal/g para proteína e carboidrato, 9 kcal/g para lipídio.
 
 **Ressalvas:**
 
@@ -552,7 +565,7 @@ Faixas AMDR (45–65% carboidrato, 20–35% lipídio, 10–35% proteína) confer
 
 ## Necessidades Proteicas
 
-`necessidades-proteicas` · versão v2 · **Conferido na fonte** (conferido em 24/09/2026)
+`necessidades-proteicas` · versão v2 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Conta aritmética (peso × g/kg/dia) com a meta escolhida pelo profissional. As recomendações mostradas como orientação foram conferidas no texto completo das diretrizes da ESPEN.
 
@@ -584,7 +597,7 @@ Conta aritmética (peso × g/kg/dia) com a meta escolhida pelo profissional. As 
 
 ## Ingestão de Líquidos
 
-`ingestao-liquidos` · versão v2 · **Conferido na fonte** (conferido em 24/09/2026)
+`ingestao-liquidos` · versão v2 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Conta aritmética (peso × mL/kg/dia) com o volume escolhido pelo profissional. A faixa de 30–35 mL/kg, que era atribuída à ESPEN sem constar da diretriz citada, foi retirada.
 
@@ -614,7 +627,7 @@ Conta aritmética (peso × mL/kg/dia) com o volume escolhido pelo profissional. 
 
 ## NRS-2002
 
-`nrs-2002` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`nrs-2002` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
 Tabela de pontuação (estado nutricional e gravidade da doença, 0 a 3), ajuste de idade e corte ≥ 3 conferidos em reprodução aberta; o formulário original da ESPEN (2002) não foi acessado.
 
@@ -625,10 +638,11 @@ Tabela de pontuação (estado nutricional e gravidade da doença, 0 a 3), ajuste
 - Kondrup J, Rasmussen HH, Hamberg O, Stanga Z. Nutritional risk screening (NRS 2002): a new method based on an analysis of controlled clinical trials. Clin Nutr. 2003;22(3):321-36. [link](https://pubmed.ncbi.nlm.nih.gov/12765673/) — *resumo da fonte (PubMed)*. Artigo do método; o resumo não traz a tabela de pontuação.
 - Kondrup J, Allison SP, Elia M, Vellas B, Plauth M. ESPEN guidelines for nutrition screening 2002. Clin Nutr. 2003;22(4):415-21. [link](https://doi.org/10.1016/s0261-5614(03)00098-0) — *fonte não acessada*. Diretriz da ESPEN com o formulário do NRS-2002; não acessada.
 - Kabashneh S, Alkassis S, Shanah L, Ali H. A complete guide to identify and manage malnutrition in hospitalized patients. Cureus. 2020;12(6):e8486. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC7343301/) — *reprodução em artigo aberto*. Tabela 2 (NRS 2002): itens de 0 a 3 para estado nutricional (perda de peso > 5% em 3, 2 ou 1 mês — ou > 15% em 3 meses —, IMC 18,5–20,5 ou < 18,5 com estado geral comprometido, ingestão 50–75%, 25–50% ou 0–25%) e para gravidade da doença; + 1 ponto se ≥ 70 anos; total ≥ 3 indica avaliação e intervenção.
+- Rasmussen HH, Holst M, Kondrup J. Measuring nutritional risk in hospitals. Clin Epidemiol. 2010;2:209-16. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC2964075/) — *reprodução em artigo aberto*. Tabela do NRS-2002 em artigo com um dos autores do método: APACHE > 10 vale 3; idade ≥ 70 anos soma 1; total ≥ 3 é risco nutricional.
 
 **Ressalvas:**
 
-- A reprodução traz "APACHE 10" para o escore 3 de gravidade; o formulário usual é "APACHE > 10", como no app.
+- Uma das reproduções traz "APACHE 10" para o escore 3 de gravidade; a de Rasmussen e Kondrup confirma "APACHE > 10", como no app.
 
 **Exemplo resolvido:**
 
@@ -640,7 +654,7 @@ Tabela de pontuação (estado nutricional e gravidade da doença, 0 a 3), ajuste
 
 ## MUST
 
-`must` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`must` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Pontuações e faixas de risco conferidas no formulário oficial da BAPEN.
 
@@ -664,7 +678,7 @@ Pontuações e faixas de risco conferidas no formulário oficial da BAPEN.
 
 ## MNA-SF
 
-`mna-sf` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`mna-sf` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Itens, pontuações e as três categorias conferidos no formulário oficial (revisão 2009) e no texto completo de Kaiser et al. (2009).
 
@@ -694,7 +708,7 @@ Itens, pontuações e as três categorias conferidos no formulário oficial (rev
 
 ## ASG (Detsky)
 
-`asg-detsky` · versão v2 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`asg-detsky` · versão v2 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
 A classificação (A, B ou C) passou a ser a que o avaliador atribui, como no método original; o app só registra os domínios e conta quantos ficaram em cada categoria. Conferido no resumo do artigo de 1987.
 
@@ -722,20 +736,25 @@ A classificação (A, B ou C) passou a ser a que o avaliador atribui, como no m�
 
 ## PG-SGA SF
 
-`pg-sga-sf` · versão v1 · **Conferência pendente** (conferido em 24/09/2026)
+`pg-sga-sf` · versão v2 · **Conferido na fonte** (conferido em 23/12/2026)
 
-As faixas de triagem são as mais usadas, mas o formulário oficial (e o valor máximo de cada box) não pôde ser conferido.
+Pontos máximos de cada box e faixas de triagem conferidos no formulário oficial (Pt-Global, versão métrica 3.22.15).
 
 **Fórmula e pontos de corte:** Total = box 1 + box 2 + box 3 + box 4. 0–1 sem intervenção · 2–3 educação nutricional · 4–8 intervenção por nutricionista · ≥ 9 intervenção crítica.
 
 **Fontes:**
 
-- Ottery FD. Definition of standardized nutritional assessment and interventional pathways in oncology. Nutrition. 1996;12(1 Suppl):S15-9; formulário oficial PG-SGA (Pt-Global). [link](https://pt-global.org) — *fonte não acessada*. Formulário oficial; não acessado.
+- Ottery FD. Patient-Generated Subjective Global Assessment (PG-SGA), formulário oficial, versão métrica 3.22.15. Pt-Global Institute. [link](https://pt-global.org/wp-content/uploads/2016/07/PG-SGA-Metric-version-3.22.15-std-logo.pdf) — *documento oficial*. Box 1 até 5 (4 pela perda de peso + 1 pelas últimas 2 semanas), box 2 até 4, box 3 soma dos sintomas (até 24), box 4 até 3. Triagem: 0–1, 2–3, 4–8, ≥ 9.
 - Uso das faixas de pontuação do PG-SGA SF (0-3, 4-8, 9 ou mais) em artigo de acesso aberto. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC11719838/) — *reprodução em artigo aberto*. Faixas de pontuação 0–3, 4–8 e 9 ou mais usadas em artigo aberto (compatíveis com as do app).
 
 **Ressalvas:**
 
-- Limites aceitos por box no app: 0–4, 0–4, 0–24, 0–4. O box 1 do formulário pode somar pontos extras (perda nas últimas 2 semanas); conferir no formulário oficial.
+- Os boxes 1 e 3 somam pontos; nos boxes 2 e 4 vale só o item de maior pontuação.
+- As faixas de triagem foram publicadas para o PG-SGA completo; o app as aplica ao total da forma resumida (boxes 1 a 4), como nos artigos que a usam.
+
+**Mudanças:**
+
+- 23/12/2026 (v2): Limites de cada box iguais aos do formulário oficial: box 1 aceita até 5 (antes 4) e box 4 até 3 (antes 4).
 
 **Exemplo resolvido:**
 
@@ -747,7 +766,7 @@ As faixas de triagem são as mais usadas, mas o formulário oficial (e o valor m
 
 ## GLIM
 
-`glim` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`glim` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Critérios fenotípicos, etiológicos e graus de gravidade conferidos no texto completo do consenso GLIM (Tabelas 3 e 4).
 
@@ -756,10 +775,13 @@ Critérios fenotípicos, etiológicos e graus de gravidade conferidos no texto c
 **Fontes:**
 
 - Cederholm T, Jensen GL, Correia MITD et al. GLIM criteria for the diagnosis of malnutrition: a consensus report from the global clinical nutrition community. J Cachexia Sarcopenia Muscle. 2019;10(1):207-17 (também Clin Nutr. 2019;38(1):1-9). [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC6438340/) — *texto completo da fonte*. Tabela 3 (critérios) e Tabela 4 (gravidade: estágio 1 moderado e estágio 2 grave).
+- Jensen GL, Cederholm T, Correia MITD et al. GLIM consensus approach to diagnosis of malnutrition: a 5-year update. JPEN J Parenter Enteral Nutr. 2025;49(4):414-27. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC12053077/) — *texto completo da fonte*. Atualização de 5 anos: cortes de perda de peso, IMC e gravidade mantidos.
 
 **Ressalvas:**
 
 - A Tabela 3 fala em perda '> 5%' e a Tabela 4 em '5–10%'; o app considera 5% como moderada. Os cortes de IMC para asiáticos não estão implementados.
+- A atualização de 2025 diz que faltam dados para graduar a gravidade pela massa muscular; o grau informado aqui depende do método de avaliação usado.
+- O GLIM começa por uma triagem com instrumento validado (ex.: NRS-2002, MUST, MNA-SF).
 
 **Exemplo resolvido:**
 
@@ -771,7 +793,7 @@ Critérios fenotípicos, etiológicos e graus de gravidade conferidos no texto c
 
 ## CONUT
 
-`conut` · versão v2 · **Conferido na fonte** (conferido em 24/09/2026)
+`conut` · versão v2 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Faixas e pontos conferidos na Tabela I do artigo original (texto completo).
 
@@ -780,6 +802,7 @@ Faixas e pontos conferidos na Tabela I do artigo original (texto completo).
 **Fontes:**
 
 - Ignacio de Ulíbarri J, González-Madroño A, de Villar NG et al. CONUT: una herramienta para controlar el estado nutritivo. Primera validación en una población hospitalaria. Nutr Hosp. 2005;20(1):38-45. [link](https://scielo.isciii.es/scielo.php?script=sci_arttext&pid=S0212-16112005000100006) — *texto completo da fonte*. Tabela I: faixas de albumina, linfócitos e colesterol, pontos de cada faixa e classificação do total.
+- Li W, Li M, Wang T, Ma G. Controlling Nutritional Status (CONUT) score is a prognostic factor in patients with resected breast cancer. Sci Rep. 2020;10(1):6633. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC7171067/) — *reprodução em artigo aberto*. Mesmas faixas e pontos; linfócitos ≥ 1.600 valem 0, como no app.
 
 **Ressalvas:**
 
@@ -799,9 +822,9 @@ Faixas e pontos conferidos na Tabela I do artigo original (texto completo).
 
 ## PNI
 
-`pni` · versão v2 · **Conferência pendente** (conferido em 24/09/2026)
+`pni` · versão v2 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
-Fórmula conferida só em reproduções, que divergem no coeficiente da transferrina (0,20 em duas, 0,22 em uma); o artigo original não é aberto. As faixas de risco usadas antes (< 30, 30–59, ≥ 60) não tinham fonte e foram retiradas.
+Fórmula conferida em quatro reproduções concordantes (transferrina 0,20); só uma usa 0,22. O artigo original não é aberto. Sem classificação de risco.
 
 **Fórmula e pontos de corte:** PNI (%) = 158 − 16,6 × albumina (g/dL) − 0,78 × prega tricipital (mm) − 0,20 × transferrina (mg/dL) − 5,8 × hipersensibilidade cutânea tardia (0 anérgico, 1 induração < 5 mm, 2 ≥ 5 mm). Sem classificação.
 
@@ -810,11 +833,15 @@ Fórmula conferida só em reproduções, que divergem no coeficiente da transfer
 - Buzby GP, Mullen JL, Matthews DC, Hobbs CL, Rosato EF. Prognostic nutritional index in gastrointestinal surgery. Am J Surg. 1980;139(1):160-7. [link](https://pubmed.ncbi.nlm.nih.gov/7350839/) — *resumo da fonte (PubMed)*. Artigo original do índice (Am J Surg, 1980); o resumo não traz a fórmula nem faixas de risco.
 - Mori S, Usami N, Fukumoto K et al. The significance of the prognostic nutritional index in patients with completely resected non-small cell lung cancer. PLoS One. 2015;10(9):e0136897. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC4565697/) — *reprodução em artigo aberto*. Fórmula de Buzby: 158 − 16,6 × albumina − 0,78 × prega tricipital − 0,20 × transferrina − 5,8 × hipersensibilidade.
 - Iwata E, Obata K, Kikuta S et al. Admission prognostic nutritional index predicts prolonged hospitalization in severe odontogenic deep neck infections. Odontology. 2026;114(2):664-73. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC13053453/) — *reprodução em artigo aberto*. Mesma fórmula, mas com 0,22 × transferrina; hipersensibilidade pontuada de 0 a 2.
+- Xue W, Tan P, Xu H, Yang L. Impact of the preoperative prognostic nutritional index on survival outcomes in upper tract urothelial carcinomas. Cancer Med. 2019;8(6):2971-8. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC6558464/) — *reprodução em artigo aberto*. Fórmula de Buzby com 0,20 × transferrina.
+- Zhao P, Wu Z, Wang Z, Wu C. Prognostic role of the prognostic nutritional index in patients with pancreatic cancer who underwent curative resection without preoperative neoadjuvant treatment. Front Surg. 2022;9:992641. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC9500291/) — *reprodução em artigo aberto*. Fórmula de Buzby com 0,20 × transferrina.
+- Dowd PS, Kelleher J, Walker BE, Guillou PJ. Nutrition and cellular immunity in hospital patients. Br J Nutr. 1986;55:515-27. [link](https://doi.org/10.1079/BJN19860059) — *reprodução em artigo aberto*. Variante sem o teste cutâneo: 150 − 1,66 × albumina (g/L) − 0,78 × prega − 20 × transferrina (g/L), ou seja, os mesmos 16,6 e 0,20 em g/dL e mg/dL.
+- Mullen JL, Buzby GP, Matthews DC, Smale BF. Reduction of operative morbidity and mortality by combined preoperative and postoperative nutritional support. Ann Surg. 1980;192(5):604-13. [link](https://pubmed.ncbi.nlm.nih.gov/6776917/) — *resumo da fonte (PubMed)*. Os autores do índice chamam de alto risco o PNI ≥ 50%.
 
 **Ressalvas:**
 
-- O coeficiente da transferrina precisa ser conferido no artigo original: o app usa 0,20, como na maioria das reproduções.
-- Uma calculadora on-line (ScyMed MediCalc) usa faixas < 40% baixo, 40–49% moderado e > 50% alto risco e pontua a hipersensibilidade como anérgico = 1, reativo = 2 — diferente da pontuação 0–2 das reproduções em artigos. Nenhuma das faixas foi adotada sem o artigo original.
+- O coeficiente da transferrina é 0,20 em todas as reproduções lidas, menos uma (0,22). O artigo original segue sem leitura.
+- O app não classifica o resultado: os autores usaram ≥ 50% como alto risco em um estudo cirúrgico, e outras publicações usam 40% e 60%. Não há faixa única conferida.
 
 **Mudanças:**
 
@@ -830,9 +857,9 @@ Fórmula conferida só em reproduções, que divergem no coeficiente da transfer
 
 ## mNUTRIC
 
-`mnutric` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`mnutric` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
-Pontuação conferida na Tabela 4 de Heyland et al. (2011, texto completo); o corte de alto risco (≥ 5 sem IL-6), de Rahman et al. (2016), conferido em reprodução aberta.
+Pontuação conferida em Heyland et al. (2011) e corte de alto risco (≥ 5 sem IL-6) no formulário oficial do NUTRIC. As duas fontes põem APACHE 28 em duas faixas.
 
 **Fórmula e pontos de corte:** Idade < 50 → 0 · 50–74 → 1 · ≥ 75 → 2. APACHE II < 15 → 0 · 15–19 → 1 · 20–27 → 2 · ≥ 28 → 3. SOFA < 6 → 0 · 6–9 → 1 · ≥ 10 → 2. Comorbidades ≥ 2 → 1. Dias do hospital à UTI ≥ 1 → 1. Total ≥ 5 → alto risco.
 
@@ -841,10 +868,11 @@ Pontuação conferida na Tabela 4 de Heyland et al. (2011, texto completo); o co
 - Heyland DK, Dhaliwal R, Jiang X, Day AG. Identifying critically ill patients who benefit the most from nutrition therapy: the development and initial validation of a novel risk assessment tool. Crit Care. 2011;15(6):R268. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC3388687/) — *texto completo da fonte*. Tabela 4: faixas e pontos de idade, APACHE II, SOFA, comorbidades e dias até a UTI (a IL-6 é o item retirado no mNUTRIC).
 - Rahman A, Hasan RM, Agarwala R et al. Identifying critically-ill patients who will benefit most from nutritional therapy: further validation of the modified NUTRIC nutritional risk assessment tool. Clin Nutr. 2016;35(1):158-62. [link](https://pubmed.ncbi.nlm.nih.gov/25698099/) — *resumo da fonte (PubMed)*. Validação do mNUTRIC sem IL-6; o resumo não traz o corte ≥ 5.
 - Lin PY, Yen YT, Lu MJ, Hsu HS. Association between energy adequacy and clinical outcomes in septic intensive care unit patients stratified by modified Nutrition Risk in the Critically Ill score. J Chin Med Assoc. 2026;89(8):634-41. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC13524160/) — *reprodução em artigo aberto*. mNUTRIC de 0 a 9 pontos; ≥ 5 indica alto risco nutricional.
+- Critical Care Nutrition. NUTRIC Score (formulário de 19/03/2013). [link](https://www.criticalcarenutrition.com/docs/qi_tools/NUTRIC%20Score%201%20page%20summary_19March2013.pdf) — *documento oficial*. Tabela 1 (pontos de cada variável) e Tabela 3 (sem IL-6): 5–9 alto, 0–4 baixo.
 
 **Ressalvas:**
 
-- A Tabela 4 põe APACHE 28 nas faixas '20–28' e '≥ 28'; o app usa 3 pontos para 28.
+- O artigo e o formulário põem APACHE 28 nas faixas '20–28' e '≥ 28'; o app usa 3 pontos para 28.
 
 **Exemplo resolvido:**
 
@@ -856,7 +884,7 @@ Pontuação conferida na Tabela 4 de Heyland et al. (2011, texto completo); o co
 
 ## Penn State
 
-`penn-state` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`penn-state` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Equações 2003b e 2010 conferidas em resumos originais e em revisão aberta; escolha automática da versão conferida no resumo de 2011.
 
@@ -883,7 +911,7 @@ Equações 2003b e 2010 conferidas em resumos originais e em revisão aberta; es
 
 ## Swinamer
 
-`swinamer` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`swinamer` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Equação conferida no resumo do artigo original.
 
@@ -903,7 +931,7 @@ Equação conferida no resumo do artigo original.
 
 ## Curreri (Queimados)
 
-`curreri` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`curreri` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
 Fórmula (25 kcal/kg + 40 kcal por % de superfície queimada) conferida em reproduções abertas; o artigo original (1974) não foi acessado.
 
@@ -929,7 +957,7 @@ Fórmula (25 kcal/kg + 40 kcal por % de superfície queimada) conferida em repro
 
 ## Toronto (Queimados)
 
-`toronto` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`toronto` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Equação conferida no resumo do artigo original.
 
@@ -953,7 +981,7 @@ Equação conferida no resumo do artigo original.
 
 ## Balanço Nitrogenado
 
-`balanco-nitrogenado` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`balanco-nitrogenado` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
 Fórmula clínica padrão conferida em reprodução aberta; a fonte original citada (Blackburn, 1977) não foi acessada.
 
@@ -978,9 +1006,9 @@ Fórmula clínica padrão conferida em reprodução aberta; a fonte original cit
 
 ## Holliday-Segar
 
-`holliday-segar` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`holliday-segar` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
-Regra 100 / 50 / 20 mL/kg conferida em revisão aberta; o artigo original (1957) não foi acessado.
+Regra 100 / 50 / 20 mL/kg conferida em diretriz oficial (NICE NG29) para crianças e adolescentes; para adultos é uma extensão de uso, sem fonte primária conferida.
 
 **Fórmula e pontos de corte:** Até 10 kg: 100 mL/kg · 10–20 kg: 1.000 mL + 50 mL/kg acima de 10 kg · > 20 kg: 1.500 mL + 20 mL/kg acima de 20 kg.
 
@@ -988,10 +1016,14 @@ Regra 100 / 50 / 20 mL/kg conferida em revisão aberta; o artigo original (1957)
 
 - Holliday MA, Segar WE. The maintenance need for water in parenteral fluid therapy. Pediatrics. 1957;19(5):823-32. [link](https://pubmed.ncbi.nlm.nih.gov/13431307/) — *fonte não acessada*. Artigo original; não acessado.
 - AlQahtani SN, AlGubaisi S, AlHaffaf FA et al. Nutrition support therapy for hospitalized children with malnutrition: a narrative review. Healthcare (Basel). 2025;13(5):497. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC11899272/) — *reprodução em artigo aberto*. Holliday-Segar: 100 mL/kg nos primeiros 10 kg; 50 mL/kg nos 10 kg seguintes; 20 mL/kg por kg acima de 20 kg.
+- NICE. Intravenous fluid therapy in children and young people in hospital (NG29). [link](https://www.nice.org.uk/guidance/ng29/chapter/Recommendations) — *documento oficial*. Manutenção pela fórmula de Holliday-Segar: 100 mL/kg/dia nos primeiros 10 kg, 50 nos 10 kg seguintes e 20 acima de 20 kg; raramente mais de 2.500 mL (sexo masculino) ou 2.000 mL (feminino) em 24 h.
+- NICE. Intravenous fluid therapy in adults in hospital (CG174). [link](https://www.nice.org.uk/guidance/cg174/chapter/1-Recommendations) — *documento oficial*. Adultos: manutenção de 25–30 mL/kg/dia de água, e não a regra de Holliday-Segar.
 
 **Ressalvas:**
 
 - A mesma revisão lembra que recém-nascidos e lactentes pequenos costumam precisar de volumes individualizados, e que o resultado é um ponto de partida a ajustar pelo estado de hidratação e pela doença.
+- Em adultos a regra costuma dar mais que os 25–30 mL/kg/dia da NICE (ex.: 70 kg → 2.500 mL, contra 1.750 a 2.100 mL). Use com cautela.
+- O app não limita o resultado; a NICE avisa que raramente se passa de 2.500 mL (sexo masculino) ou 2.000 mL (feminino) por dia.
 
 **Exemplo resolvido:**
 
@@ -1003,7 +1035,7 @@ Regra 100 / 50 / 20 mL/kg conferida em revisão aberta; o artigo original (1957)
 
 ## Nutrição Parenteral
 
-`nutricao-parenteral` · versão v2 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`nutricao-parenteral` · versão v2 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
 Conta aritmética: nitrogênio = proteína ÷ 6,25 e relação = kcal não proteicas ÷ g de N. A classificação por faixa "recomendada" (100–150 kcal/g N), que não tinha fonte conferida, foi retirada.
 
@@ -1032,7 +1064,7 @@ Conta aritmética: nitrogênio = proteína ÷ 6,25 e relação = kcal não prote
 
 ## Dieta Enteral
 
-`dieta-enteral` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`dieta-enteral` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Conta aritmética, sem constante clínica.
 
@@ -1056,7 +1088,7 @@ Conta aritmética, sem constante clínica.
 
 ## Peso/Idade (OMS)
 
-`oms-peso-idade-0-5` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`oms-peso-idade-0-5` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Tabela oficial da OMS e algoritmo do pacote anthro; classificação conferida no Quadro 5 da Norma Técnica do SISVAN (2011).
 
@@ -1077,7 +1109,7 @@ Tabela oficial da OMS e algoritmo do pacote anthro; classificação conferida no
 
 ## Comprimento/Idade (OMS)
 
-`oms-comprimento-idade-0-5` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`oms-comprimento-idade-0-5` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Tabela oficial da OMS e algoritmo do pacote anthro, com o caso de teste oficial da própria OMS (z = −6,09); classificação do SISVAN (Quadro 9).
 
@@ -1098,7 +1130,7 @@ Tabela oficial da OMS e algoritmo do pacote anthro, com o caso de teste oficial 
 
 ## Peso/Comprimento (OMS)
 
-`oms-peso-comprimento-0-5` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`oms-peso-comprimento-0-5` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Tabela oficial da OMS (peso-para-comprimento e peso-para-estatura) e algoritmo do pacote anthro; classificação do SISVAN (Quadro 6).
 
@@ -1119,7 +1151,7 @@ Tabela oficial da OMS (peso-para-comprimento e peso-para-estatura) e algoritmo d
 
 ## IMC/Idade (OMS 0–5)
 
-`oms-imc-idade-0-5` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`oms-imc-idade-0-5` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Tabela oficial da OMS e algoritmo do pacote anthro; classificação do SISVAN (Quadro 7).
 
@@ -1140,20 +1172,21 @@ Tabela oficial da OMS e algoritmo do pacote anthro; classificação do SISVAN (Q
 
 ## Perímetro Cefálico (OMS)
 
-`oms-perimetro-cefalico-0-5` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`oms-perimetro-cefalico-0-5` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
-Tabela oficial da OMS e algoritmo do pacote anthro; os cortes de microcefalia (−2 e −3 DP) conferidos na orientação da OMS de 2016. O corte de macrocefalia (> +2 DP) não tem fonte conferida.
+Tabela oficial da OMS e algoritmo do pacote anthro; microcefalia (−2 e −3 DP) conferida na orientação da OMS de 2016 e macrocefalia (> +2 DP) em documento da Sociedade Brasileira de Pediatria.
 
 **Fórmula e pontos de corte:** Escore-Z pelo método LMS: z = ((medida/M)^L − 1) / (L × S). Nos indicadores de peso, além de ±3 DP usa-se o escore restrito da OMS (distância entre 2 e 3 DP). < −3 microcefalia grave · −3 a < −2 microcefalia · −2 a +2 adequado · > +2 macrocefalia.
 
 **Fontes:**
 
 - WHO Multicentre Growth Reference Study Group. WHO Child Growth Standards (2006): tabelas LMS oficiais do pacote anthro e algoritmo do próprio pacote. [link](https://www.who.int/tools/child-growth-standards/standards) — *documento oficial*. Tabelas LMS copiadas sem alteração dos pacotes oficiais; algoritmo portado do código-fonte dos pacotes (idade em dias arredondada, correção de ±0,7 cm deitado/em pé, interpolação). Gabarito da própria OMS nos testes.
-- WHO. Screening, assessment and management of neonates and infants with complications associated with Zika virus exposure in utero. 2016. [link](https://www.who.int/publications/i/item/WHO-ZIKV-MOC-16.3-Rev.2) — *documento oficial*. Seção 3.1.1: microcefalia = perímetro cefálico mais de 2 desvios-padrão abaixo da mediana para idade e sexo; grave = mais de 3 desvios-padrão abaixo.
+- WHO. Screening, assessment and management of neonates and infants with complications associated with Zika virus exposure in utero. 2016. [link](https://iris.who.int/handle/10665/204475) — *documento oficial*. Seção 3.1.1: microcefalia = perímetro cefálico mais de 2 desvios-padrão abaixo da mediana para idade e sexo; grave = mais de 3 desvios-padrão abaixo.
+- Sociedade Brasileira de Pediatria. O perímetro cefálico e sua relação com diferentes diagnósticos em pediatria. Documento científico, 2025. [link](https://www.sbp.com.br/fileadmin/user_upload/sbp/2025/outubro/30/24316d-DC_PerimetroCefalico_relacao_DiferDiagnostPediatria.pdf) — *documento oficial*. Macrocefalia: perímetro cefálico acima de 2 desvios-padrão da média esperada.
 
 **Ressalvas:**
 
-- O corte de macrocefalia (> +2 DP) é convencional e não tem fonte conferida nesta auditoria.
+- A SBP também manda considerar macrocefalia quando o perímetro cresce 2 cm por mês no primeiro semestre; o app avalia só a medida isolada.
 
 **Exemplo resolvido:**
 
@@ -1165,7 +1198,7 @@ Tabela oficial da OMS e algoritmo do pacote anthro; os cortes de microcefalia (�
 
 ## IMC/Idade (OMS 5–19)
 
-`oms-imc-idade-5-19` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`oms-imc-idade-5-19` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Tabela oficial da OMS 2007 e algoritmo do pacote anthroplus; classificação do SISVAN (Quadros 8 e 13), inclusive a extensão até 19 anos e 11 meses.
 
@@ -1190,7 +1223,7 @@ Tabela oficial da OMS 2007 e algoritmo do pacote anthroplus; classificação do 
 
 ## Estatura/Idade (OMS 5–19)
 
-`oms-estatura-idade-5-19` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`oms-estatura-idade-5-19` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Tabela oficial da OMS 2007 e algoritmo do pacote anthroplus; classificação do SISVAN (Quadro 14).
 
@@ -1211,7 +1244,7 @@ Tabela oficial da OMS 2007 e algoritmo do pacote anthroplus; classificação do 
 
 ## Peso/Idade (OMS 5–10)
 
-`oms-peso-idade-5-10` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`oms-peso-idade-5-10` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Tabela oficial da OMS 2007 (publicada só até 10 anos) e algoritmo do pacote anthroplus; classificação do SISVAN (Quadro 5).
 
@@ -1232,36 +1265,41 @@ Tabela oficial da OMS 2007 (publicada só até 10 anos) e algoritmo do pacote an
 
 ## Gomez
 
-`gomez` · versão v1 · **Conferência pendente** (conferido em 24/09/2026)
+`gomez` · versão v2 · **Conferido na fonte** (conferido em 23/12/2026)
 
-A mediana vem da tabela oficial da OMS (conferida). As faixas de Gómez aparecem em reprodução aberta como 76–90 / 61–75 / < 60%, com limites que não coincidem exatamente com os do app; o artigo original só existe como imagem digitalizada.
+Faixas conferidas no artigo original de 1956, republicado pela OMS em 2000, e mediana na tabela oficial da OMS.
 
-**Fórmula e pontos de corte:** % da mediana = peso ÷ mediana OMS de peso para a idade × 100. ≥ 90% sem desnutrição · 75–89,9% 1º grau · 60–74,9% 2º grau · < 60% 3º grau.
+**Fórmula e pontos de corte:** % da mediana = peso ÷ mediana OMS de peso para a idade × 100. > 90% sem desnutrição · > 75 a 90% 1º grau · > 60 a 75% 2º grau · até 60% 3º grau.
 
 **Fontes:**
 
-- Gómez F, Ramos Galván R, Frenk S et al. Mortality in second and third degree malnutrition. J Trop Pediatr. 1956;2:77-83 (republicado em Bull World Health Organ. 2000;78(10):1275-80). [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC2560616/) — *fonte não acessada*. Artigo original; não conferido (imagem digitalizada).
+- Gómez F, Ramos Galván R, Frenk S et al. Mortality in second and third degree malnutrition. J Trop Pediatr. 1956;2:77-83 (republicado em Bull World Health Organ. 2000;78(10):1275-80). [link](https://iris.who.int/handle/10665/267993) — *texto completo da fonte*. Texto original: 1º grau com 76–90% do peso médio teórico para a idade; 2º grau com 61–75%; 3º grau "nunca mais que 60 por cento".
 - WHO Multicentre Growth Reference Study Group. WHO Child Growth Standards (2006): tabelas LMS oficiais do pacote anthro e algoritmo do próprio pacote. [link](https://www.who.int/tools/child-growth-standards/standards) — *documento oficial*. Mediana de peso-para-idade (tabela oficial).
 - Sandler A. The legacy of a standard of normality in child nutrition research. SSM Popul Health. 2021;15:100865. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC8319510/) — *reprodução em artigo aberto*. Gómez et al. (1956): peso para a idade 76–90% da mediana = 1º grau, 61–75% = 2º grau, menos de 60% = 3º grau.
 
 **Ressalvas:**
 
 - Os autores usavam a referência da época; o app usa a mediana dos Padrões OMS 2006, que é a prática atual (ADR 0002).
-- Nos valores exatos dos limites a reprodução e o app podem divergir (ex.: 90% é 1º grau na reprodução e sem desnutrição no app; 75% é 2º grau na reprodução e 1º grau no app). Nada foi alterado sem o texto original.
+- O artigo escreve faixas inteiras (76–90, 61–75, até 60). O app põe os valores fracionados entre elas na faixa mais leve (ex.: 75,4% é 1º grau).
+- Muitas reproduções modernas deslocam os limites (75 a < 90%, 60 a < 75%, < 60%); no valor exato de 90, 75 ou 60% vale aqui o texto original.
+
+**Mudanças:**
+
+- 23/12/2026 (v2): Limites corrigidos pelo artigo original: 90%, 75% e 60% exatos passam a ser 1º, 2º e 3º grau (antes saíam um grau mais leves).
 
 **Exemplo resolvido:**
 
 - Entradas: age_months = 12, sex = male, weight_kg = 7
-- Cálculo: Menino, 365 dias: mediana OMS = 9,646 kg. 7,0 ÷ 9,646 × 100 = 72,57% → 60 a 74,9% → desnutrição de 2º grau.
+- Cálculo: Menino, 365 dias: mediana OMS = 9,646 kg. 7,0 ÷ 9,646 × 100 = 72,57% → acima de 60 até 75% → desnutrição de 2º grau.
 - Resultado: percent_of_median = 72,57, reference_median = 9,65 · classificação `desnutricao_segundo_grau`
 
 <a id="waterlow"></a>
 
 ## Waterlow
 
-`waterlow` · versão v1 · **Conferência pendente** (conferido em 24/09/2026)
+`waterlow` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
-As medianas vêm das tabelas oficiais da OMS (conferidas) e o corte de 90% do peso para a estatura foi conferido em reprodução aberta; o de 95% da estatura para a idade ainda não. O artigo original só existe como imagem digitalizada.
+Medianas das tabelas oficiais da OMS e cortes de 90% (peso para a estatura) e 95% (estatura para a idade) conferidos em reproduções abertas; o artigo original só existe como imagem digitalizada.
 
 **Fórmula e pontos de corte:** P/E = peso ÷ mediana OMS de peso-para-estatura × 100; E/I = estatura ÷ mediana OMS de estatura-para-idade × 100. P/E < 90% = déficit atual; E/I < 95% = déficit crônico.
 
@@ -1270,6 +1308,12 @@ As medianas vêm das tabelas oficiais da OMS (conferidas) e o corte de 90% do pe
 - Waterlow JC. Classification and definition of protein-calorie malnutrition. BMJ. 1972;3(5826):566-9. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC1785878/) — *fonte não acessada*. Artigo original; não conferido (imagem digitalizada).
 - WHO Multicentre Growth Reference Study Group. WHO Child Growth Standards (2006): tabelas LMS oficiais do pacote anthro e algoritmo do próprio pacote. [link](https://www.who.int/tools/child-growth-standards/standards) — *documento oficial*. Medianas de peso-para-estatura e estatura-para-idade (tabelas oficiais).
 - Sandler A. The legacy of a standard of normality in child nutrition research. SSM Popul Health. 2021;15:100865. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC8319510/) — *reprodução em artigo aberto*. Waterlow (1972), peso para a estatura: graus 90–80, 80–70 e < 70% da mediana (abaixo de 90% = desnutrição atual). O corte de 95% da estatura para a idade não aparece nessa reprodução.
+- Heinrich-Weltzien R, Zorn C, Monse B, Kromeyer-Hauschild K. Relationship between malnutrition and the number of permanent teeth in Filipino 10- to 13-year-olds. Biomed Res Int. 2013;2013:205950. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC3773387/) — *reprodução em artigo aberto*. Waterlow: déficit leve com 87,5–95% da estatura para a idade ou 80–90% do peso para a estatura (abaixo de 95% e de 90%).
+- Ezzat MA, Albassam EM, Aldajani EA et al. Implementation of new indicators of pediatric malnutrition and comparison to previous indicators. Int J Pediatr Adolesc Med. 2022;9(4):216-24. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC10019954/) — *reprodução em artigo aberto*. Critérios de Waterlow: peso para a estatura > 90% e estatura para a idade > 95% são normais.
+
+**Ressalvas:**
+
+- O app separa só presença ou ausência de déficit (os quatro quadros de Waterlow); os graus leve, moderado e grave não são mostrados.
 
 **Exemplo resolvido:**
 
@@ -1281,7 +1325,7 @@ As medianas vêm das tabelas oficiais da OMS (conferidas) e o corte de 90% do pe
 
 ## Necessidade Energética Infantil
 
-`necessidade-energetica-infantil` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`necessidade-energetica-infantil` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Os 34 valores de kcal/kg/dia conferidos nas Tabelas 4.5 (meninos) e 4.6 (meninas) do relatório FAO/OMS/ONU (2004).
 
@@ -1305,7 +1349,7 @@ Os 34 valores de kcal/kg/dia conferidos nas Tabelas 4.5 (meninos) e 4.6 (meninas
 
 ## Anemia (OMS)
 
-`anemia-oms` · versão v2 · **Conferido na fonte** (conferido em 24/09/2026)
+`anemia-oms` · versão v2 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Cortes de gravidade (Tabela 3) e ajustes da hemoglobina pela altitude da residência (Tabela 4) e pelo tabagismo (Tabela 5) conferidos na diretriz da OMS de 2024, que substitui a de 2011.
 
@@ -1337,7 +1381,7 @@ Cortes de gravidade (Tabela 3) e ajustes da hemoglobina pela altitude da residê
 
 ## Ferritina (OMS)
 
-`ferritina-oms` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`ferritina-oms` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Cortes conferidos na Tabela 1 e na recomendação 1.2 da diretriz da OMS de 2020.
 
@@ -1362,7 +1406,7 @@ Cortes conferidos na Tabela 1 e na recomendação 1.2 da diretriz da OMS de 2020
 
 ## Diagnóstico Glicêmico
 
-`glicemia-diagnostico` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`glicemia-diagnostico` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Todos os critérios conferidos na Tabela 1 e nas recomendações R1 e R5 da diretriz vigente da SBD.
 
@@ -1390,9 +1434,9 @@ Todos os critérios conferidos na Tabela 1 e nas recomendações R1 e R5 da dire
 
 ## HOMA-IR
 
-`homa-ir` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`homa-ir` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
-Corte brasileiro de 2,71 conferido (BRAMS); a constante 405 é a conversão de 22,5 (glicose em mmol/L) para mg/dL, e o 22,5 de Matthews (1985) não foi conferido no texto original.
+Constante 22,5 conferida no artigo original (Matthews, 1985) e corte brasileiro de 2,71 no texto do BRAMS.
 
 **Fórmula e pontos de corte:** HOMA-IR = glicemia de jejum (mg/dL) × insulina de jejum (µUI/mL) ÷ 405. Resistência à insulina se > 2,71.
 
@@ -1400,7 +1444,12 @@ Corte brasileiro de 2,71 conferido (BRAMS); a constante 405 é a conversão de 2
 
 - Geloneze B, Vasques ACJ, Stabe CFC et al. HOMA1-IR and HOMA2-IR indexes in identifying insulin resistance and metabolic syndrome: Brazilian Metabolic Syndrome Study (BRAMS). Arq Bras Endocrinol Metab. 2009;53(2):281-7. [link](https://www.scielo.br/j/abem/a/Fb4KV8mksGnjn9LzfQtQRqR/?lang=en) — *texto completo da fonte*. Texto completo: corte de 2,71 identificado antes pelo grupo (Geloneze 2006) e 2,7 no BRAMS.
 - Geloneze B, Repetto EM, Geloneze SR et al. The threshold value for insulin resistance (HOMA-IR) in an admixtured population. IR in the Brazilian Metabolic Syndrome Study. Diabetes Res Clin Pract. 2006;72(2):219-20. [link](https://pubmed.ncbi.nlm.nih.gov/16310881/) — *resumo da fonte (PubMed)*. Carta original com o valor de corte.
-- Matthews DR, Hosker JP, Rudenski AS et al. Homeostasis model assessment: insulin resistance and beta-cell function from fasting plasma glucose and insulin concentrations in man. Diabetologia. 1985;28(7):412-9. [link](https://pubmed.ncbi.nlm.nih.gov/3899825/) — *resumo da fonte (PubMed)*. Modelo HOMA; o resumo não traz a constante 22,5.
+- Matthews DR, Hosker JP, Rudenski AS et al. Homeostasis model assessment: insulin resistance and beta-cell function from fasting plasma glucose and insulin concentrations in man. Diabetologia. 1985;28(7):412-9. [link](https://doi.org/10.1007/BF00280883) — *texto completo da fonte*. Resistência = insulina ÷ (22,5 × e^(−ln glicose)), o mesmo que glicose (mmol/L) × insulina ÷ 22,5; aproximação do modelo. Com 1 mmol/L = 18 mg/dL, 22,5 × 18 = 405.
+- Schrank Y, Fontes R, Perozo AFDF et al. Proposal for fasting insulin and HOMA-IR reference intervals based on an extensive Brazilian laboratory database. Arch Endocrinol Metab. 2024;68:e230483. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC11554367/) — *resumo da fonte (PubMed)*. 21.684 adultos do Rio de Janeiro: intervalo de referência do HOMA-IR de 0,39 a 2,86, compatível com o corte de 2,71.
+
+**Ressalvas:**
+
+- O HOMA-IR depende do método de dosagem da insulina; compare resultados do mesmo laboratório.
 
 **Exemplo resolvido:**
 
@@ -1412,7 +1461,7 @@ Corte brasileiro de 2,71 conferido (BRAMS); a constante 405 é a conversão de 2
 
 ## Perfil Lipídico
 
-`perfil-lipidico` · versão v2 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`perfil-lipidico` · versão v2 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
 LDL-c pela equação de Martin/Hopkins, recomendada pela SBC 2025 para todos. A tabela de 180 fatores foi conferida em duas fontes independentes (Tabela 1 da SBC 2017 e o pacote LDLcalc), que coincidem em 179 das 180 células; o artigo original traz a tabela só como imagem. Valores desejáveis conferidos na SBC 2025 (iguais aos de 2017).
 
@@ -1447,7 +1496,7 @@ LDL-c pela equação de Martin/Hopkins, recomendada pela SBC 2025 para todos. A 
 
 ## CKD-EPI 2021
 
-`ckd-epi-2021` · versão v1 · **Conferido na fonte** (conferido em 24/09/2026)
+`ckd-epi-2021` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
 Coeficientes conferidos no texto completo do artigo (NEJM 2021) e categorias G1–G5 na diretriz KDIGO 2024.
 
@@ -1472,7 +1521,7 @@ Coeficientes conferidos no texto completo do artigo (NEJM 2021) e categorias G1�
 
 ## Cockcroft-Gault
 
-`cockcroft-gault` · versão v1 · **Conferido, com ressalvas** (conferido em 24/09/2026)
+`cockcroft-gault` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
 Redução de 15% para mulheres conferida no resumo; a fórmula (que no artigo está numa figura) foi conferida por equivalência com uma reprodução aberta em unidades SI.
 

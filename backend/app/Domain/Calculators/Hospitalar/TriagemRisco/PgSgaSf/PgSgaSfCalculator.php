@@ -27,16 +27,21 @@ final class PgSgaSfCalculator extends AbstractCalculator
 
     public function version(): string
     {
-        return 'v1';
+        return 'v2';
     }
 
+    /**
+     * Máximos do formulário oficial (Pt-Global, v3.22.15): box 1 soma até 4 pontos
+     * pela perda de peso e 1 pelas últimas 2 semanas; boxes 2 e 4 valem o maior
+     * item marcado; box 3 soma os sintomas.
+     */
     public function inputsSchema(): array
     {
         return [
-            'box1_weight_history_score' => ['required', 'numeric', 'min:0', 'max:4'],
+            'box1_weight_history_score' => ['required', 'numeric', 'min:0', 'max:5'],
             'box2_food_intake_score' => ['required', 'numeric', 'min:0', 'max:4'],
             'box3_symptoms_score' => ['required', 'numeric', 'min:0', 'max:24'],
-            'box4_activity_function_score' => ['required', 'numeric', 'min:0', 'max:4'],
+            'box4_activity_function_score' => ['required', 'numeric', 'min:0', 'max:3'],
         ];
     }
 

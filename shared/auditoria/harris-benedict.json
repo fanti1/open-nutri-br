@@ -1,7 +1,7 @@
 {
   "slug": "harris-benedict",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Coeficientes da revisão de Roza & Shizgal (1984) conferidos em reprodução aberta; o resumo original não os traz.",
   "formula": "Homens: 88,362 + 13,397 × peso + 4,799 × estatura (cm) − 5,677 × idade. Mulheres: 447,593 + 9,247 × peso + 3,098 × estatura (cm) − 4,330 × idade.",
   "sources": [

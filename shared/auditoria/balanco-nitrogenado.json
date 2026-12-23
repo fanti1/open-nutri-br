@@ -1,7 +1,7 @@
 {
   "slug": "balanco-nitrogenado",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Fórmula clínica padrão conferida em reprodução aberta; a fonte original citada (Blackburn, 1977) não foi acessada.",
   "formula": "BN = proteína ingerida (g) ÷ 6,25 − (nitrogênio ureico urinário 24 h + 4).",
   "sources": [

@@ -14,6 +14,15 @@ Use só as seções Adicionado, Alterado, Corrigido, Removido e Segurança, e it
 
 ## [Não lançado]
 
+### Alterado
+- Fontes dos 55 métodos conferidas de novo: 37 conferidos na fonte, 18 com ressalvas e nenhum pendente.
+- PG-SGA SF: cada box explica se os pontos se somam ou se vale só o maior.
+
+### Corrigido
+- Classificação de Gómez: 90%, 75% e 60% exatos seguem o artigo original (1º, 2º e 3º grau); antes saíam um grau mais leves.
+- % de perda de peso: grave só acima do corte de cada período; em mais de 6 meses, grave é mais de 20%.
+- PG-SGA SF: o box 1 aceita até 5 pontos e o box 4 até 3, como no formulário oficial.
+
 ## [1.0.0] - 2026-11-19
 
 Primeira versão aberta.

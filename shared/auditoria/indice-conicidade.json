@@ -1,7 +1,7 @@
 {
   "slug": "indice-conicidade",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Fórmula (constante 0,109) e pontos de corte conferidos no texto completo de Pitanga & Lessa (2004).",
   "formula": "IC = cintura (m) / (0,109 × √(peso (kg) / estatura (m))). Risco coronariano elevado: ≥ 1,25 (homens) · ≥ 1,18 (mulheres).",
   "sources": [
@@ -17,10 +17,18 @@
       "pmid": "1890438",
       "evidence": "nao_acessado",
       "checked": "Proposta original do índice; não acessada (sem resumo)."
+    },
+    {
+      "citation": "Silva YFR, Martins CA, Cattafesta M, Haraguchi FK. Cut-off values of the conicity index for cardiovascular risk assessment and abdominal obesity in the Brazilian population. Nutrition. 2025;139:112853.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40554928/",
+      "pmid": "40554928",
+      "evidence": "resumo",
+      "checked": "Pesquisa Nacional de Saúde 2013 (6.111 adultos de 30 a 74 anos): propõe cortes de 1,344 (homens) e 1,285 (mulheres)."
     }
   ],
   "notes": [
-    "Pontos de corte derivados de adultos de 30 a 74 anos de Salvador (BA)."
+    "Pontos de corte derivados de adultos de 30 a 74 anos de Salvador (BA).",
+    "Um estudo nacional de 2025 propõe cortes maiores (1,344 / 1,285). Como recebeu comentário e réplica na mesma revista, o app mantém 1,25 / 1,18; perto do corte, considere os dois."
   ],
   "changes": [],
   "example": {

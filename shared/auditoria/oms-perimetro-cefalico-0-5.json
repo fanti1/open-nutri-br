@@ -1,8 +1,8 @@
 {
   "slug": "oms-perimetro-cefalico-0-5",
-  "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
-  "summary": "Tabela oficial da OMS e algoritmo do pacote anthro; os cortes de microcefalia (−2 e −3 DP) conferidos na orientação da OMS de 2016. O corte de macrocefalia (> +2 DP) não tem fonte conferida.",
+  "status": "conferido",
+  "verified_at": "2026-12-23",
+  "summary": "Tabela oficial da OMS e algoritmo do pacote anthro; microcefalia (−2 e −3 DP) conferida na orientação da OMS de 2016 e macrocefalia (> +2 DP) em documento da Sociedade Brasileira de Pediatria.",
   "formula": "Escore-Z pelo método LMS: z = ((medida/M)^L − 1) / (L × S). Nos indicadores de peso, além de ±3 DP usa-se o escore restrito da OMS (distância entre 2 e 3 DP). < −3 microcefalia grave · −3 a < −2 microcefalia · −2 a +2 adequado · > +2 macrocefalia.",
   "sources": [
     {
@@ -13,13 +13,19 @@
     },
     {
       "citation": "WHO. Screening, assessment and management of neonates and infants with complications associated with Zika virus exposure in utero. 2016.",
-      "url": "https://www.who.int/publications/i/item/WHO-ZIKV-MOC-16.3-Rev.2",
+      "url": "https://iris.who.int/handle/10665/204475",
       "evidence": "documento_oficial",
       "checked": "Seção 3.1.1: microcefalia = perímetro cefálico mais de 2 desvios-padrão abaixo da mediana para idade e sexo; grave = mais de 3 desvios-padrão abaixo."
+    },
+    {
+      "citation": "Sociedade Brasileira de Pediatria. O perímetro cefálico e sua relação com diferentes diagnósticos em pediatria. Documento científico, 2025.",
+      "url": "https://www.sbp.com.br/fileadmin/user_upload/sbp/2025/outubro/30/24316d-DC_PerimetroCefalico_relacao_DiferDiagnostPediatria.pdf",
+      "evidence": "documento_oficial",
+      "checked": "Macrocefalia: perímetro cefálico acima de 2 desvios-padrão da média esperada."
     }
   ],
   "notes": [
-    "O corte de macrocefalia (> +2 DP) é convencional e não tem fonte conferida nesta auditoria."
+    "A SBP também manda considerar macrocefalia quando o perímetro cresce 2 cm por mês no primeiro semestre; o app avalia só a medida isolada."
   ],
   "changes": [],
   "example": {

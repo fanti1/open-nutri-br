@@ -1,16 +1,16 @@
 {
   "slug": "jackson-pollock-7",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
-  "summary": "Coeficientes conferidos em reprodução aberta; os artigos originais só têm resumo aberto.",
+  "verified_at": "2026-12-23",
+  "summary": "Homens: coeficientes conferidos na Tabela 4 do artigo original. Mulheres: conferidos em reprodução aberta; o original só tem resumo aberto.",
   "formula": "Σ de 7 dobras (peitoral, axilar média, tríceps, subescapular, abdominal, suprailíaca, coxa). Homens: D = 1,112 − 0,00043499·Σ + 0,00000055·Σ² − 0,00028826·idade. Mulheres: D = 1,097 − 0,00046971·Σ + 0,00000056·Σ² − 0,00012828·idade. %G (Siri) = (4,95/D − 4,50) × 100.",
   "sources": [
     {
       "citation": "Jackson AS, Pollock ML. Generalized equations for predicting body density of men. Br J Nutr. 1978;40(3):497-504.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/718832/",
+      "url": "https://doi.org/10.1079/bjn19780152",
       "pmid": "718832",
-      "evidence": "resumo",
-      "checked": "Artigo original dos homens; coeficientes não estão no resumo."
+      "evidence": "texto_completo",
+      "checked": "Tabela 4, 7 dobras: 1,112 / 0,00043499 / 0,00000055 / 0,00028826 (homens de 18 a 61 anos)."
     },
     {
       "citation": "Jackson AS, Pollock ML, Ward A. Generalized equations for predicting body density of women. Med Sci Sports Exerc. 1980;12(3):175-81.",
@@ -33,7 +33,8 @@
     }
   ],
   "notes": [
-    "As equações das mulheres foram validadas de 18 a 55 anos; o app aceita até 61."
+    "As equações das mulheres foram validadas de 18 a 55 anos; o app aceita até 61.",
+    "No artigo das mulheres os autores pedem cautela acima de 40 anos."
   ],
   "changes": [],
   "example": {

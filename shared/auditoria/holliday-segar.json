@@ -1,8 +1,8 @@
 {
   "slug": "holliday-segar",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
-  "summary": "Regra 100 / 50 / 20 mL/kg conferida em revisão aberta; o artigo original (1957) não foi acessado.",
+  "verified_at": "2026-12-23",
+  "summary": "Regra 100 / 50 / 20 mL/kg conferida em diretriz oficial (NICE NG29) para crianças e adolescentes; para adultos é uma extensão de uso, sem fonte primária conferida.",
   "formula": "Até 10 kg: 100 mL/kg · 10–20 kg: 1.000 mL + 50 mL/kg acima de 10 kg · > 20 kg: 1.500 mL + 20 mL/kg acima de 20 kg.",
   "sources": [
     {
@@ -18,10 +18,24 @@
       "pmid": "40077059",
       "evidence": "reproducao",
       "checked": "Holliday-Segar: 100 mL/kg nos primeiros 10 kg; 50 mL/kg nos 10 kg seguintes; 20 mL/kg por kg acima de 20 kg."
+    },
+    {
+      "citation": "NICE. Intravenous fluid therapy in children and young people in hospital (NG29).",
+      "url": "https://www.nice.org.uk/guidance/ng29/chapter/Recommendations",
+      "evidence": "documento_oficial",
+      "checked": "Manutenção pela fórmula de Holliday-Segar: 100 mL/kg/dia nos primeiros 10 kg, 50 nos 10 kg seguintes e 20 acima de 20 kg; raramente mais de 2.500 mL (sexo masculino) ou 2.000 mL (feminino) em 24 h."
+    },
+    {
+      "citation": "NICE. Intravenous fluid therapy in adults in hospital (CG174).",
+      "url": "https://www.nice.org.uk/guidance/cg174/chapter/1-Recommendations",
+      "evidence": "documento_oficial",
+      "checked": "Adultos: manutenção de 25–30 mL/kg/dia de água, e não a regra de Holliday-Segar."
     }
   ],
   "notes": [
-    "A mesma revisão lembra que recém-nascidos e lactentes pequenos costumam precisar de volumes individualizados, e que o resultado é um ponto de partida a ajustar pelo estado de hidratação e pela doença."
+    "A mesma revisão lembra que recém-nascidos e lactentes pequenos costumam precisar de volumes individualizados, e que o resultado é um ponto de partida a ajustar pelo estado de hidratação e pela doença.",
+    "Em adultos a regra costuma dar mais que os 25–30 mL/kg/dia da NICE (ex.: 70 kg → 2.500 mL, contra 1.750 a 2.100 mL). Use com cautela.",
+    "O app não limita o resultado; a NICE avisa que raramente se passa de 2.500 mL (sexo masculino) ou 2.000 mL (feminino) por dia."
   ],
   "changes": [],
   "example": {

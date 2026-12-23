@@ -11,6 +11,7 @@ import {
   type Lms,
   type WhoTableName,
 } from '../../growth/growth';
+import { exceeds } from '../support/cutoff';
 import { makeCalculator } from '../support/makeCalculator';
 import { round2 } from '../support/round';
 import type { Calculator, Classifier, LifeStage } from '../types';
@@ -114,12 +115,13 @@ function growthCalculator(
   formula: (inputs: PediatricInputs) => Record<string, number>,
   classifier: Classifier<PediatricInputs>,
   category = 'curvas_crescimento',
+  version = 'v1',
 ): Calculator<PediatricInputs> {
   return makeCalculator<PediatricInputs>({
     slug,
     module: 'pediatria',
     category,
-    version: 'v1',
+    version,
     reference: { method, citation },
     lifeStages: CHILD,
     formula,
@@ -196,7 +198,10 @@ export const pesoIdade5a10Calculator = growthCalculator(
   weightForAgeClassifier,
 );
 
-/** ≥ 90% sem desnutrição; 75–89,9% 1º grau; 60–74,9% 2º grau; < 60% 3º grau. Gómez et al., 1956. */
+/**
+ * > 90% sem desnutrição; 76–90% 1º grau; 61–75% 2º grau; até 60% 3º grau.
+ * Gómez et al., 1956 (conferido no texto republicado pela OMS, Bull WHO, 2000).
+ */
 export const gomezCalculator = growthCalculator(
   'gomez',
   'Classificação de Gomez (% de adequação peso/idade)',
@@ -208,12 +213,13 @@ export const gomezCalculator = growthCalculator(
   },
   (result) => {
     const percent = result.percent_of_median;
-    if (percent >= 90) return 'sem_desnutricao';
-    if (percent >= 75) return 'desnutricao_primeiro_grau';
-    if (percent >= 60) return 'desnutricao_segundo_grau';
+    if (exceeds(percent, 90)) return 'sem_desnutricao';
+    if (exceeds(percent, 75)) return 'desnutricao_primeiro_grau';
+    if (exceeds(percent, 60)) return 'desnutricao_segundo_grau';
     return 'desnutricao_terceiro_grau';
   },
   'classificacao_nutricional',
+  'v2',
 );
 
 /** Peso/estatura (corte 90%) × estatura/idade (corte 95%). Waterlow, BMJ, 1972. */

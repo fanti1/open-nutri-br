@@ -3,6 +3,18 @@
   "cases": [
     { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 99.5, "period_days": 7 }, "expected": { "values": { "percentage": 0.5 }, "classification": "sem_perda_significativa" } },
     { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 99, "period_days": 7 }, "expected": { "values": { "percentage": 1.0 }, "classification": "perda_significativa" } },
-    { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 97, "period_days": 7 }, "expected": { "values": { "percentage": 3.0 }, "classification": "perda_severa" } }
+    { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 97, "period_days": 7 }, "expected": { "values": { "percentage": 3.0 }, "classification": "perda_severa" } },
+    { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 98, "period_days": 7 }, "expected": { "values": { "percentage": 2.0 }, "classification": "perda_significativa" } },
+    { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 97.9, "period_days": 7 }, "expected": { "values": { "percentage": 2.1 }, "classification": "perda_severa" } },
+    { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 95, "period_days": 30 }, "expected": { "values": { "percentage": 5.0 }, "classification": "perda_significativa" } },
+    { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 94.9, "period_days": 30 }, "expected": { "values": { "percentage": 5.1 }, "classification": "perda_severa" } },
+    { "inputs": { "usual_weight_kg": 80, "current_weight_kg": 74, "period_days": 90 }, "expected": { "values": { "percentage": 7.5 }, "classification": "perda_significativa" } },
+    { "inputs": { "usual_weight_kg": 80, "current_weight_kg": 73.8, "period_days": 90 }, "expected": { "values": { "percentage": 7.75 }, "classification": "perda_severa" } },
+    { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 90, "period_days": 180 }, "expected": { "values": { "percentage": 10.0 }, "classification": "perda_significativa" } },
+    { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 89.9, "period_days": 180 }, "expected": { "values": { "percentage": 10.1 }, "classification": "perda_severa" } },
+    { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 88, "period_days": 300 }, "expected": { "values": { "percentage": 12.0 }, "classification": "perda_significativa" } },
+    { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 80, "period_days": 365 }, "expected": { "values": { "percentage": 20.0 }, "classification": "perda_significativa" } },
+    { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 79.9, "period_days": 365 }, "expected": { "values": { "percentage": 20.1 }, "classification": "perda_severa" } },
+    { "inputs": { "usual_weight_kg": 100, "current_weight_kg": 91, "period_days": 300 }, "expected": { "values": { "percentage": 9.0 }, "classification": "sem_perda_significativa" } }
   ]
 }

@@ -29,7 +29,7 @@ export const pgSgaSfCalculator = makeCalculator<PgSgaSfInputs>({
   slug: 'pg-sga-sf',
   module: 'hospitalar',
   category: 'triagem_risco',
-  version: 'v1',
+  version: 'v2',
   reference: {
     method: 'PG-SGA SF (Patient-Generated SGA — Short Form)',
     citation: 'Ottery FD, Nutrition, 1996; Bauer J, Capra S, Ferguson M, Eur J Clin Nutr, 2002.',

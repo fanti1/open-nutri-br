@@ -1,7 +1,7 @@
 {
   "slug": "imc-idoso",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Cortes do idoso (Lipschitz, 1994) conferidos nas notas oficiais do SISVAN.",
   "formula": "IMC = peso (kg) / altura (m)². ≤ 22,0 baixo peso · > 22,0 e < 27,0 eutrofia (peso adequado) · ≥ 27,0 sobrepeso.",
   "sources": [

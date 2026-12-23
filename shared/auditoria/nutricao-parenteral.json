@@ -1,7 +1,7 @@
 {
   "slug": "nutricao-parenteral",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Conta aritmética: nitrogênio = proteína ÷ 6,25 e relação = kcal não proteicas ÷ g de N. A classificação por faixa \"recomendada\" (100–150 kcal/g N), que não tinha fonte conferida, foi retirada.",
   "formula": "N (g) = proteína (g) ÷ 6,25; relação = kcal não proteicas ÷ N (g). Sem classificação.",
   "sources": [

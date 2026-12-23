@@ -1,7 +1,7 @@
 {
   "slug": "necessidade-energetica-infantil",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Os 34 valores de kcal/kg/dia conferidos nas Tabelas 4.5 (meninos) e 4.6 (meninas) do relatório FAO/OMS/ONU (2004).",
   "formula": "kcal/dia = kcal/kg da tabela (por sexo, idade em anos completos e atividade) × peso.",
   "sources": [

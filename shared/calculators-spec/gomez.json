@@ -2,6 +2,13 @@
   "slug": "gomez",
   "cases": [
     { "inputs": { "age_months": 12, "sex": "male", "weight_kg": 7.0 }, "expected": { "values": { "percent_of_median": 72.57, "reference_median": 9.65 }, "classification": "desnutricao_segundo_grau" } },
-    { "inputs": { "age_months": 12, "sex": "male", "weight_kg": 9.646 }, "expected": { "values": { "percent_of_median": 100.0 }, "classification": "sem_desnutricao" } }
+    { "inputs": { "age_months": 12, "sex": "male", "weight_kg": 9.646 }, "expected": { "values": { "percent_of_median": 100.0 }, "classification": "sem_desnutricao" } },
+    { "inputs": { "age_months": 12, "sex": "male", "weight_kg": 8.6814 }, "expected": { "values": { "percent_of_median": 90.0, "reference_median": 9.65 }, "classification": "desnutricao_primeiro_grau" } },
+    { "inputs": { "age_months": 12, "sex": "male", "weight_kg": 7.2345 }, "expected": { "values": { "percent_of_median": 75.0, "reference_median": 9.65 }, "classification": "desnutricao_segundo_grau" } },
+    { "inputs": { "age_months": 12, "sex": "male", "weight_kg": 5.7876 }, "expected": { "values": { "percent_of_median": 60.0, "reference_median": 9.65 }, "classification": "desnutricao_terceiro_grau" } },
+    { "inputs": { "age_months": 12, "sex": "male", "weight_kg": 8.69 }, "expected": { "values": { "percent_of_median": 90.09, "reference_median": 9.65 }, "classification": "sem_desnutricao" } },
+    { "inputs": { "age_months": 12, "sex": "male", "weight_kg": 7.25 }, "expected": { "values": { "percent_of_median": 75.16, "reference_median": 9.65 }, "classification": "desnutricao_primeiro_grau" } },
+    { "inputs": { "age_months": 12, "sex": "male", "weight_kg": 5.8 }, "expected": { "values": { "percent_of_median": 60.13, "reference_median": 9.65 }, "classification": "desnutricao_segundo_grau" } },
+    { "inputs": { "age_months": 12, "sex": "male", "weight_kg": 5.0 }, "expected": { "values": { "percent_of_median": 51.83, "reference_median": 9.65 }, "classification": "desnutricao_terceiro_grau" } }
   ]
 }

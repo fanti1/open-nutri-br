@@ -1,7 +1,7 @@
 {
   "slug": "perfil-lipidico",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "LDL-c pela equação de Martin/Hopkins, recomendada pela SBC 2025 para todos. A tabela de 180 fatores foi conferida em duas fontes independentes (Tabela 1 da SBC 2017 e o pacote LDLcalc), que coincidem em 179 das 180 células; o artigo original traz a tabela só como imagem. Valores desejáveis conferidos na SBC 2025 (iguais aos de 2017).",
   "formula": "Não-HDL-c = CT − HDL-c. LDL-c (Martin/Hopkins) = não-HDL-c − TG ÷ fator, com o fator (mediana da razão TG:VLDL-c) da tabela de 180 células: 30 faixas de TG (7–49 … 400–13.975 mg/dL) × 6 faixas de não-HDL-c (< 100, 100–129, 130–159, 160–189, 190–219, ≥ 220 mg/dL). Com TG > 800 mg/dL o LDL-c não é estimado (avaliar o não-HDL-c). Desejável: CT < 190, HDL-c > 40, TG < 150 (jejum) ou < 175 (sem jejum).",
   "sources": [

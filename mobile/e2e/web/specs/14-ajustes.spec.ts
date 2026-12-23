@@ -64,9 +64,9 @@ test.describe('Mais: perfil, aparência, referências e privacidade', () => {
     await onboard(page);
     await page.goto('/referencias');
     for (const [status, count] of [
-      ['Conferido na fonte', '31'],
-      ['Conferido, com ressalvas', '19'],
-      ['Conferência pendente', '5'],
+      ['Conferido na fonte', '37'],
+      ['Conferido, com ressalvas', '18'],
+      ['Conferência pendente', '0'],
       ['Divergência encontrada', '0'],
     ]) {
       await expect(page.getByText(status, { exact: true }).first()).toBeVisible();

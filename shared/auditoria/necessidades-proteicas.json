@@ -1,7 +1,7 @@
 {
   "slug": "necessidades-proteicas",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Conta aritmética (peso × g/kg/dia) com a meta escolhida pelo profissional. As recomendações mostradas como orientação foram conferidas no texto completo das diretrizes da ESPEN.",
   "formula": "Proteína (g/dia) = peso (kg) × meta (g/kg/dia), com a meta entre 0,3 e 3,0 g/kg/dia.",
   "sources": [

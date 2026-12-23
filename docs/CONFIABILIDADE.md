@@ -15,13 +15,13 @@ Um erro numa calculadora clínica é um risco para o paciente, não só um bug. 
 
 ## Auditoria científica pública
 
-Cada um dos 55 métodos foi confrontado com a fonte (ADR 0010), e o resultado é aberto a qualquer pessoa:
+Cada um dos 55 métodos foi confrontado com a fonte (ADR 0010, revalidada na ADR 0016), e o resultado é aberto a qualquer pessoa:
 
 - **No app**: em cada calculadora, "Sobre o método e referência" mostra a fórmula e os pontos de corte usados, cada fonte com o que foi conferido nela e o grau de acesso (texto completo, documento oficial, resumo, reprodução em artigo aberto ou não acessada), ressalvas, mudanças e um **exemplo resolvido** que dá para refazer à mão. Métodos com conferência pendente ou divergência mostram um aviso antes do formulário. Em Mais → Referências e auditoria está o panorama.
 - **No repositório**: [docs/METODOS.md](METODOS.md), gerado dos mesmos dados (`shared/auditoria/*.json`).
 - **Verificável**: o exemplo publicado de cada método é um vetor de teste — o PHPUnit e o Jest confirmam que as duas implementações dão exatamente o resultado publicado, e o Jest faz isso também digitando o exemplo no formulário do app.
 - **Contestável**: o modelo de issue "Divergência científica" recebe apontamentos de qualquer usuário (método, fonte com página/tabela, valor esperado).
 
-Situação em 24/09/2026: **31 conferidos na fonte · 19 conferidos com ressalvas** (parte conferida em resumo ou em reprodução aberta) **· 5 com conferência pendente** (Gómez, Waterlow, % de perda de peso de Blackburn, PG-SGA SF e PNI: a fonte original é fechada ou só existe como imagem digitalizada) **· nenhuma divergência**. As divergências encontradas foram corrigidas com fonte conferida, vetor de teste novo e versão nova da fórmula (ADR 0010): VCT pelo PAL da FAO, proteína e líquidos com meta escolhida pelo profissional, classificação global da ASG pelo avaliador, LDL-c por Martin/Hopkins, anemia pela OMS 2024, RCQ com "≥" da OMS 2008, e retiradas as classificações sem fonte (relação kcal:N da parenteral e faixas do PNI). Nada foi alterado de memória: cada registro diz o que falta e por quê.
+Situação em 23/12/2026: **37 conferidos na fonte · 18 conferidos com ressalvas** (parte conferida em resumo ou em reprodução aberta) **· nenhum pendente · nenhuma divergência**. A revalidação de dezembro (ADR 0016) corrigiu os limites de Gómez, a tabela de % de perda de peso e os pontos máximos do PG-SGA SF. As divergências encontradas foram corrigidas com fonte conferida, vetor de teste novo e versão nova da fórmula (ADR 0010): VCT pelo PAL da FAO, proteína e líquidos com meta escolhida pelo profissional, classificação global da ASG pelo avaliador, LDL-c por Martin/Hopkins, anemia pela OMS 2024, RCQ com "≥" da OMS 2008, e retiradas as classificações sem fonte (relação kcal:N da parenteral e faixas do PNI). Nada foi alterado de memória: cada registro diz o que falta e por quê.
 
 > A auditoria torna a conferência rápida e objetiva, mas não substitui a revisão por um nutricionista responsável antes do uso assistencial.

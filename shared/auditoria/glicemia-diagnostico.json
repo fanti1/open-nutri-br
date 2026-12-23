@@ -1,7 +1,7 @@
 {
   "slug": "glicemia-diagnostico",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Todos os critérios conferidos na Tabela 1 e nas recomendações R1 e R5 da diretriz vigente da SBD.",
   "formula": "Pré-diabetes / diabetes a partir de: jejum 100 / 126 mg/dL · HbA1c 5,7 / 6,5% · TOTG 1 h 155 / 209 mg/dL · TOTG 2 h 140 / 200 mg/dL. Vale o exame mais alterado.",
   "sources": [

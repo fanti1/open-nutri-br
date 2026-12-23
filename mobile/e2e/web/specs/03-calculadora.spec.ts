@@ -105,10 +105,38 @@ test.describe('Tela da calculadora', () => {
     await expect.poll(() => page.evaluate(() => window.__opened ?? [])).toEqual([expect.stringMatching(/^https?:\/\//)]);
   });
 
-  test('método com conferência pendente avisa antes do formulário', async ({ page }) => {
+  test('método com conferência pendente avisa antes do formulário; conferido, não', async ({ page }) => {
     await onboard(page);
     await page.goto('/calculadora/gomez');
+    await expect(page.getByRole('button', { name: 'Sobre o método e referência' })).toBeVisible();
+    await expect(page.getByText('Ver a auditoria do método')).toHaveCount(0);
+
+    // Hoje nenhum método está pendente: marca um como pendente no app servido, para o aviso seguir testado.
+    let changed = false;
+    await page.route(/\/entry-[^/]+\.js$/, async (route) => {
+      const response = await route.fetch();
+      const code = await response.text();
+      const body = code.replace(/(slug:"gomez",.*?audit:\{status:)"conferido"/s, '$1"pendente"');
+      changed = body !== code;
+      await route.fulfill({ response, body });
+    });
+    await page.reload();
     await expect(page.getByText('Conferência pendente').first()).toBeVisible();
     await expect(page.getByText('Ver a auditoria do método')).toBeVisible();
+    expect(changed).toBe(true);
+  });
+
+  test('PG-SGA SF: limites de cada box iguais aos do formulário oficial', async ({ page }) => {
+    await onboard(page);
+    await page.goto('/calculadora/pg-sga-sf?faixa=adulto');
+    await page.getByRole('tab', { name: 'Feminino', exact: true }).click();
+    const box = (name: string) => page.getByLabel(new RegExp(`^${name}`));
+    await box('Box 1').fill('5');
+    await box('Box 2').fill('0');
+    await box('Box 3').fill('1');
+    await box('Box 4').fill('4');
+    await expect(page.getByText('Máximo 3.')).toBeVisible();
+    await box('Box 4').fill('3');
+    await expect(page.getByLabel(/^Resultado: .*\b9\b/).first()).toBeVisible();
   });
 });

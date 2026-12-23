@@ -1,7 +1,7 @@
 {
   "slug": "valor-calorico-total",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "VCT = TMB × PAL, com o PAL na faixa e nas categorias de estilo de vida da Tabela 5.3 da FAO/OMS/ONU; o exemplo resolvido é o do próprio relatório (seção 5.4.1).",
   "formula": "VCT = TMB × PAL, com PAL de 1,40 a 2,40. Estilo de vida (Tabela 5.3): sedentário ou atividade leve 1,40–1,69 · ativo ou moderadamente ativo 1,70–1,99 · vigorosamente ativo 2,00–2,40.",
   "sources": [

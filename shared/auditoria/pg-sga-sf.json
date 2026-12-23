@@ -1,15 +1,15 @@
 {
   "slug": "pg-sga-sf",
-  "status": "pendente",
-  "verified_at": "2026-09-24",
-  "summary": "As faixas de triagem são as mais usadas, mas o formulário oficial (e o valor máximo de cada box) não pôde ser conferido.",
+  "status": "conferido",
+  "verified_at": "2026-12-23",
+  "summary": "Pontos máximos de cada box e faixas de triagem conferidos no formulário oficial (Pt-Global, versão métrica 3.22.15).",
   "formula": "Total = box 1 + box 2 + box 3 + box 4. 0–1 sem intervenção · 2–3 educação nutricional · 4–8 intervenção por nutricionista · ≥ 9 intervenção crítica.",
   "sources": [
     {
-      "citation": "Ottery FD. Definition of standardized nutritional assessment and interventional pathways in oncology. Nutrition. 1996;12(1 Suppl):S15-9; formulário oficial PG-SGA (Pt-Global).",
-      "url": "https://pt-global.org",
-      "evidence": "nao_acessado",
-      "checked": "Formulário oficial; não acessado."
+      "citation": "Ottery FD. Patient-Generated Subjective Global Assessment (PG-SGA), formulário oficial, versão métrica 3.22.15. Pt-Global Institute.",
+      "url": "https://pt-global.org/wp-content/uploads/2016/07/PG-SGA-Metric-version-3.22.15-std-logo.pdf",
+      "evidence": "documento_oficial",
+      "checked": "Box 1 até 5 (4 pela perda de peso + 1 pelas últimas 2 semanas), box 2 até 4, box 3 soma dos sintomas (até 24), box 4 até 3. Triagem: 0–1, 2–3, 4–8, ≥ 9."
     },
     {
       "citation": "Uso das faixas de pontuação do PG-SGA SF (0-3, 4-8, 9 ou mais) em artigo de acesso aberto.",
@@ -19,9 +19,16 @@
     }
   ],
   "notes": [
-    "Limites aceitos por box no app: 0–4, 0–4, 0–24, 0–4. O box 1 do formulário pode somar pontos extras (perda nas últimas 2 semanas); conferir no formulário oficial."
+    "Os boxes 1 e 3 somam pontos; nos boxes 2 e 4 vale só o item de maior pontuação.",
+    "As faixas de triagem foram publicadas para o PG-SGA completo; o app as aplica ao total da forma resumida (boxes 1 a 4), como nos artigos que a usam."
   ],
-  "changes": [],
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "version": "v2",
+      "text": "Limites de cada box iguais aos do formulário oficial: box 1 aceita até 5 (antes 4) e box 4 até 3 (antes 4)."
+    }
+  ],
   "example": {
     "spec_case": 0,
     "calculation": "0 + 0 + 0 + 0 = 0 → sem necessidade de intervenção."

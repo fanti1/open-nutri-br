@@ -1,7 +1,7 @@
 {
   "slug": "cintura-quadril",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Cortes conferidos na Tabela A1 do relatório da OMS (2008): RCQ ≥ 0,90 (homens) e ≥ 0,85 (mulheres) indicam risco substancialmente aumentado de complicações metabólicas. O próprio relatório diz que a tabela reúne cortes \"atribuídos à OMS\" e não faz recomendação nova.",
   "formula": "RCQ = cintura (cm) / quadril (cm). Risco aumentado se RCQ ≥ 0,90 (homens) ou ≥ 0,85 (mulheres).",
   "sources": [

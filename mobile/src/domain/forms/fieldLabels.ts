@@ -170,7 +170,6 @@ const OPTION_LABELS: Record<string, string> = {
 };
 
 const ASG_HINT = 'A = bem nutrido · B = moderadamente desnutrido/suspeita · C = gravemente desnutrido';
-const PG_SGA_HINT = 'Pontuação do box conforme o formulário oficial PG-SGA.';
 
 /** Escala oficial de cada item dos instrumentos de pontuação, exibida sob o campo. */
 const FIELD_HINTS: Record<string, string> = {
@@ -193,10 +192,10 @@ const FIELD_HINTS: Record<string, string> = {
   global_rating:
     'A ASG é o julgamento do avaliador, não uma soma. No estudo de Detsky, o que mais pesou foi a perda de gordura subcutânea, a perda muscular e a perda de peso. ' +
     ASG_HINT,
-  box1_weight_history_score: PG_SGA_HINT,
-  box2_food_intake_score: PG_SGA_HINT,
-  box3_symptoms_score: PG_SGA_HINT,
-  box4_activity_function_score: PG_SGA_HINT,
+  box1_weight_history_score: 'Some os pontos do box: até 4 pela perda de peso e mais 1 se perdeu peso nas últimas 2 semanas (0 a 5).',
+  box2_food_intake_score: 'Use só o item marcado de maior pontuação; não some (0 a 4).',
+  box3_symptoms_score: 'Some os pontos de todos os sintomas marcados (0 a 24).',
+  box4_activity_function_score: 'Use só o item marcado de maior pontuação; não some (0 a 3).',
   age_months: 'Pode usar fração (ex.: 18,5 meses).',
   pregnant: 'Gestantes têm ponto de corte próprio na OMS, por trimestre.',
   altitude_m: 'A OMS (2024) desconta da hemoglobina de 0,4 g/dL (500–999 m) a 3,3 g/dL (4.500–4.999 m). Em branco, sem ajuste.',

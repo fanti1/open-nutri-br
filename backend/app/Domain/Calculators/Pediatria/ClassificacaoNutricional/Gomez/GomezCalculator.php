@@ -20,6 +20,11 @@ final class GomezCalculator extends WhoGrowthCalculator
         return 'classificacao_nutricional';
     }
 
+    public function version(): string
+    {
+        return 'v2';
+    }
+
     public function inputsSchema(): array
     {
         return [

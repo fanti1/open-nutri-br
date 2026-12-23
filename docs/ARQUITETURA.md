@@ -49,6 +49,7 @@ Em [`docs/adr/`](adr/):
 [0012 Desempenho](adr/0012-desempenho.md) ·
 [0013 Sobre, ajuda, relato de erros e repositório aberto](adr/0013-sobre-ajuda-e-repositorio-aberto.md) ·
 [0014 Visual "Vivo"](adr/0014-visual-vivo.md) ·
-[0015 Testes ponta a ponta](adr/0015-testes-ponta-a-ponta.md)
+[0015 Testes ponta a ponta](adr/0015-testes-ponta-a-ponta.md) ·
+[0016 Revalidação das fontes](adr/0016-revalidacao-das-fontes.md)
 
 O ícone do app tem fonte vetorial em `mobile/assets/icon.svg`: um "O" aberto (*Open*) com cabinho e folha (*Nutri*), nas cores da marca.

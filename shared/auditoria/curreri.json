@@ -1,7 +1,7 @@
 {
   "slug": "curreri",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Fórmula (25 kcal/kg + 40 kcal por % de superfície queimada) conferida em reproduções abertas; o artigo original (1974) não foi acessado.",
   "formula": "kcal/dia = 25 × peso (kg) + 40 × %SCQ.",
   "sources": [

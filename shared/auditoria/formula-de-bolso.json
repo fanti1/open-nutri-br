@@ -1,7 +1,7 @@
 {
   "slug": "formula-de-bolso",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Conta aritmética (peso × fator escolhido pelo profissional). As faixas de kcal/kg foram conferidas nas diretrizes da ESPEN.",
   "formula": "GET = peso (kg) × fator (20 a 35 kcal/kg/dia, escolhido pelo profissional).",
   "sources": [

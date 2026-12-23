@@ -1,7 +1,7 @@
 {
   "slug": "cunningham",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Equação conferida no resumo do artigo original.",
   "formula": "TMB = 500 + 22 × massa magra (kg); massa magra = peso × (1 − %G/100).",
   "sources": [

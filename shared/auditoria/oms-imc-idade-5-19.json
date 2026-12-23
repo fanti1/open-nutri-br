@@ -1,7 +1,7 @@
 {
   "slug": "oms-imc-idade-5-19",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Tabela oficial da OMS 2007 e algoritmo do pacote anthroplus; classificação do SISVAN (Quadros 8 e 13), inclusive a extensão até 19 anos e 11 meses.",
   "formula": "Escore-Z pelo método LMS: z = ((medida/M)^L − 1) / (L × S). Nos indicadores de peso, além de ±3 DP usa-se o escore restrito da OMS (distância entre 2 e 3 DP). < −3 magreza acentuada · −3 a < −2 magreza · −2 a +1 eutrofia · > +1 a +2 sobrepeso · > +2 a +3 obesidade · > +3 obesidade grave. De 19 anos e 1 mês a 19 anos e 11 meses usam-se os valores de 19 anos completos.",
   "sources": [

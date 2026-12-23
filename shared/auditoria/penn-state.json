@@ -1,7 +1,7 @@
 {
   "slug": "penn-state",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Equações 2003b e 2010 conferidas em resumos originais e em revisão aberta; escolha automática da versão conferida no resumo de 2011.",
   "formula": "Mifflin-St Jeor com peso atual. 2003b: 0,96 × Mifflin + 31 × Ve + 167 × Tmax − 6212. 2010 (≥ 60 anos e IMC ≥ 30): 0,71 × Mifflin + 85 × Tmax + 64 × Ve − 3085.",
   "sources": [

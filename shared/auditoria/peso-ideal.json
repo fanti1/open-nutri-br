@@ -1,7 +1,7 @@
 {
   "slug": "peso-ideal",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Fórmula de Devine conferida em reprodução aberta; o artigo original (1974) não é indexado e não foi acessado.",
   "formula": "Estatura em polegadas = metros × 39,3701. Homens: 50 + 2,3 × (polegadas − 60). Mulheres: 45,5 + 2,3 × (polegadas − 60).",
   "sources": [

@@ -1,7 +1,7 @@
 {
   "slug": "swinamer",
   "status": "conferido",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Equação conferida no resumo do artigo original.",
   "formula": "GE (kcal/dia) = 945 × SC (m²) − 6,4 × idade + 108 × T (°C) + 24,2 × f (irpm) + 817 × VC (L) − 4349.",
   "sources": [

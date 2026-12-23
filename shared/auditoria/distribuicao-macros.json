@@ -1,8 +1,8 @@
 {
   "slug": "distribuicao-macros",
-  "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
-  "summary": "Faixas AMDR (45–65% carboidrato, 20–35% lipídio, 10–35% proteína) conferidas em reprodução aberta; fatores de Atwater (4 e 9 kcal/g) convencionais.",
+  "status": "conferido",
+  "verified_at": "2026-12-23",
+  "summary": "Faixas AMDR (45–65% carboidrato, 20–35% lipídio, 10–35% proteína) e fatores de Atwater (4 e 9 kcal/g) conferidos em documentos oficiais.",
   "formula": "gramas = VCT × % / 100 ÷ 4 (carboidrato, proteína) ou ÷ 9 (lipídio). Faixas aceitas: carboidrato 45–65%, proteína 10–35%, lipídio 20–35%; a soma precisa ser 100%.",
   "sources": [
     {
@@ -17,6 +17,18 @@
       "pmid": "41306666",
       "evidence": "reproducao",
       "checked": "AMDR do IOM: carboidratos 45–65% da energia, lipídios 20–35%, proteínas 10–35%."
+    },
+    {
+      "citation": "U.S. Department of Agriculture; U.S. Department of Health and Human Services. Dietary Guidelines for Americans, 2020-2025.",
+      "url": "https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf",
+      "evidence": "documento_oficial",
+      "checked": "Apêndice, metas diárias (19 anos ou mais): AMDR de proteína 10–35%, carboidrato 45–65% e lipídio 20–35% da energia."
+    },
+    {
+      "citation": "FAO. Food energy: methods of analysis and conversion factors. FAO Food and Nutrition Paper 77. Rome, 2003.",
+      "url": "https://www.fao.org/4/y5022e/y5022e04.htm",
+      "evidence": "documento_oficial",
+      "checked": "Seção 3.5.1, sistema geral de Atwater: 4 kcal/g para proteína e carboidrato, 9 kcal/g para lipídio."
     }
   ],
   "notes": [

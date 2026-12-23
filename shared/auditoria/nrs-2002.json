@@ -1,7 +1,7 @@
 {
   "slug": "nrs-2002",
   "status": "conferido_com_ressalvas",
-  "verified_at": "2026-09-24",
+  "verified_at": "2026-12-23",
   "summary": "Tabela de pontuação (estado nutricional e gravidade da doença, 0 a 3), ajuste de idade e corte ≥ 3 conferidos em reprodução aberta; o formulário original da ESPEN (2002) não foi acessado.",
   "formula": "Total = escore do estado nutricional (0–3) + escore de gravidade da doença (0–3) + 1 se idade ≥ 70 anos. Total ≥ 3 → risco nutricional.",
   "sources": [
@@ -24,10 +24,17 @@
       "pmid": "32656004",
       "evidence": "reproducao",
       "checked": "Tabela 2 (NRS 2002): itens de 0 a 3 para estado nutricional (perda de peso > 5% em 3, 2 ou 1 mês — ou > 15% em 3 meses —, IMC 18,5–20,5 ou < 18,5 com estado geral comprometido, ingestão 50–75%, 25–50% ou 0–25%) e para gravidade da doença; + 1 ponto se ≥ 70 anos; total ≥ 3 indica avaliação e intervenção."
+    },
+    {
+      "citation": "Rasmussen HH, Holst M, Kondrup J. Measuring nutritional risk in hospitals. Clin Epidemiol. 2010;2:209-16.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2964075/",
+      "pmid": "21042553",
+      "evidence": "reproducao",
+      "checked": "Tabela do NRS-2002 em artigo com um dos autores do método: APACHE > 10 vale 3; idade ≥ 70 anos soma 1; total ≥ 3 é risco nutricional."
     }
   ],
   "notes": [
-    "A reprodução traz \"APACHE 10\" para o escore 3 de gravidade; o formulário usual é \"APACHE > 10\", como no app."
+    "Uma das reproduções traz \"APACHE 10\" para o escore 3 de gravidade; a de Rasmussen e Kondrup confirma \"APACHE > 10\", como no app."
   ],
   "changes": [],
   "example": {

@@ -66,6 +66,8 @@ limites de PAL, RCQ). Nenhuma diferença entre PHP e TypeScript, nem nos
 valores, nem na classificação, nem em quais entradas são recusadas.
 
 ### Pendentes (fonte não acessível nesta auditoria)
+> Resolvidos em dezembro de 2026: veja a [ADR 0016](0016-revalidacao-das-fontes.md).
+
 Gómez e Waterlow (artigos originais só como imagem digitalizada; a reprodução
 de Gómez traz limites de faixa que não coincidem exatamente com os do app),
 % de perda de peso (tabela de Blackburn, 1977), PG-SGA SF (formulário oficial)
