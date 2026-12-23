@@ -139,4 +139,28 @@ test.describe('Tela da calculadora', () => {
     await box('Box 4').fill('3');
     await expect(page.getByLabel(/^Resultado: .*\b9\b/).first()).toBeVisible();
   });
+
+  test('perfil salvo para um público que o método deixou de atender é pedido de novo', async ({ page }) => {
+    await onboard(page);
+    // Simula a versão antiga, em que o Holliday-Segar ainda valia para adultos.
+    const bundle = /\/entry-[^/]+\.js$/;
+    let changed = false;
+    await page.route(bundle, async (route) => {
+      const response = await route.fetch();
+      const code = await response.text();
+      const body = code.replace(/(slug:"holliday-segar",.*?life_stages:\[)"crianca"\]/s, '$1"crianca","adulto"]');
+      changed = body !== code;
+      await route.fulfill({ response, body });
+    });
+    await page.goto('/calculadora/holliday-segar');
+    await page.getByRole('tab', { name: 'Adulto', exact: true }).click();
+    await page.getByRole('tab', { name: 'Feminino', exact: true }).click();
+    await expect(page.getByText('Perfil salvo para esta calculadora')).toBeVisible();
+    expect(changed).toBe(true);
+
+    await page.unroute(bundle);
+    await page.reload();
+    await expect(page.getByText('Escolha o sexo para começar. Fica salvo para esta calculadora.')).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Adulto', exact: true })).toBeDisabled();
+  });
 });

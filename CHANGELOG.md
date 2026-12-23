@@ -16,6 +16,8 @@ Use só as seções Adicionado, Alterado, Corrigido, Removido e Segurança, e it
 
 ### Alterado
 - Fontes dos 55 métodos conferidas de novo: 37 conferidos na fonte, 18 com ressalvas e nenhum pendente.
+- Índice de conicidade: cortes do estudo nacional de 2025 (1,344 em homens e 1,285 em mulheres), no lugar dos de uma amostra de Salvador.
+- Holliday-Segar: só para crianças e adolescentes, como na diretriz; para adultos, use Ingestão de líquidos (25 a 30 mL/kg/dia na hidratação venosa de manutenção).
 - PG-SGA SF: cada box explica se os pontos se somam ou se vale só o maior.
 
 ### Corrigido

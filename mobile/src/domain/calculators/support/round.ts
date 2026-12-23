@@ -33,6 +33,11 @@ export function round2(value: number): number {
   return roundHalfUp(value, 2);
 }
 
+/** 3 casas — índice de conicidade, cujos pontos de corte têm três casas. */
+export function round3(value: number): number {
+  return roundHalfUp(value, 3);
+}
+
 /** 4 casas — densidade corporal (g/mL) perde informação com 2. */
 export function round4(value: number): number {
   return roundHalfUp(value, 4);

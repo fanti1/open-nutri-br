@@ -73,7 +73,7 @@ final class CalculatorCatalog
         'cockcroft-gault' => ['short_description' => 'Clearance de creatinina estimado', 'icon_key' => 'kidney', 'sort_order' => 660],
 
         'relacao-cintura-estatura' => ['short_description' => 'Adiposidade central (NICE)', 'icon_key' => 'ruler', 'sort_order' => 42],
-        'indice-conicidade' => ['short_description' => 'Adiposidade abdominal e risco coronariano', 'icon_key' => 'circle', 'sort_order' => 44],
+        'indice-conicidade' => ['short_description' => 'Adiposidade abdominal e risco cardiovascular', 'icon_key' => 'circle', 'sort_order' => 44],
         'jackson-pollock-3' => ['short_description' => '% de gordura por 3 dobras cutâneas', 'icon_key' => 'pinch', 'sort_order' => 52],
         'jackson-pollock-7' => ['short_description' => '% de gordura por 7 dobras cutâneas', 'icon_key' => 'pinch', 'sort_order' => 54],
         'durnin-womersley' => ['short_description' => '% de gordura por 4 dobras cutâneas', 'icon_key' => 'pinch', 'sort_order' => 56],

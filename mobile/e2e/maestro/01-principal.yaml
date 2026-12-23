@@ -19,7 +19,7 @@ name: Fluxo principal no Android (nativo)
 - tapOn: "Calculadoras"
 - assertVisible: "Para quem é o cálculo?"
 - tapOn: "Idoso.*"
-- assertVisible: "40 métodos validados para idosos.*"
+- assertVisible: "39 métodos validados para idosos.*"
 - tapOn: "Consultório"
 - tapOn: "IMC do Idoso"
 - assertVisible: "Para quem é o cálculo\\?"

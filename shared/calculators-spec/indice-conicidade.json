@@ -1,8 +1,14 @@
 {
   "slug": "indice-conicidade",
   "cases": [
-    { "inputs": { "waist_cm": 100, "weight_kg": 85, "height_cm": 175, "sex": "male" }, "expected": { "values": { "conicity_index": 1.32 }, "classification": "risco_coronariano_elevado" } },
-    { "inputs": { "waist_cm": 80, "weight_kg": 60, "height_cm": 165, "sex": "male" }, "expected": { "values": { "conicity_index": 1.22 }, "classification": "sem_risco_coronariano_elevado" } },
-    { "inputs": { "waist_cm": 80, "weight_kg": 60, "height_cm": 165, "sex": "female" }, "expected": { "values": { "conicity_index": 1.22 }, "classification": "risco_coronariano_elevado" } }
+    { "inputs": { "waist_cm": 100, "weight_kg": 85, "height_cm": 175, "sex": "male" }, "expected": { "values": { "conicity_index": 1.316 }, "classification": "sem_risco_cardiovascular_elevado" } },
+    { "inputs": { "waist_cm": 80, "weight_kg": 60, "height_cm": 165, "sex": "male" }, "expected": { "values": { "conicity_index": 1.217 }, "classification": "sem_risco_cardiovascular_elevado" } },
+    { "inputs": { "waist_cm": 80, "weight_kg": 60, "height_cm": 165, "sex": "female" }, "expected": { "values": { "conicity_index": 1.217 }, "classification": "sem_risco_cardiovascular_elevado" } },
+    { "inputs": { "waist_cm": 94, "weight_kg": 70, "height_cm": 170, "sex": "male" }, "expected": { "values": { "conicity_index": 1.344 }, "classification": "risco_cardiovascular_elevado" } },
+    { "inputs": { "waist_cm": 87.7, "weight_kg": 61, "height_cm": 170, "sex": "male" }, "expected": { "values": { "conicity_index": 1.343 }, "classification": "sem_risco_cardiovascular_elevado" } },
+    { "inputs": { "waist_cm": 83.2, "weight_kg": 60, "height_cm": 170, "sex": "female" }, "expected": { "values": { "conicity_index": 1.285 }, "classification": "risco_cardiovascular_elevado" } },
+    { "inputs": { "waist_cm": 85.2, "weight_kg": 63, "height_cm": 170, "sex": "female" }, "expected": { "values": { "conicity_index": 1.284 }, "classification": "sem_risco_cardiovascular_elevado" } },
+    { "inputs": { "waist_cm": 110, "weight_kg": 85, "height_cm": 175, "sex": "male" }, "expected": { "values": { "conicity_index": 1.448 }, "classification": "risco_cardiovascular_elevado" } },
+    { "inputs": { "waist_cm": 95, "weight_kg": 65, "height_cm": 160, "sex": "female" }, "expected": { "values": { "conicity_index": 1.367 }, "classification": "risco_cardiovascular_elevado" } }
   ]
 }

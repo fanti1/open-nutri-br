@@ -16,11 +16,17 @@
       "url": "https://www.espen.org/files/ESPEN-Guidelines/ESPEN_guideline_on_clincal_nutrition_and_hydration_in_geriatrics.pdf",
       "evidence": "texto_completo",
       "checked": "Idosos: oferecer pelo menos 1,6 L/dia de bebidas às mulheres e 2,0 L/dia aos homens, salvo condição clínica que peça outra conduta (mostrado como orientação no formulário)."
+    },
+    {
+      "citation": "NICE. Intravenous fluid therapy in adults in hospital (CG174).",
+      "url": "https://www.nice.org.uk/guidance/cg174/chapter/1-Recommendations",
+      "evidence": "documento_oficial",
+      "checked": "Adultos internados com hidratação venosa de manutenção: 25–30 mL/kg/dia de água (mostrado como orientação no formulário)."
     }
   ],
   "notes": [
     "O app não escolhe o volume: a necessidade hídrica depende do quadro clínico (febre, perdas, insuficiência cardíaca ou renal etc.).",
-    "Para crianças e para a manutenção em pacientes internados há a calculadora de Holliday-Segar."
+    "Para crianças e adolescentes há a calculadora de Holliday-Segar."
   ],
   "changes": [
     {

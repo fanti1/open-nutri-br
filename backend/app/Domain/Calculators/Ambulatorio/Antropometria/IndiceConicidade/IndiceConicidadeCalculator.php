@@ -27,7 +27,7 @@ final class IndiceConicidadeCalculator extends AbstractCalculator
 
     public function version(): string
     {
-        return 'v1';
+        return 'v2';
     }
 
     public function inputsSchema(): array
@@ -44,7 +44,7 @@ final class IndiceConicidadeCalculator extends AbstractCalculator
     {
         return new CalculatorReference(
             method: 'Índice de conicidade (adiposidade abdominal)',
-            citation: 'Valdez R, A simple model-based index of abdominal adiposity, J Clin Epidemiol, 1991; pontos de corte: Pitanga FJG, Lessa I, Sensibilidade e especificidade do índice de conicidade como discriminador do risco coronariano de adultos em Salvador, Brasil, Rev Bras Epidemiol, 2004.',
+            citation: 'Valdez R, A simple model-based index of abdominal adiposity, J Clin Epidemiol, 1991; pontos de corte: Silva YFR et al., Cut-off values of the conicity index for cardiovascular risk assessment and abdominal obesity in the Brazilian population, Nutrition, 2025.',
         );
     }
 

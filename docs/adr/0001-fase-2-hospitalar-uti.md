@@ -67,3 +67,4 @@ primária para desempatar, não publicamos.
 - `holliday-segar` é a primeira calculadora do catálogo com
   `lifeStages: [Child, Adult, Elderly]` — demonstra que o sistema de faixa
   etária reflete corretamente quando um método realmente se aplica a todas as idades.
+  (Revisto na ADR 0016: a regra vale só para crianças e adolescentes.)

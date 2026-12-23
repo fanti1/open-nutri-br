@@ -24,6 +24,6 @@ export const hollidaySegarCalculator = makeCalculator<HollidaySegarInputs>({
     method: 'Necessidade Hídrica (Holliday-Segar)',
     citation: 'Holliday MA, Segar WE, Pediatrics, 1957.',
   },
-  lifeStages: ['crianca', 'adulto', 'idoso'],
+  lifeStages: ['crianca'],
   formula: hollidaySegarFormula,
 });

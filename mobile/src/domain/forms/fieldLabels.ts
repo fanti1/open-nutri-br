@@ -204,7 +204,7 @@ const FIELD_HINTS: Record<string, string> = {
   ferritin_ng_ml: 'ng/mL equivale a µg/L.',
   protein_g_per_kg:
     'ESPEN: 1,3 no doente crítico (UTI, 2023) · pelo menos 1,0 em polimórbidos internados (2018) e em idosos (2019). A recomendação tradicional para adultos saudáveis é 0,8.',
-  ml_per_kg: 'Idosos (ESPEN, 2019): oferecer pelo menos 1,6 L/dia de bebidas às mulheres e 2,0 L/dia aos homens, salvo condição clínica que peça outra conduta.',
+  ml_per_kg: 'Hidratação venosa de manutenção em adultos (NICE CG174): 25 a 30 mL/kg/dia. Idosos (ESPEN, 2019): oferecer pelo menos 1,6 L/dia de bebidas às mulheres e 2,0 L/dia aos homens, salvo condição clínica que peça outra conduta.',
   pal: 'FAO (Tabela 5.3): sedentário ou atividade leve 1,40–1,69 · ativo ou moderadamente ativo 1,70–1,99 · vigorosamente ativo 2,00–2,40.',
   hba1c_percent: 'Os quatro exames são opcionais — preencha ao menos um.',
   triglycerides_mg_dl: 'Com TG > 800 mg/dL o LDL-c não é estimado: avalie o não-HDL-c (SBC 2025).',
@@ -223,6 +223,7 @@ export function fieldHint(name: string): string | undefined {
 /** Resultados que precisam de mais de 2 casas decimais para ter sentido clínico. */
 const FIELD_DECIMALS: Record<string, number> = {
   body_density: 4,
+  conicity_index: 3,
 };
 
 /** Valor de resultado formatado em pt-BR com as casas decimais adequadas ao campo. */

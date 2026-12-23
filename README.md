@@ -106,7 +106,7 @@ Depois de instalar, comece pelos [Primeiros passos](docs/guia/01-primeiros-passo
 | MNA-SF | I |
 | Gasto energético em ventilação mecânica e queimados: Penn State (2003b/2010) · Swinamer · Toronto | A, I |
 | Suporte nutricional: Curreri · Balanço nitrogenado · Nutrição parenteral (kcal não proteica : N) · Dieta enteral (taxa de infusão) | A, I |
-| Holliday-Segar | C, A, I |
+| Holliday-Segar | C |
 
 **Pediatria**
 

@@ -45,12 +45,12 @@ final class HollidaySegarCalculator extends AbstractCalculator
     }
 
     /**
-     * Método clássico derivado em crianças (1957), mas amplamente estendido e
-     * usado também para necessidade hídrica de manutenção em adultos hospitalizados.
+     * Só crianças e adolescentes (NICE NG29). Para adultos a NICE (CG174) indica
+     * 25–30 mL/kg/dia: usar a calculadora de ingestão de líquidos.
      */
     public function lifeStages(): array
     {
-        return [LifeStage::Child, LifeStage::Adult, LifeStage::Elderly];
+        return [LifeStage::Child];
     }
 
     protected function formula(): FormulaInterface

@@ -1,5 +1,6 @@
+import { reaches } from '../../support/cutoff';
 import { makeCalculator } from '../../support/makeCalculator';
-import { round2 } from '../../support/round';
+import { round3 } from '../../support/round';
 
 export interface IndiceConicidadeInputs {
   waist_cm: number;
@@ -13,23 +14,23 @@ export function indiceConicidadeFormula(inputs: IndiceConicidadeInputs): Record<
   const waistM = inputs.waist_cm / 100;
   const heightM = inputs.height_cm / 100;
 
-  return { conicity_index: round2(waistM / (0.109 * Math.sqrt(inputs.weight_kg / heightM))) };
+  return { conicity_index: round3(waistM / (0.109 * Math.sqrt(inputs.weight_kg / heightM))) };
 }
 
-/** Risco coronariano elevado em adultos brasileiros: ≥ 1,25 (homens) / ≥ 1,18 (mulheres). Pitanga & Lessa, 2004. */
+/** Risco cardiovascular elevado em adultos brasileiros de 30 a 74 anos: ≥ 1,344 (homens) / ≥ 1,285 (mulheres). Silva et al., 2025. */
 export function indiceConicidadeClassifier(result: Record<string, number>, inputs: IndiceConicidadeInputs): string {
-  const cutoff = inputs.sex === 'male' ? 1.25 : 1.18;
-  return result.conicity_index >= cutoff ? 'risco_coronariano_elevado' : 'sem_risco_coronariano_elevado';
+  const cutoff = inputs.sex === 'male' ? 1.344 : 1.285;
+  return reaches(result.conicity_index, cutoff) ? 'risco_cardiovascular_elevado' : 'sem_risco_cardiovascular_elevado';
 }
 
 export const indiceConicidadeCalculator = makeCalculator<IndiceConicidadeInputs>({
   slug: 'indice-conicidade',
   module: 'ambulatorio',
   category: 'antropometria',
-  version: 'v1',
+  version: 'v2',
   reference: {
     method: 'Índice de conicidade (adiposidade abdominal)',
-    citation: 'Valdez R, J Clin Epidemiol, 1991; pontos de corte: Pitanga FJG, Lessa I, Rev Bras Epidemiol, 2004.',
+    citation: 'Valdez R, J Clin Epidemiol, 1991; pontos de corte: Silva YFR et al., Nutrition, 2025.',
   },
   lifeStages: ['adulto', 'idoso'],
   formula: indiceConicidadeFormula,

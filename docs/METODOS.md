@@ -29,7 +29,7 @@ Grau de acesso a cada fonte: texto completo da fonte · documento oficial · res
 | [Perda de Peso %](#perda-de-peso) | Consultório | A, I | v2 | Conferido, com ressalvas |
 | [Cintura-Quadril](#cintura-quadril) | Consultório | A, I | v2 | Conferido, com ressalvas |
 | [Cintura-Estatura](#relacao-cintura-estatura) | Consultório | A, I | v2 | Conferido na fonte |
-| [Índice de Conicidade](#indice-conicidade) | Consultório | A, I | v1 | Conferido na fonte |
+| [Índice de Conicidade](#indice-conicidade) | Consultório | A, I | v2 | Conferido, com ressalvas |
 | [Gordura Corporal %](#gordura-corporal) | Consultório | A, I | v1 | Conferido na fonte |
 | [Jackson-Pollock (3 dobras)](#jackson-pollock-3) | Consultório | A | v1 | Conferido, com ressalvas |
 | [Jackson-Pollock (7 dobras)](#jackson-pollock-7) | Consultório | A | v1 | Conferido, com ressalvas |
@@ -57,7 +57,7 @@ Grau de acesso a cada fonte: texto completo da fonte · documento oficial · res
 | [Curreri (Queimados)](#curreri) | Hospitalar e Terapia Intensiva | A, I | v1 | Conferido, com ressalvas |
 | [Toronto (Queimados)](#toronto) | Hospitalar e Terapia Intensiva | A, I | v1 | Conferido na fonte |
 | [Balanço Nitrogenado](#balanco-nitrogenado) | Hospitalar e Terapia Intensiva | A, I | v1 | Conferido, com ressalvas |
-| [Holliday-Segar](#holliday-segar) | Hospitalar e Terapia Intensiva | C, A, I | v1 | Conferido, com ressalvas |
+| [Holliday-Segar](#holliday-segar) | Hospitalar e Terapia Intensiva | C | v1 | Conferido na fonte |
 | [Nutrição Parenteral](#nutricao-parenteral) | Hospitalar e Terapia Intensiva | A, I | v2 | Conferido, com ressalvas |
 | [Dieta Enteral](#dieta-enteral) | Hospitalar e Terapia Intensiva | A, I | v1 | Conferido na fonte |
 | [Peso/Idade (OMS)](#oms-peso-idade-0-5) | Pediatria | C | v1 | Conferido na fonte |
@@ -247,28 +247,35 @@ Faixas conferidas no texto oficial da NICE NG246 (recomendação 1.9.14).
 
 ## Índice de Conicidade
 
-`indice-conicidade` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
+`indice-conicidade` · versão v2 · **Conferido, com ressalvas** (conferido em 23/12/2026)
 
-Fórmula (constante 0,109) e pontos de corte conferidos no texto completo de Pitanga & Lessa (2004).
+Fórmula conferida no texto completo de Pitanga e Lessa (2004). Cortes do estudo nacional de Silva et al. (2025), conferidos no resumo e em artigo aberto do mesmo grupo; o texto completo é fechado.
 
-**Fórmula e pontos de corte:** IC = cintura (m) / (0,109 × √(peso (kg) / estatura (m))). Risco coronariano elevado: ≥ 1,25 (homens) · ≥ 1,18 (mulheres).
+**Fórmula e pontos de corte:** IC = cintura (m) / (0,109 × √(peso (kg) / estatura (m))). Risco cardiovascular elevado: ≥ 1,344 (homens) · ≥ 1,285 (mulheres).
 
 **Fontes:**
 
-- Pitanga FJG, Lessa I. Sensibilidade e especificidade do índice de conicidade como discriminador do risco coronariano de adultos em Salvador, Brasil. Rev Bras Epidemiol. 2004;7(3):259-69. [link](https://www.scielo.br/j/rbepid/a/S9YjKJfDvBn6p6Hg3PfxkqG/?lang=pt) — *texto completo da fonte*. Fórmula do índice C com a constante 0,109 e melhores pontos de corte 1,25 (homens) e 1,18 (mulheres), adultos de 30 a 74 anos.
+- Silva YFR, Martins CA, Cattafesta M, Haraguchi FK. Cut-off values of the conicity index for cardiovascular risk assessment and abdominal obesity in the Brazilian population. Nutrition. 2025;139:112853. [link](https://pubmed.ncbi.nlm.nih.gov/40554928/) — *resumo da fonte (PubMed)*. Pesquisa Nacional de Saúde 2013 (6.111 adultos de 30 a 74 anos), risco pelo escore de Framingham: cortes de 1,344 (homens) e 1,285 (mulheres).
+- Silva YFR, do Prado CB, Muniz VM, Haraguchi FK, Salaroli LB. Cardiovascular risk assessed by the conicity index in Brazilian adults: findings from the national health survey. Front Nutr. 2026;13:1688180. [link](https://pmc.ncbi.nlm.nih.gov/articles/PMC12903271/) — *texto completo da fonte*. Aplica os cortes à população brasileira (42.693 adultos): risco com ≥ 1,344 (homens) e ≥ 1,285 (mulheres).
+- Pitanga FJG, Lessa I. Sensibilidade e especificidade do índice de conicidade como discriminador do risco coronariano de adultos em Salvador, Brasil. Rev Bras Epidemiol. 2004;7(3):259-69. [link](https://www.scielo.br/j/rbepid/a/S9YjKJfDvBn6p6Hg3PfxkqG/?lang=pt) — *texto completo da fonte*. Fórmula com a constante 0,109. Cortes antigos do app: 1,25 (homens) e 1,18 (mulheres), de uma amostra de Salvador (BA).
 - Valdez R. A simple model-based index of abdominal adiposity. J Clin Epidemiol. 1991;44(9):955-6. [link](https://pubmed.ncbi.nlm.nih.gov/1890438/) — *fonte não acessada*. Proposta original do índice; não acessada (sem resumo).
-- Silva YFR, Martins CA, Cattafesta M, Haraguchi FK. Cut-off values of the conicity index for cardiovascular risk assessment and abdominal obesity in the Brazilian population. Nutrition. 2025;139:112853. [link](https://pubmed.ncbi.nlm.nih.gov/40554928/) — *resumo da fonte (PubMed)*. Pesquisa Nacional de Saúde 2013 (6.111 adultos de 30 a 74 anos): propõe cortes de 1,344 (homens) e 1,285 (mulheres).
+- IBGE. Pesquisa Nacional de Saúde 2013: microdados. [link](https://ftp.ibge.gov.br/PNS/2013/Microdados/) — *documento oficial*. Cálculo próprio do projeto (18.576 homens e 24.117 mulheres de 30 a 74 anos, com peso amostral): os cortes antigos marcariam 68% dos homens e 82% das mulheres; os atuais, 30% e 48%.
 
 **Ressalvas:**
 
-- Pontos de corte derivados de adultos de 30 a 74 anos de Salvador (BA).
-- Um estudo nacional de 2025 propõe cortes maiores (1,344 / 1,285). Como recebeu comentário e réplica na mesma revista, o app mantém 1,25 / 1,18; perto do corte, considere os dois.
+- Cortes derivados de adultos de 30 a 74 anos; fora dessa idade, use com cautela.
+- O estudo de 2025 recebeu um comentário, com réplica dos autores, na mesma revista; o texto do comentário não é aberto e não foi lido.
+- Um resultado abaixo do corte não afasta risco cardiovascular: o índice é uma triagem e não substitui a avaliação de risco.
+
+**Mudanças:**
+
+- 23/12/2026 (v2): Cortes trocados pelos do estudo nacional: 1,344 (homens) e 1,285 (mulheres), no lugar de 1,25 e 1,18. O índice passa a ter 3 casas decimais.
 
 **Exemplo resolvido:**
 
 - Entradas: waist_cm = 100, weight_kg = 85, height_cm = 175, sex = male
-- Cálculo: √(85 ÷ 1,75) = 6,9693; 0,109 × 6,9693 = 0,7597; 1,00 ÷ 0,7597 = 1,3164 → 1,32. Homem, ≥ 1,25 → risco coronariano elevado.
-- Resultado: conicity_index = 1,32 · classificação `risco_coronariano_elevado`
+- Cálculo: √(85 ÷ 1,75) = 6,9693; 0,109 × 6,9693 = 0,7597; 1,00 ÷ 0,7597 = 1,316. Homem, menor que 1,344 → sem risco cardiovascular elevado.
+- Resultado: conicity_index = 1,316 · classificação `sem_risco_cardiovascular_elevado`
 
 <a id="gordura-corporal"></a>
 
@@ -607,11 +614,12 @@ Conta aritmética (peso × mL/kg/dia) com o volume escolhido pelo profissional. 
 
 - Bischoff SC, Austin P, Boeykens K et al. ESPEN guideline on home enteral nutrition. Clin Nutr. 2020;39(1):5-22. [link](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_guideline_on_home_enteral_nutrition.pdf) — *texto completo da fonte*. Não traz recomendação de volume por kg de peso (motivo da retirada dos 30–35 mL/kg/dia).
 - Volkert D, Beck AM, Cederholm T et al. ESPEN guideline on clinical nutrition and hydration in geriatrics. Clin Nutr. 2019;38(1):10-47. [link](https://www.espen.org/files/ESPEN-Guidelines/ESPEN_guideline_on_clincal_nutrition_and_hydration_in_geriatrics.pdf) — *texto completo da fonte*. Idosos: oferecer pelo menos 1,6 L/dia de bebidas às mulheres e 2,0 L/dia aos homens, salvo condição clínica que peça outra conduta (mostrado como orientação no formulário).
+- NICE. Intravenous fluid therapy in adults in hospital (CG174). [link](https://www.nice.org.uk/guidance/cg174/chapter/1-Recommendations) — *documento oficial*. Adultos internados com hidratação venosa de manutenção: 25–30 mL/kg/dia de água (mostrado como orientação no formulário).
 
 **Ressalvas:**
 
 - O app não escolhe o volume: a necessidade hídrica depende do quadro clínico (febre, perdas, insuficiência cardíaca ou renal etc.).
-- Para crianças e para a manutenção em pacientes internados há a calculadora de Holliday-Segar.
+- Para crianças e adolescentes há a calculadora de Holliday-Segar.
 
 **Mudanças:**
 
@@ -1006,9 +1014,9 @@ Fórmula clínica padrão conferida em reprodução aberta; a fonte original cit
 
 ## Holliday-Segar
 
-`holliday-segar` · versão v1 · **Conferido, com ressalvas** (conferido em 23/12/2026)
+`holliday-segar` · versão v1 · **Conferido na fonte** (conferido em 23/12/2026)
 
-Regra 100 / 50 / 20 mL/kg conferida em diretriz oficial (NICE NG29) para crianças e adolescentes; para adultos é uma extensão de uso, sem fonte primária conferida.
+Regra 100 / 50 / 20 mL/kg conferida em diretriz oficial (NICE NG29), para crianças e adolescentes.
 
 **Fórmula e pontos de corte:** Até 10 kg: 100 mL/kg · 10–20 kg: 1.000 mL + 50 mL/kg acima de 10 kg · > 20 kg: 1.500 mL + 20 mL/kg acima de 20 kg.
 
@@ -1022,8 +1030,12 @@ Regra 100 / 50 / 20 mL/kg conferida em diretriz oficial (NICE NG29) para crianç
 **Ressalvas:**
 
 - A mesma revisão lembra que recém-nascidos e lactentes pequenos costumam precisar de volumes individualizados, e que o resultado é um ponto de partida a ajustar pelo estado de hidratação e pela doença.
-- Em adultos a regra costuma dar mais que os 25–30 mL/kg/dia da NICE (ex.: 70 kg → 2.500 mL, contra 1.750 a 2.100 mL). Use com cautela.
+- Não se aplica a adultos: a NICE (CG174) indica 25–30 mL/kg/dia. Use a calculadora de ingestão de líquidos.
 - O app não limita o resultado; a NICE avisa que raramente se passa de 2.500 mL (sexo masculino) ou 2.000 mL (feminino) por dia.
+
+**Mudanças:**
+
+- 23/12/2026 (v1): Público restrito a crianças e adolescentes, como na diretriz (antes incluía adultos e idosos). O cálculo não mudou.
 
 **Exemplo resolvido:**
 

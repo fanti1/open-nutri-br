@@ -1,15 +1,29 @@
 {
   "slug": "indice-conicidade",
-  "status": "conferido",
+  "status": "conferido_com_ressalvas",
   "verified_at": "2026-12-23",
-  "summary": "Fórmula (constante 0,109) e pontos de corte conferidos no texto completo de Pitanga & Lessa (2004).",
-  "formula": "IC = cintura (m) / (0,109 × √(peso (kg) / estatura (m))). Risco coronariano elevado: ≥ 1,25 (homens) · ≥ 1,18 (mulheres).",
+  "summary": "Fórmula conferida no texto completo de Pitanga e Lessa (2004). Cortes do estudo nacional de Silva et al. (2025), conferidos no resumo e em artigo aberto do mesmo grupo; o texto completo é fechado.",
+  "formula": "IC = cintura (m) / (0,109 × √(peso (kg) / estatura (m))). Risco cardiovascular elevado: ≥ 1,344 (homens) · ≥ 1,285 (mulheres).",
   "sources": [
+    {
+      "citation": "Silva YFR, Martins CA, Cattafesta M, Haraguchi FK. Cut-off values of the conicity index for cardiovascular risk assessment and abdominal obesity in the Brazilian population. Nutrition. 2025;139:112853.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40554928/",
+      "pmid": "40554928",
+      "evidence": "resumo",
+      "checked": "Pesquisa Nacional de Saúde 2013 (6.111 adultos de 30 a 74 anos), risco pelo escore de Framingham: cortes de 1,344 (homens) e 1,285 (mulheres)."
+    },
+    {
+      "citation": "Silva YFR, do Prado CB, Muniz VM, Haraguchi FK, Salaroli LB. Cardiovascular risk assessed by the conicity index in Brazilian adults: findings from the national health survey. Front Nutr. 2026;13:1688180.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12903271/",
+      "pmid": "41693938",
+      "evidence": "texto_completo",
+      "checked": "Aplica os cortes à população brasileira (42.693 adultos): risco com ≥ 1,344 (homens) e ≥ 1,285 (mulheres)."
+    },
     {
       "citation": "Pitanga FJG, Lessa I. Sensibilidade e especificidade do índice de conicidade como discriminador do risco coronariano de adultos em Salvador, Brasil. Rev Bras Epidemiol. 2004;7(3):259-69.",
       "url": "https://www.scielo.br/j/rbepid/a/S9YjKJfDvBn6p6Hg3PfxkqG/?lang=pt",
       "evidence": "texto_completo",
-      "checked": "Fórmula do índice C com a constante 0,109 e melhores pontos de corte 1,25 (homens) e 1,18 (mulheres), adultos de 30 a 74 anos."
+      "checked": "Fórmula com a constante 0,109. Cortes antigos do app: 1,25 (homens) e 1,18 (mulheres), de uma amostra de Salvador (BA)."
     },
     {
       "citation": "Valdez R. A simple model-based index of abdominal adiposity. J Clin Epidemiol. 1991;44(9):955-6.",
@@ -19,20 +33,26 @@
       "checked": "Proposta original do índice; não acessada (sem resumo)."
     },
     {
-      "citation": "Silva YFR, Martins CA, Cattafesta M, Haraguchi FK. Cut-off values of the conicity index for cardiovascular risk assessment and abdominal obesity in the Brazilian population. Nutrition. 2025;139:112853.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/40554928/",
-      "pmid": "40554928",
-      "evidence": "resumo",
-      "checked": "Pesquisa Nacional de Saúde 2013 (6.111 adultos de 30 a 74 anos): propõe cortes de 1,344 (homens) e 1,285 (mulheres)."
+      "citation": "IBGE. Pesquisa Nacional de Saúde 2013: microdados.",
+      "url": "https://ftp.ibge.gov.br/PNS/2013/Microdados/",
+      "evidence": "documento_oficial",
+      "checked": "Cálculo próprio do projeto (18.576 homens e 24.117 mulheres de 30 a 74 anos, com peso amostral): os cortes antigos marcariam 68% dos homens e 82% das mulheres; os atuais, 30% e 48%."
     }
   ],
   "notes": [
-    "Pontos de corte derivados de adultos de 30 a 74 anos de Salvador (BA).",
-    "Um estudo nacional de 2025 propõe cortes maiores (1,344 / 1,285). Como recebeu comentário e réplica na mesma revista, o app mantém 1,25 / 1,18; perto do corte, considere os dois."
+    "Cortes derivados de adultos de 30 a 74 anos; fora dessa idade, use com cautela.",
+    "O estudo de 2025 recebeu um comentário, com réplica dos autores, na mesma revista; o texto do comentário não é aberto e não foi lido.",
+    "Um resultado abaixo do corte não afasta risco cardiovascular: o índice é uma triagem e não substitui a avaliação de risco."
   ],
-  "changes": [],
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "version": "v2",
+      "text": "Cortes trocados pelos do estudo nacional: 1,344 (homens) e 1,285 (mulheres), no lugar de 1,25 e 1,18. O índice passa a ter 3 casas decimais."
+    }
+  ],
   "example": {
     "spec_case": 0,
-    "calculation": "√(85 ÷ 1,75) = 6,9693; 0,109 × 6,9693 = 0,7597; 1,00 ÷ 0,7597 = 1,3164 → 1,32. Homem, ≥ 1,25 → risco coronariano elevado."
+    "calculation": "√(85 ÷ 1,75) = 6,9693; 0,109 × 6,9693 = 0,7597; 1,00 ÷ 0,7597 = 1,316. Homem, menor que 1,344 → sem risco cardiovascular elevado."
   }
 }

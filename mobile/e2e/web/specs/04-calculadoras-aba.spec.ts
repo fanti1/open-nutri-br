@@ -7,7 +7,7 @@ test.describe('Aba Calculadoras', () => {
   });
 
   test('o público escolhido filtra os métodos e fica lembrado', async ({ page }) => {
-    await expect(page.getByText('42 métodos validados para adultos (20 a 59 anos).')).toBeVisible();
+    await expect(page.getByText('41 métodos validados para adultos (20 a 59 anos).')).toBeVisible();
     await page.getByRole('radio', { name: /^Idoso/ }).click();
     await expect(page.getByText(/métodos validados para idosos \(60 anos ou mais\)\./)).toBeVisible();
     await expect(page.getByRole('radio', { name: /^Idoso/ })).toBeChecked();

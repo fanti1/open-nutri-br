@@ -65,7 +65,12 @@ export default function CalculatorScreen() {
   // o sexo continua sendo o guardado para esta calculadora.
   const hubStage = entry && faixa && entry.life_stages.includes(faixa as LifeStage) ? (faixa as LifeStage) : null;
   const savedForAudience: CalculatorProfile | null =
-    savedProfile && hubStage && savedProfile.stage !== hubStage ? { ...savedProfile, stage: hubStage } : savedProfile;
+    savedProfile && hubStage && savedProfile.stage !== hubStage
+      ? { ...savedProfile, stage: hubStage }
+      : // O público do método pode ter mudado desde que o perfil foi salvo: aí ele é pedido de novo.
+        savedProfile && entry?.life_stages.includes(savedProfile.stage)
+        ? savedProfile
+        : null;
 
   // Com paciente, o perfil vem da ficha; sem paciente, do perfil guardado desta calculadora.
   const profile: CalculatorProfile | null = patient ? profileFromPatient(patient) : savedForAudience;

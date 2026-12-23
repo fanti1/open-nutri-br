@@ -1,8 +1,8 @@
 {
   "slug": "holliday-segar",
-  "status": "conferido_com_ressalvas",
+  "status": "conferido",
   "verified_at": "2026-12-23",
-  "summary": "Regra 100 / 50 / 20 mL/kg conferida em diretriz oficial (NICE NG29) para crianças e adolescentes; para adultos é uma extensão de uso, sem fonte primária conferida.",
+  "summary": "Regra 100 / 50 / 20 mL/kg conferida em diretriz oficial (NICE NG29), para crianças e adolescentes.",
   "formula": "Até 10 kg: 100 mL/kg · 10–20 kg: 1.000 mL + 50 mL/kg acima de 10 kg · > 20 kg: 1.500 mL + 20 mL/kg acima de 20 kg.",
   "sources": [
     {
@@ -34,10 +34,16 @@
   ],
   "notes": [
     "A mesma revisão lembra que recém-nascidos e lactentes pequenos costumam precisar de volumes individualizados, e que o resultado é um ponto de partida a ajustar pelo estado de hidratação e pela doença.",
-    "Em adultos a regra costuma dar mais que os 25–30 mL/kg/dia da NICE (ex.: 70 kg → 2.500 mL, contra 1.750 a 2.100 mL). Use com cautela.",
+    "Não se aplica a adultos: a NICE (CG174) indica 25–30 mL/kg/dia. Use a calculadora de ingestão de líquidos.",
     "O app não limita o resultado; a NICE avisa que raramente se passa de 2.500 mL (sexo masculino) ou 2.000 mL (feminino) por dia."
   ],
-  "changes": [],
+  "changes": [
+    {
+      "date": "2026-12-23",
+      "version": "v1",
+      "text": "Público restrito a crianças e adolescentes, como na diretriz (antes incluía adultos e idosos). O cálculo não mudou."
+    }
+  ],
   "example": {
     "spec_case": 0,
     "calculation": "8 kg × 100 mL = 800 mL/dia."
