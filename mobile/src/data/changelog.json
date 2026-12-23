@@ -1,5 +1,18 @@
 [
   {
+    "version": "Não lançado",
+    "date": null,
+    "summary": null,
+    "changes": [
+      {
+        "kind": "Segurança",
+        "items": [
+          "Bibliotecas do app atualizadas com as correções de segurança disponíveis."
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.1.0",
     "date": "2026-12-23",
     "summary": "Todos os métodos conferidos de novo nas fontes, fluxos de uso revisados e o primeiro APK publicado no GitHub.",

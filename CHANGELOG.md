@@ -14,6 +14,9 @@ Use só as seções Adicionado, Alterado, Corrigido, Removido e Segurança, e it
 
 ## [Não lançado]
 
+### Segurança
+- Bibliotecas do app atualizadas com as correções de segurança disponíveis.
+
 ## [1.1.0] - 2026-12-23
 
 Todos os métodos conferidos de novo nas fontes, fluxos de uso revisados e o primeiro APK publicado no GitHub.
