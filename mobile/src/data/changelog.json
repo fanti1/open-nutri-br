@@ -1,9 +1,15 @@
 [
   {
-    "version": "Não lançado",
-    "date": null,
-    "summary": null,
+    "version": "1.1.0",
+    "date": "2026-12-23",
+    "summary": "Todos os métodos conferidos de novo nas fontes, fluxos de uso revisados e o primeiro APK publicado no GitHub.",
     "changes": [
+      {
+        "kind": "Adicionado",
+        "items": [
+          "\"Sobre\" mostra o número do build e tem um atalho para ver se há versão nova."
+        ]
+      },
       {
         "kind": "Alterado",
         "items": [
@@ -14,6 +20,7 @@
           "Compromisso novo já vem com lembrete de 1 hora antes, e agendar para hoje propõe a próxima hora cheia.",
           "\"Calcular com estas medidas\" usa as medidas e a idade do atendimento aberto.",
           "Busca de pacientes sem diferenciar acentos, e lista em ordem alfabética do português.",
+          "Guias de ajuda: como instalar e atualizar no Android, e como calcular a partir de um atendimento antigo.",
           "Tabela Nutricional: \"Mostrar mais\" para ver todos os alimentos de um grupo."
         ]
       },
@@ -51,7 +58,7 @@
   {
     "version": "1.0.0",
     "date": "2026-11-19",
-    "summary": "Primeira versão aberta.",
+    "summary": "Primeira versão aberta, só como código-fonte (sem APK publicado).",
     "changes": [
       {
         "kind": "Adicionado",

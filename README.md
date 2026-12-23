@@ -6,32 +6,29 @@
 
 <p align="center">
   <strong>Ferramentas clínicas para nutricionistas, abertas a todos.</strong><br>
-  55 calculadoras com auditoria científica pública, fichas de pacientes e plano alimentar com a TACO.<br>
-  Funciona sem internet, sem conta e sem rastreamento: os dados ficam no aparelho do profissional.
-</p>
-
-<p align="center">
-  <a href="https://github.com/fanti1/open-nutri-br/releases/latest"><img alt="Versão" src="https://img.shields.io/github/v/release/fanti1/open-nutri-br?label=vers%C3%A3o&color=0A7363"></a>
-  <a href="https://github.com/fanti1/open-nutri-br/actions/workflows/ci.yml"><img alt="Testes" src="https://github.com/fanti1/open-nutri-br/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="Licença GPL-3.0" src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-0A7363"></a>
-  <img alt="Android, iOS e navegador" src="https://img.shields.io/badge/Android%20%C2%B7%20iOS%20%C2%B7%20Web-555">
-  <img alt="100% offline" src="https://img.shields.io/badge/100%25-offline-1A7648">
-  <img alt="Sem rastreamento" src="https://img.shields.io/badge/sem-rastreamento-1A7648">
+  55 calculadoras com a fonte de cada número, fichas de pacientes e plano alimentar com a TACO.<br>
+  Funciona sem internet e sem conta: os dados ficam no aparelho do profissional.
 </p>
 
 <p align="center">
   <a href="https://github.com/fanti1/open-nutri-br/releases/latest"><img alt="Baixar para Android" src="https://img.shields.io/badge/Baixar%20para%20Android-APK-0A7363?style=for-the-badge&logo=android&logoColor=white"></a>
-  <a href="https://github.com/fanti1/open-nutri-br/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/fanti1/open-nutri-br/total?style=for-the-badge&label=downloads&color=555"></a>
 </p>
 
 <p align="center">
-  <a href="#baixar">Baixar</a> ·
-  <a href="docs/guia/README.md">Guia de uso</a> ·
+  <a href="https://github.com/fanti1/open-nutri-br/releases/latest"><img alt="Última versão" src="https://img.shields.io/github/v/release/fanti1/open-nutri-br?label=vers%C3%A3o&color=0A7363"></a>
+  <a href="https://github.com/fanti1/open-nutri-br/releases"><img alt="Data da última versão" src="https://img.shields.io/github/release-date/fanti1/open-nutri-br?label=publicada&color=0A7363"></a>
+  <a href="https://github.com/fanti1/open-nutri-br/actions/workflows/ci.yml"><img alt="Testes" src="https://img.shields.io/github/actions/workflow/status/fanti1/open-nutri-br/ci.yml?branch=main&label=testes"></a>
+  <a href="LICENSE"><img alt="Licença GPL-3.0" src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-0A7363"></a>
+</p>
+
+<p align="center">
+  <a href="#instalar">Instalar</a> ·
   <a href="#calculadoras">Calculadoras</a> ·
+  <a href="docs/guia/README.md">Guia de uso</a> ·
   <a href="docs/CONFIABILIDADE.md">Confiabilidade</a> ·
   <a href="docs/PRIVACIDADE.md">Privacidade</a> ·
-  <a href="CONTRIBUTING.md">Contribuir</a> ·
-  <a href="CHANGELOG.md">Novidades</a>
+  <a href="CHANGELOG.md">Novidades</a> ·
+  <a href="CONTRIBUTING.md">Contribuir</a>
 </p>
 
 <table>
@@ -49,36 +46,67 @@
 
 <p align="center"><sub>Prints com dados fictícios. O tema escuro aparece se o seu GitHub estiver no escuro.</sub></p>
 
-> **Aviso clínico.** As calculadoras apoiam a decisão do nutricionista; não substituem a avaliação e o julgamento clínico. Cada método mostra a referência científica e as faixas etárias para as quais foi validado. Confira sempre os dados de entrada.
+> **Aviso clínico.** As calculadoras apoiam a decisão do nutricionista; não substituem a avaliação e o julgamento clínico. Confira sempre os dados de entrada.
 
-## Destaques
+## O que o app faz
 
-- **Calculadoras por público.** Comece por "para quem é o cálculo": criança (0–19 anos), adulto (20–59) ou idoso (60+), e veja só os métodos validados para esse público. O resultado aparece enquanto você digita.
-- **A fonte de cada número.** Toda calculadora mostra a fórmula, os pontos de corte, as fontes conferidas e um exemplo resolvido que dá para refazer à mão.
-- **Fichas de pacientes.** Atendimentos com medidas, gráfico de evolução (também em tabela), cálculos salvos com a versão da fórmula, arquivos, agenda e PDF da ficha. Idade, sexo e as últimas medidas preenchem as calculadoras.
-- **Plano alimentar e recordatório 24 h** com os 597 alimentos da TACO (4ª edição): totais por refeição e do dia, macronutrientes, fibras, sódio, proteína em g/kg, meta pelo VCT salvo e PDF.
-- **Agenda e tarefas** com lembretes por notificação do próprio aparelho.
-- **Seus dados, seu aparelho.** Sem servidor, conta, anúncios ou analytics. Backup em arquivo com senha (AES-256-GCM) para o Google Drive, e-mail ou WhatsApp; bloqueio com PIN e digital ou rosto.
-- **Ajuda sem internet.** Central de ajuda com busca nos guias e nas calculadoras, e "Relatar um problema", que monta o relato no aparelho e abre o GitHub já preenchido. Você revisa tudo antes de enviar.
-- **Acessível.** Leitores de tela, fonte ampliada, contraste AA medido, movimento reduzido e nada que dependa só de cor. Veja a [declaração de acessibilidade](docs/guia/08-acessibilidade.md).
+- **Calcula para o público certo.** Escolha criança, adulto ou idoso e veja só os métodos validados para ele. O resultado aparece enquanto você digita.
+- **Mostra de onde vem cada número.** Fórmula, pontos de corte, fontes conferidas e um exemplo resolvido para refazer à mão.
+- **Organiza os pacientes.** Atendimentos, gráfico de evolução, cálculos salvos, arquivos e PDF da ficha. As medidas da ficha preenchem as calculadoras.
+- **Monta planos alimentares** e recordatórios de 24 h com os 597 alimentos da TACO, com totais, macronutrientes, meta de energia e PDF.
+- **Cuida da agenda** e das tarefas, com lembretes do próprio aparelho.
+- **Protege os dados.** Bloqueio com PIN e digital ou rosto, e backup em arquivo com senha, para guardar onde você quiser.
+- **Ajuda sem internet.** Guias com busca dentro do app e um relato de problemas que você revisa antes de enviar.
+- **É acessível.** Leitor de tela, fonte ampliada, contraste AA e nada que dependa só de cor. Veja a [declaração de acessibilidade](docs/guia/08-acessibilidade.md).
 
-## Baixar
+## Instalar
 
-| Plataforma | Como instalar |
-|---|---|
-| **Android** 7.0+ | Baixe o arquivo `OpenNutri-BR-<versão>.apk` da **[última versão](https://github.com/fanti1/open-nutri-br/releases/latest)**, abra no celular e confirme (o Android pede para permitir apps desta fonte). Atualizações instalam por cima, sem perder dados. |
-| **Navegador** | A partir do código: `cd mobile && npm install && npm run web`. Veja [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md). |
-| **iOS** | A partir do código, com build pelo EAS. Veja [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md). |
+### Android (7.0 ou mais recente)
 
-Cada release traz o SHA-256 do APK para conferir o arquivo, e todo APK é gerado pelo [GitHub Actions](.github/workflows/release.yml) a partir do código da tag, sem passos manuais.
+1. No celular, abra a **[última versão](https://github.com/fanti1/open-nutri-br/releases/latest)** e baixe o arquivo `OpenNutri-BR-<versão>.apk`.
+2. Abra o arquivo. O Android pede para permitir a instalação de apps desta fonte: permita e confirme.
+3. Siga os [Primeiros passos](docs/guia/01-primeiros-passos.md).
 
-Depois de instalar, comece pelos [Primeiros passos](docs/guia/01-primeiros-passos.md). Os guias também estão dentro do app, em **Mais → Central de ajuda**.
+**Para atualizar**, faça um backup (**Mais → Backup e restauração**) e instale a versão nova por cima: os dados continuam. O app não acessa a internet, então não avisa sozinho. Veja em **Mais → Sobre o OpenNutri BR → Ver se há versão nova**, ou use **Watch → Custom → Releases** nesta página para o GitHub avisar você.
+
+### iPhone, iPad e navegador
+
+O app também roda no iOS e no navegador, mas por enquanto só [a partir do código](docs/DESENVOLVIMENTO.md).
+
+<details>
+<summary>Conferir se o APK é autêntico</summary>
+
+Todo APK é compilado pelo [GitHub Actions](.github/workflows/release.yml) a partir do código da versão, sem passos manuais. As notas de cada versão trazem o SHA-256 do arquivo. Com o [GitHub CLI](https://cli.github.com), dá para confirmar a origem:
+
+```
+gh attestation verify OpenNutri-BR-<versão>.apk --repo fanti1/open-nutri-br
+```
+
+</details>
 
 ## Calculadoras
 
-55 métodos em 4 áreas. Público validado: **C** criança/adolescente · **A** adulto · **I** idoso.
+São 55 métodos. Alguns valem para mais de um público.
 
-**Consultório — Antropometria**
+| Área | Métodos | Exemplos |
+|---|:---:|---|
+| **Consultório** | 20 | IMC, dobras cutâneas, risco pela cintura, gasto energético, macronutrientes |
+| **Hospital e UTI** | 17 | NRS-2002, MUST, GLIM, mNUTRIC, Penn State, nutrição enteral e parenteral |
+| **Pediatria** | 11 | Curvas da OMS com escore-Z e classificação do SISVAN, Gomez, Waterlow |
+| **Exames** | 7 | Anemia, ferritina, glicemia, HOMA-IR, perfil lipídico, função renal |
+
+| Público | Métodos |
+|---|:---:|
+| Criança e adolescente (0 a 19 anos) | 15 |
+| Adulto (20 a 59 anos) | 41 |
+| Idoso (60 anos ou mais) | 39 |
+
+<details>
+<summary><strong>Ver os 55 métodos</strong></summary>
+
+Público validado: **C** criança e adolescente · **A** adulto · **I** idoso.
+
+#### Consultório: antropometria
 
 | Método | Público |
 |---|---|
@@ -89,7 +117,7 @@ Depois de instalar, comece pelos [Primeiros passos](docs/guia/01-primeiros-passo
 | % de gordura (Deurenberg) · Durnin-Womersley (4 dobras) | A, I |
 | Jackson-Pollock 3 e 7 dobras | A |
 
-**Consultório — Metabolismo**
+#### Consultório: metabolismo
 
 | Método | Público |
 |---|---|
@@ -98,7 +126,7 @@ Depois de instalar, comece pelos [Primeiros passos](docs/guia/01-primeiros-passo
 | Distribuição de macronutrientes (AMDR) · Necessidades proteicas e hídrica (meta escolhida pelo profissional, com as recomendações da ESPEN como guia) | A, I |
 | Cunningham (massa magra) | A |
 
-**Hospitalar e Terapia Intensiva**
+#### Hospital e UTI
 
 | Método | Público |
 |---|---|
@@ -108,14 +136,14 @@ Depois de instalar, comece pelos [Primeiros passos](docs/guia/01-primeiros-passo
 | Suporte nutricional: Curreri · Balanço nitrogenado · Nutrição parenteral (kcal não proteica : N) · Dieta enteral (taxa de infusão) | A, I |
 | Holliday-Segar | C |
 
-**Pediatria**
+#### Pediatria
 
 | Método | Público |
 |---|---|
 | Curvas da OMS com escore-Z e classificação do SISVAN: peso/idade, comprimento/idade, peso/comprimento, IMC/idade e perímetro cefálico (0–5 anos); IMC/idade e estatura/idade (5–19); peso/idade (5–10) | C |
 | Gomez · Waterlow (medianas OMS 2006) · Necessidade energética FAO/OMS (1–17 anos) | C |
 
-**Exames laboratoriais**
+#### Exames laboratoriais
 
 | Método | Público |
 |---|---|
@@ -123,57 +151,58 @@ Depois de instalar, comece pelos [Primeiros passos](docs/guia/01-primeiros-passo
 | Diagnóstico glicêmico (SBD, revisão 2024, com TOTG de 1 h e de 2 h) · HOMA-IR (corte brasileiro BRAMS) · Perfil lipídico (LDL-c por Martin/Hopkins, como recomenda a SBC 2025; valores desejáveis da SBC 2025) | A, I |
 | CKD-EPI 2021 (sem raça) · Cockcroft-Gault | A, I |
 
-A referência completa de cada método, com a auditoria na fonte, está no próprio app ("Sobre o método e referência") e em [docs/METODOS.md](docs/METODOS.md). Lacunas e métodos deixados de fora estão nas ADRs.
+</details>
 
-## Confiável por construção
+A fórmula, os cortes e as fontes de cada método estão no app, em "Sobre o método e referência", e em [docs/METODOS.md](docs/METODOS.md).
 
-Um erro numa calculadora clínica é um risco para o paciente, não só um bug. Por isso:
+## Por que confiar nos resultados
 
-- **Nenhuma constante de memória**: coeficientes, tabelas e cortes são conferidos na fonte primária; o que não pôde ser conferido fica de fora e é registrado numa ADR.
-- **Duas implementações, os mesmos vetores**: cada calculadora existe em PHP e em TypeScript, e as duas têm de bater **exatamente** com os casos de teste compartilhados, inclusive com o gabarito da própria OMS nas curvas de crescimento.
-- **Testado pelo caminho da tela**: os vetores também são digitados no formulário do app antes de calcular, e cerca de 220 testes ponta a ponta usam o app de verdade no navegador. Eles digitam o exemplo publicado de cada uma das 55 calculadoras e percorrem pacientes, planos, agenda, backup e bloqueio a cada mudança no código.
-- **Auditoria pública**: 37 métodos conferidos na fonte, 18 conferidos com ressalvas, nenhum pendente e nenhuma divergência em aberto. Qualquer pessoa pode contestar pelo modelo de issue "Divergência científica".
+Um erro numa calculadora clínica é um risco para o paciente, não só um bug.
 
-Detalhes em [docs/CONFIABILIDADE.md](docs/CONFIABILIDADE.md) e, método a método, em [docs/METODOS.md](docs/METODOS.md).
+- **Nada vem de memória.** Coeficientes, tabelas e cortes são conferidos na fonte. O que não pôde ser conferido fica de fora.
+- **A auditoria é pública.** Dos 55 métodos, 37 foram conferidos na fonte e 18 têm ressalvas, sempre explicadas. Nenhum está pendente.
+- **Cada fórmula existe duas vezes**, em PHP e em TypeScript, e as duas têm de dar o mesmo resultado nos mesmos casos, incluindo os da própria OMS nas curvas de crescimento.
+- **O app é testado como você usa.** A cada mudança no código, mais de 1.000 testes rodam sozinhos. Eles digitam na tela o exemplo publicado de cada calculadora e percorrem fichas, planos, agenda, backup e bloqueio.
+- **Qualquer pessoa pode contestar**, pelo formulário de [divergência científica](https://github.com/fanti1/open-nutri-br/issues/new?template=divergencia-cientifica.yml).
+
+Detalhes em [docs/CONFIABILIDADE.md](docs/CONFIABILIDADE.md).
 
 ## Privacidade e LGPD
 
-Pacientes, atendimentos, cálculos, arquivos, planos, agenda e tarefas ficam **só no aparelho**. O app não faz nenhuma requisição de rede: os dados só saem quando o profissional decide (backup, PDF, arquivo compartilhado ou relato de problema, que não leva dados de pacientes). O nutricionista é o controlador dos dados dos seus pacientes; quem desenvolve o app não recebe nem acessa esses dados.
+Os dados dos pacientes ficam **só no aparelho**. O app não tem servidor, anúncios nem rastreamento e não faz nenhuma requisição de rede. Os dados só saem quando o profissional decide: backup, PDF ou arquivo compartilhado.
 
-Papéis, base legal, direitos do titular e segurança: [docs/PRIVACIDADE.md](docs/PRIVACIDADE.md).
+O nutricionista é o controlador dos dados dos seus pacientes; quem desenvolve o app não recebe nem acessa esses dados. Papéis, base legal, direitos do titular e segurança: [docs/PRIVACIDADE.md](docs/PRIVACIDADE.md).
 
-## Tecnologias
-
-| Parte | Stack |
-|---|---|
-| App (Android, iOS, web) | [Expo](https://expo.dev) · React Native · TypeScript · expo-router · SQLite local · Zustand |
-| Criptografia do backup | AES-256-GCM e PBKDF2-SHA256 com [@noble/ciphers](https://github.com/paulmillr/noble-ciphers) e [@noble/hashes](https://github.com/paulmillr/noble-hashes) (auditadas) |
-| Implementação de referência das fórmulas | PHP 8.4 · Laravel · PHPUnit |
-| Testes | Jest (≈840 testes) · Playwright (≈220 ponta a ponta) · vetores compartilhados entre PHP e TypeScript |
-| Integração contínua e releases | GitHub Actions: testes a cada mudança e APK assinado gerado a cada tag |
+## Para quem desenvolve
 
 ```
-mobile/    o app: telas, banco local, motor de cálculo, curvas da OMS e TACO embarcadas
-backend/   implementação de referência das fórmulas (PHP) e gerador do catálogo do app
-shared/    vetores de teste e auditoria científica de cada método, usados pelas duas implementações
-docs/      guia de uso, métodos, arquitetura, decisões (ADRs), privacidade e como lançar versões
+git clone https://github.com/fanti1/open-nutri-br.git
+cd open-nutri-br/mobile
+npm install
+npm run web        # ou: npm run android / npm run ios
 ```
 
-## Documentação
-
-| Para | Leia |
+| Pasta | O que tem |
 |---|---|
-| Usar o app | [Guia de uso](docs/guia/README.md) (também no app, sem internet) |
-| Saber o que mudou | [CHANGELOG.md](CHANGELOG.md) (também no app, em Sobre → Novidades) |
-| Conferir um método | [docs/METODOS.md](docs/METODOS.md) |
-| Entender o projeto | [Arquitetura e ADRs](docs/ARQUITETURA.md) |
-| Rodar, testar e gerar o app | [Desenvolvimento](docs/DESENVOLVIMENTO.md) |
-| Lançar uma versão | [docs/RELEASE.md](docs/RELEASE.md) |
-| Relatar uma falha de segurança | [SECURITY.md](SECURITY.md) |
+| [`mobile/`](mobile) | O app: Expo, React Native, TypeScript e SQLite local |
+| [`backend/`](backend) | Implementação de referência das fórmulas (PHP, Laravel) e gerador do catálogo do app. O app não depende dele para funcionar |
+| [`shared/`](shared) | Casos de teste e auditoria científica de cada método, usados pelas duas implementações |
+| [`docs/`](docs) | Guias, métodos, arquitetura, decisões e processo de versão |
 
-## Contribuir
+Leia também: [Desenvolvimento](docs/DESENVOLVIMENTO.md) · [Arquitetura e decisões](docs/ARQUITETURA.md) · [Como lançar uma versão](docs/RELEASE.md)
 
-Relatos de problemas, sugestões, apontamentos de divergência científica, melhorias nos guias e código são bem-vindos. Antes de começar, leia o [CONTRIBUTING.md](CONTRIBUTING.md): por ser um app clínico, as regras para mexer em fórmulas são rígidas. Ao participar, você concorda com o [Código de Conduta](CODE_OF_CONDUCT.md).
+## Participar
+
+Relatos de problemas, sugestões, divergências científicas, melhorias nos guias e código são bem-vindos.
+
+| Quero | Caminho |
+|---|---|
+| Tirar uma dúvida de uso | [Guia de uso](docs/guia/README.md) e [perguntas frequentes](docs/guia/09-perguntas-frequentes.md) |
+| Relatar um problema ou sugerir algo | [Abrir uma issue](https://github.com/fanti1/open-nutri-br/issues/new/choose) |
+| Relatar uma falha de segurança | [SECURITY.md](SECURITY.md), em particular |
+| Contribuir com código ou texto | [CONTRIBUTING.md](CONTRIBUTING.md): por ser um app clínico, as regras para mexer em fórmulas são rígidas |
+
+Ao participar, você concorda com o [Código de Conduta](CODE_OF_CONDUCT.md).
 
 ## Licença e como citar
 
@@ -188,5 +217,3 @@ Para citar num trabalho acadêmico, use o [CITATION.cff](CITATION.cff) (o GitHub
 - **Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição**, NEPA/UNICAMP, 2011, convertida da [planilha oficial](https://nepa.unicamp.br/publicacoes/tabela-taco-excel/) sem alterar os valores ([como foi importada](docs/data/taco-import.md)).
 - **Padrões de crescimento infantil da OMS (2006) e referência OMS 2007**, a partir das tabelas LMS oficiais dos pacotes anthro e anthroplus.
 - As fontes de cada método estão no próprio app e em [docs/METODOS.md](docs/METODOS.md). As bibliotecas de código aberto usadas, com as licenças, estão em **Mais → Sobre → Licenças de código aberto**.
-
-O ícone do app tem fonte vetorial em `mobile/assets/icon.svg`: um "O" aberto (*Open*) com cabinho e folha (*Nutri*), nas cores da marca.

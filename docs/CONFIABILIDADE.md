@@ -22,6 +22,20 @@ Cada um dos 55 métodos foi confrontado com a fonte (ADR 0010, revalidada na ADR
 - **Verificável**: o exemplo publicado de cada método é um vetor de teste — o PHPUnit e o Jest confirmam que as duas implementações dão exatamente o resultado publicado, e o Jest faz isso também digitando o exemplo no formulário do app.
 - **Contestável**: o modelo de issue "Divergência científica" recebe apontamentos de qualquer usuário (método, fonte com página/tabela, valor esperado).
 
-Situação em 23/12/2026: **37 conferidos na fonte · 18 conferidos com ressalvas** (parte conferida em resumo ou em reprodução aberta) **· nenhum pendente · nenhuma divergência**. A revalidação de dezembro (ADR 0016) corrigiu os limites de Gómez, a tabela de % de perda de peso, os pontos máximos do PG-SGA SF, os cortes do índice de conicidade e o público do Holliday-Segar. As divergências encontradas foram corrigidas com fonte conferida, vetor de teste novo e versão nova da fórmula (ADR 0010): VCT pelo PAL da FAO, proteína e líquidos com meta escolhida pelo profissional, classificação global da ASG pelo avaliador, LDL-c por Martin/Hopkins, anemia pela OMS 2024, RCQ com "≥" da OMS 2008, e retiradas as classificações sem fonte (relação kcal:N da parenteral e faixas do PNI). Nada foi alterado de memória: cada registro diz o que falta e por quê.
+### Situação em 23/12/2026
+
+| Resultado | Métodos |
+|---|:---:|
+| Conferidos na fonte | 37 |
+| Conferidos com ressalvas (parte lida em resumo ou em reprodução aberta) | 18 |
+| Pendentes | 0 |
+| Com divergência em aberto | 0 |
+
+As divergências encontradas foram corrigidas com fonte conferida, vetor de teste novo e versão nova da fórmula:
+
+- **Primeira auditoria ([ADR 0010](adr/0010-auditoria-cientifica.md))**: VCT pelo PAL da FAO; proteína e líquidos com meta escolhida pelo profissional; classificação global da ASG pelo avaliador; LDL-c por Martin/Hopkins; anemia pela OMS 2024; RCQ com "≥" da OMS 2008. Saíram as classificações sem fonte (relação kcal:N da parenteral e faixas do PNI).
+- **Revalidação de dezembro ([ADR 0016](adr/0016-revalidacao-das-fontes.md))**: limites de Gómez; tabela de % de perda de peso; pontos máximos do PG-SGA SF; cortes do índice de conicidade; Holliday-Segar só para crianças e adolescentes.
+
+Nada foi alterado de memória: cada registro diz o que falta e por quê.
 
 > A auditoria torna a conferência rápida e objetiva, mas não substitui a revisão por um nutricionista responsável antes do uso assistencial.

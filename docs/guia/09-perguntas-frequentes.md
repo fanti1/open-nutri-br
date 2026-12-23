@@ -9,7 +9,9 @@ Sim, e todas as funcionalidades são abertas a todos. O código é aberto sob a 
 
 ## Funciona no iPhone e no computador?
 
-O app roda no Android, no iOS e no navegador. Os dados de cada aparelho são independentes: para levar as fichas de um para outro, use o backup.
+Por enquanto, só o Android tem um arquivo pronto para instalar. O app também roda no iPhone e no navegador, mas a partir do código-fonte, o que pede conhecimento técnico.
+
+Os dados de cada aparelho são independentes: para levar as fichas de um para outro, use o backup.
 
 ## Preciso de internet?
 
@@ -26,6 +28,16 @@ Em **Mais → Relatar um problema**. O app monta o relato com informações téc
 ## Como sei o que mudou numa versão?
 
 Em **Mais → Sobre o OpenNutri BR → Novidades**.
+
+## Como sei se há uma versão nova?
+
+O app não acessa a internet, então não avisa sozinho. Em **Mais → Sobre o OpenNutri BR**, toque em **Ver se há versão nova** para abrir a última versão publicada. Faça um backup antes de atualizar.
+
+## Atualizei e o Android recusou a instalação. E agora?
+
+Isso acontece quando a versão instalada veio de outro lugar (por exemplo, um APK de teste) e tem outra assinatura. Faça um backup, desinstale o app, instale a versão da página oficial e restaure o backup.
+
+> Desinstalar apaga os dados do aparelho. Confira antes se o arquivo do backup foi salvo.
 
 ## Como citar o app num trabalho?
 

@@ -21,6 +21,8 @@ for (const [scheme, folder] of [['light', 'claro'], ['dark', 'escuro']]) {
   mkdirSync(out, { recursive: true });
   const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', colorScheme: scheme });
   const page = await context.newPage();
+  // Dia do backup fictício, meia hora antes de um atendimento: o Início aparece com a agenda em uso.
+  await page.clock.install({ time: new Date('2026-10-28T13:30:00-03:00') });
   const problems = [];
   page.on('request', (request) => {
     const url = new URL(request.url());

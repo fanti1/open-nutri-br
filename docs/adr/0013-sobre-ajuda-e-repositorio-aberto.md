@@ -26,7 +26,8 @@ código aberto" e falha se aparecer uma licença incompatível com a GPL-3.0.
 
 ### 2. Uma fonte para cada coisa
 - **Versão**: só no `app.json`. `APP_VERSION` é lido dele; `scripts/bump-version.mjs` atualiza
-  o `package.json`; um teste exige que a última versão do CHANGELOG seja a mesma.
+  o `package.json`; um teste exige que a última versão do CHANGELOG seja a mesma. (Ampliado na
+  [ADR 0018](0018-versoes-e-releases.md).)
 - **Novidades**: `CHANGELOG.md` (Keep a Changelog), convertido em `changelog.json` para a tela
   "Novidades".
 - **Ajuda**: os guias em `docs/guia/*.md` valem para o GitHub e para o app. O conversor
@@ -104,7 +105,7 @@ Não há site: a "página" é o próprio GitHub.
 - Guias novos seguem o Markdown restrito de `docs/guia/README.md`.
 - Um campo novo num formulário de issue que o app preencha exige o mesmo `id` nos dois lados.
 - Dependência nova precisa de licença compatível com a GPL-3.0; o build das licenças avisa.
-- O e-mail de contato do Código de Conduta precisa ser definido antes de publicar o repositório.
+- O contato do Código de Conduta é o relato privado do GitHub, sem e-mail pessoal.
 - Ao gerar os prints, apareceu um erro que já existia: o editor do plano alimentar quebrava ao
   abrir. O React Compiler lia `pickerMeal.key` (de um `pickerMeal!.key` dentro de um callback)
   como dependência durante a renderização. A correção lê a chave com `?.` no render. Vale a

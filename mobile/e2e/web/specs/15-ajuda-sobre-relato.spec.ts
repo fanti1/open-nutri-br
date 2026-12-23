@@ -1,4 +1,4 @@
-import { APP_VERSION } from '../../../src/lib/constants';
+import { APP_VERSION, BUILD_LABEL } from '../../../src/lib/constants';
 import { button, expect, onboard, test, toast } from '../fixtures';
 
 const opened = (page: import('@playwright/test').Page) => page.evaluate(() => window.__opened ?? []);
@@ -100,6 +100,13 @@ test.describe('Sobre, Novidades e Licenças', () => {
     expect(await opened(page)).toEqual(['https://github.com/fanti1/open-nutri-br', 'https://github.com/fanti1/open-nutri-br/blob/HEAD/LICENSE']);
   });
 
+  test('Sobre identifica o build e leva à última versão publicada', async ({ page }) => {
+    await page.goto('/sobre');
+    await expect(page.getByText(BUILD_LABEL)).toBeVisible();
+    await page.getByRole('link', { name: /^Ver se há versão nova/ }).click();
+    expect(await opened(page)).toEqual(['https://github.com/fanti1/open-nutri-br/releases/latest']);
+  });
+
   test('como citar: a referência ABNT é copiada', async ({ page }) => {
     await page.goto('/sobre');
     await expect(page.getByText(/^OPENNUTRI BR: ferramentas clínicas abertas/)).toBeVisible();
@@ -111,7 +118,7 @@ test.describe('Sobre, Novidades e Licenças', () => {
     await page.goto('/novidades');
     await expect(page.getByRole('heading', { name: `Versão ${APP_VERSION}` })).toBeVisible();
     await expect(page.getByText('Esta versão')).toBeVisible();
-    await expect(page.getByText('Adicionado', { exact: true })).toBeVisible();
+    await expect(page.getByText('Adicionado', { exact: true }).first()).toBeVisible();
   });
 
   test('Licenças lista as bibliotecas e busca por nome ou licença', async ({ page }) => {

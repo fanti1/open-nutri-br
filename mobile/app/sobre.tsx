@@ -1,6 +1,6 @@
 import { useRouter, type Href } from 'expo-router';
 import { Image, View } from 'react-native';
-import { APP_VERSION } from '../src/lib/constants';
+import { APP_VERSION, BUILD_LABEL } from '../src/lib/constants';
 import { abntCitation, AUTHORS, DATA_CREDITS } from '../src/lib/credits';
 import { openExternal, REPO_LINKS } from '../src/lib/links';
 import { shareText } from '../src/lib/share';
@@ -31,7 +31,8 @@ export default function AboutScreen() {
     {
       title: 'Projeto',
       rows: [
-        { icon: 'sparkles-outline', title: 'Novidades', subtitle: `O que mudou em cada versão`, to: '/novidades' },
+        { icon: 'sparkles-outline', title: 'Novidades', subtitle: 'O que mudou em cada versão', to: '/novidades' },
+        { icon: 'download-outline', title: 'Ver se há versão nova', subtitle: 'Abre a última versão publicada no GitHub', to: { url: REPO_LINKS.latestRelease } },
         { icon: 'logo-github', title: 'Código-fonte no GitHub', subtitle: 'Leia, confira e contribua', to: { url: REPO_LINKS.source } },
         { icon: 'document-text-outline', title: 'Licença GPL-3.0', subtitle: 'Livre para usar, estudar, modificar e redistribuir', to: { url: REPO_LINKS.license } },
         { icon: 'cube-outline', title: 'Licenças de código aberto', subtitle: 'Bibliotecas que o app usa', to: '/licencas' },
@@ -131,7 +132,8 @@ export default function AboutScreen() {
       </Callout>
 
       <AppText variant="small" tone="subtle" align="center">
-        © 2026 {AUTHORS} · GPL-3.0-or-later{'\n'}Sem anúncios, sem conta, sem rastreamento.
+        © 2026 {AUTHORS} · GPL-3.0-or-later{'\n'}Sem anúncios, sem conta, sem rastreamento.{'\n'}
+        {APP_VERSION} ({BUILD_LABEL})
       </AppText>
     </Screen>
   );

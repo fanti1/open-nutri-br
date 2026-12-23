@@ -14,6 +14,13 @@ Use só as seções Adicionado, Alterado, Corrigido, Removido e Segurança, e it
 
 ## [Não lançado]
 
+## [1.1.0] - 2026-12-23
+
+Todos os métodos conferidos de novo nas fontes, fluxos de uso revisados e o primeiro APK publicado no GitHub.
+
+### Adicionado
+- "Sobre" mostra o número do build e tem um atalho para ver se há versão nova.
+
 ### Alterado
 - Fontes dos 55 métodos conferidas de novo: 37 conferidos na fonte, 18 com ressalvas e nenhum pendente.
 - Índice de conicidade: cortes do estudo nacional de 2025 (1,344 em homens e 1,285 em mulheres), no lugar dos de uma amostra de Salvador.
@@ -22,6 +29,7 @@ Use só as seções Adicionado, Alterado, Corrigido, Removido e Segurança, e it
 - Compromisso novo já vem com lembrete de 1 hora antes, e agendar para hoje propõe a próxima hora cheia.
 - "Calcular com estas medidas" usa as medidas e a idade do atendimento aberto.
 - Busca de pacientes sem diferenciar acentos, e lista em ordem alfabética do português.
+- Guias de ajuda: como instalar e atualizar no Android, e como calcular a partir de um atendimento antigo.
 - Tabela Nutricional: "Mostrar mais" para ver todos os alimentos de um grupo.
 
 ### Corrigido
@@ -49,7 +57,7 @@ Use só as seções Adicionado, Alterado, Corrigido, Removido e Segurança, e it
 
 ## [1.0.0] - 2026-11-19
 
-Primeira versão aberta.
+Primeira versão aberta, só como código-fonte (sem APK publicado).
 
 ### Adicionado
 - 55 calculadoras clínicas em consultório, hospitalar e UTI, pediatria e exames laboratoriais, organizadas por público (criança, adulto, idoso) e com resultado enquanto se digita.
@@ -68,3 +76,7 @@ Primeira versão aberta.
 
 ### Segurança
 - Nenhuma requisição de rede, conta, telemetria, anúncio ou analytics: os dados dos pacientes ficam só no aparelho.
+
+[Não lançado]: https://github.com/fanti1/open-nutri-br/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/fanti1/open-nutri-br/compare/af76ae23afbfba0d6ac3322a96d71f2015f1a6bf...v1.1.0
+[1.0.0]: https://github.com/fanti1/open-nutri-br/tree/af76ae23afbfba0d6ac3322a96d71f2015f1a6bf

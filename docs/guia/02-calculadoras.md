@@ -24,7 +24,10 @@ Se o paciente estiver fora da faixa validada do método, aparece o aviso **Méto
 
 ## Calcular para um paciente
 
-Abra a ficha do paciente e toque em **Calcular**, ou escolha o paciente ao salvar. Idade, sexo e as últimas medidas da ficha preenchem o formulário. Confira antes de salvar.
+Abra a ficha do paciente e toque em **Calcular**, ou, na calculadora, em **Calcular para um paciente cadastrado**. Idade, sexo e as últimas medidas da ficha preenchem o formulário. Confira antes de salvar.
+
+- **Trocar paciente** esvazia o formulário, para as medidas de um não ficarem no outro.
+- Para usar as medidas de um atendimento antigo, abra o atendimento e toque em **Calcular com estas medidas**. Valem as medidas e a idade daquele dia.
 
 Cada cálculo salvo guarda a versão da fórmula usada. Se uma fórmula for corrigida no futuro, os cálculos antigos continuam como foram feitos.
 

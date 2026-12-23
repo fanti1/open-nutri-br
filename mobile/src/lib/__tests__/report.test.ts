@@ -83,7 +83,7 @@ describe('relato', () => {
   it('diagnóstico com sistema, tela, fonte, tema e erros', () => {
     expect(diagnostics).toContain('Sistema: Android 15 (API 35)');
     expect(diagnostics).toContain('fonte 1.3× · tema escuro');
-    expect(diagnostics).toContain('2026-10-28T12:00:00.000Z · v1.0.0 · /plano/1: Falhou ao abrir');
+    expect(diagnostics).toContain(`2026-10-28T12:00:00.000Z · v${APP_VERSION} · /plano/1: Falhou ao abrir`);
     expect(formatDiagnostics(info, [])).not.toContain('Erros registrados');
   });
 

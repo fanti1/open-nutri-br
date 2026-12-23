@@ -3,6 +3,13 @@
 
 O OpenNutri BR reúne calculadoras clínicas, fichas de pacientes, plano alimentar e agenda num app que funciona sem internet e sem conta. Este guia mostra o caminho básico.
 
+## Instalar no Android
+
+1. No celular, abra a [página da última versão](https://github.com/fanti1/open-nutri-br/releases/latest) e baixe o arquivo que termina em **.apk**.
+2. Abra o arquivo. O Android pede para permitir a instalação de apps desta fonte: permita e confirme.
+
+Para atualizar, faça um backup e instale a versão nova por cima. Os dados continuam.
+
 ## Primeiro acesso
 
 1. Toque em **Começar** e informe como quer ser chamado(a).

@@ -11,6 +11,7 @@ export const REPO_LINKS = {
   guide: `${REPO_URL}/tree/HEAD/docs/guia`,
   methods: `${REPO_URL}/blob/HEAD/docs/METODOS.md`,
   releases: `${REPO_URL}/releases`,
+  latestRelease: `${REPO_URL}/releases/latest`,
   security: `${REPO_URL}/security/advisories/new`,
   citation: `${REPO_URL}/blob/HEAD/CITATION.cff`,
 };

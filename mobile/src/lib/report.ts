@@ -1,5 +1,5 @@
 import { Dimensions, PixelRatio, Platform } from 'react-native';
-import { APP_VERSION } from './constants';
+import { APP_VERSION, BUILD_LABEL } from './constants';
 import type { ErrorEntry } from './errorLog';
 import { issueUrl } from './links';
 
@@ -23,7 +23,7 @@ export function deviceInfo(theme: 'claro' | 'escuro'): DeviceInfo {
         : `Navegador — ${typeof navigator === 'undefined' ? 'desconhecido' : navigator.userAgent}`;
 
   return {
-    appVersion: APP_VERSION,
+    appVersion: `${APP_VERSION} (${BUILD_LABEL})`,
     platform,
     screen: `${Math.round(width)}×${Math.round(height)} pt`,
     fontScale: Math.round(PixelRatio.getFontScale() * 100) / 100,

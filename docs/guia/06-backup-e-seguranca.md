@@ -13,6 +13,8 @@ O Início lembra de fazer backup quando há pacientes e o último tem mais de 7 
 
 > **Guarde a senha do backup.** Não existe recuperação: sem ela, o arquivo não pode ser aberto, por ninguém.
 
+> O backup automático do Android fica desligado para este app, para os dados dos pacientes não irem à nuvem sem você pedir. A única cópia é a que você faz.
+
 ## Restaurar
 
 1. Abra **Mais → Backup e restauração** e toque em **Restaurar do Google Drive**.
@@ -28,7 +30,7 @@ Em **Mais → Segurança**, toque em **Ativar bloqueio com PIN** e crie um PIN d
 - desbloquear com a digital ou o rosto;
 - escolher depois de quanto tempo em segundo plano o PIN é pedido de novo.
 
-Ao abrir o app do zero, o PIN é sempre pedido. Depois de 5 erros seguidos, o teclado espera 30 segundos, e a espera aumenta a cada nova sequência de erros.
+Ao abrir o app do zero, o PIN é sempre pedido. Depois de 5 erros seguidos, o teclado espera 30 segundos, e a espera aumenta a cada nova sequência de erros. A mesma espera vale para trocar ou desligar o PIN.
 
 ## Esqueci o PIN
 

@@ -15,9 +15,9 @@ npm run android         # ou: npm run ios (exige Mac) / npm run web
 Verificações (rode antes de enviar mudanças):
 
 ```
-npm test                # cerca de 840 testes: as 55 calculadoras contra os vetores compartilhados (direto e pelo
+npm test                # as 55 calculadoras contra os vetores compartilhados (direto e pelo
                         # formulário), auditoria e exemplos publicados, curvas OMS, TACO, SQLite real,
-                        # backup e criptografia, bloqueio, ajuda, relato de problemas, versão e licenças
+                        # backup e criptografia, bloqueio, ajuda, relato de problemas, versão, licenças e links dos .md
 npx tsc --noEmit        # tipos
 npm run lint            # ESLint (expo lint)
 ```
@@ -28,7 +28,7 @@ npm run lint            # ESLint (expo lint)
 npm run test:e2e        # gera o build web de produção, sobe um servidor local e roda os testes
 ```
 
-São cerca de 220 testes em `e2e/web/specs/`, com [Playwright](https://playwright.dev). Eles usam o Edge (Windows) ou o Chrome instalado, sem janela e sem baixar navegador; para escolher, use `E2E_BROWSER=chrome`. Cobrem:
+Ficam em `e2e/web/specs/`, com [Playwright](https://playwright.dev). Eles usam o Edge (Windows) ou o Chrome instalado, sem janela e sem baixar navegador; para escolher, use `E2E_BROWSER=chrome`. Cobrem:
 
 - primeiro acesso;
 - **as 55 calculadoras**, com o exemplo publicado de cada uma digitado na tela e o resultado e a classificação conferidos;
@@ -64,7 +64,7 @@ eas login
 eas build --profile preview --platform android
 ```
 
-APK local (exige Android SDK): `npx expo prebuild --platform android --clean` e depois `cd android && ./gradlew assembleRelease` — o arquivo sai em `android/app/build/outputs/apk/release/OpenNutri-BR-<versão>.apk` (o nome vem do plugin `plugins/withApkFileName.js`, com a versão do `app.json`; builds de debug ganham o sufixo `-debug`). A pasta `android/` é gerada (e ignorada pelo git); rode o `prebuild --clean` de novo depois de mudar o ícone ou o `app.json`. O `prebuild` troca os scripts `android`/`ios` do `package.json` por `expo run:*`; descarte essa mudança. Sem as variáveis da chave de release, o APK sai assinado com a chave de debug (bom para testar, não para distribuir); veja [RELEASE.md](RELEASE.md#chave-de-assinatura-do-android-uma-vez). Os APKs publicados são gerados pelo GitHub Actions a cada tag.
+APK local (exige Android SDK): `npx expo prebuild --platform android --clean` e depois `cd android && ./gradlew assembleRelease` — o arquivo sai em `android/app/build/outputs/apk/release/OpenNutri-BR-<versão>.apk` (o nome vem do plugin `plugins/withApkFileName.js`, com a versão do `app.json`; builds de debug ganham o sufixo `-debug`). Para conferir um APK pronto: `ANDROID_HOME=<Android SDK> node scripts/verify-apk.mjs <arquivo>`. A pasta `android/` é gerada (e ignorada pelo git); rode o `prebuild --clean` de novo depois de mudar o ícone ou o `app.json`. O `prebuild` troca os scripts `android`/`ios` do `package.json` por `expo run:*`; descarte essa mudança. Sem as variáveis da chave de release, o APK sai assinado com a chave de debug (bom para testar, não para distribuir); veja [RELEASE.md](RELEASE.md#chave-de-assinatura-do-android-uma-vez). Os APKs publicados são gerados pelo GitHub Actions a cada tag.
 
 Tamanho do APK (cerca de 31 MB): o `app.json` liga, pelo `expo-build-properties`, o R8 (código Java/Kotlin encolhido), a remoção de recursos não usados, a compressão das bibliotecas nativas e só as arquiteturas ARM (`armeabi-v7a`, `arm64-v8a`), que são as dos celulares. Emuladores x86_64 com Android 11 ou mais rodam o APK ARM por tradução; para um emulador sem essa tradução, compile com `./gradlew assembleRelease -PreactNativeArchitectures=x86_64`. Na Play Store, use o AAB (`eas build --profile production`): a loja entrega a cada aparelho só a parte dele.
 
@@ -83,7 +83,7 @@ Alguns JSON do app são gerados a partir de uma fonte única. Um teste falha se 
 | `package-lock.json` | `node scripts/build-licenses.mjs` | `src/data/licenses.json` (Licenças de código aberto; falha com licença incompatível com a GPL-3.0) |
 | `backend/` | `php artisan catalog:export` | `src/data/catalog.json` e `docs/METODOS.md` |
 
-A versão do app fica só no `app.json`; para subir, veja [RELEASE.md](RELEASE.md).
+A versão do app sai do `app.json`; para subir, use `npm run release:prepare` (veja [RELEASE.md](RELEASE.md)).
 
 ### Prints do README
 
@@ -92,6 +92,8 @@ Com o app rodando no navegador (`npm run web`), em outro terminal:
 ```
 npm run prints
 ```
+
+A data dos prints é fixa (a do backup fictício), para a agenda do Início não sair vazia.
 
 O roteiro (`e2e/web/prints.mjs`) restaura um backup com dados **fictícios** (`e2e/web/demo-backup.json`) pela tela de Backup, captura as telas principais nos temas claro e escuro em `docs/screenshots/` e falha se o app fizer qualquer requisição externa ou registrar erro no console. Usa o Edge (Windows) ou o Chrome instalado, sem baixar navegador (`PRINTS_BROWSER=chrome` para escolher).
 
@@ -112,7 +114,7 @@ cp .env.example .env          # já vem configurado para SQLite
 php artisan key:generate
 touch database/database.sqlite
 php artisan migrate --seed    # popula o catálogo de calculadoras
-php artisan test              # 299 testes: vetores das calculadoras, auditoria, curvas OMS, API, catálogo, LGPD
+php artisan test              # vetores das calculadoras, auditoria, curvas OMS, API, catálogo, LGPD
 ```
 
 Ao adicionar ou alterar uma calculadora ou uma auditoria, regenere o catálogo do app e o `docs/METODOS.md` (um teste falha se algum estiver desatualizado):

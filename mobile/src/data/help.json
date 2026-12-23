@@ -20,6 +20,24 @@
     "blocks": [
       {
         "type": "h2",
+        "text": "Instalar no Android"
+      },
+      {
+        "type": "li",
+        "text": "No celular, abra a página da última versão e baixe o arquivo que termina em **.apk**.",
+        "ordinal": 1
+      },
+      {
+        "type": "li",
+        "text": "Abra o arquivo. O Android pede para permitir a instalação de apps desta fonte: permita e confirme.",
+        "ordinal": 2
+      },
+      {
+        "type": "p",
+        "text": "Para atualizar, faça um backup e instale a versão nova por cima. Os dados continuam."
+      },
+      {
+        "type": "h2",
         "text": "Primeiro acesso"
       },
       {
@@ -179,7 +197,15 @@
       },
       {
         "type": "p",
-        "text": "Abra a ficha do paciente e toque em **Calcular**, ou escolha o paciente ao salvar. Idade, sexo e as últimas medidas da ficha preenchem o formulário. Confira antes de salvar."
+        "text": "Abra a ficha do paciente e toque em **Calcular**, ou, na calculadora, em **Calcular para um paciente cadastrado**. Idade, sexo e as últimas medidas da ficha preenchem o formulário. Confira antes de salvar."
+      },
+      {
+        "type": "li",
+        "text": "**Trocar paciente** esvazia o formulário, para as medidas de um não ficarem no outro."
+      },
+      {
+        "type": "li",
+        "text": "Para usar as medidas de um atendimento antigo, abra o atendimento e toque em **Calcular com estas medidas**. Valem as medidas e a idade daquele dia."
       },
       {
         "type": "p",
@@ -262,12 +288,16 @@
         "text": "Na aba **Pacientes**, toque em **Novo paciente**. Nome completo e data de nascimento são obrigatórios. Com a data de nascimento e o sexo, as calculadoras já abrem com o perfil certo."
       },
       {
+        "type": "p",
+        "text": "A busca não diferencia acentos: \"joao\" acha \"João\"."
+      },
+      {
         "type": "h2",
         "text": "Registrar um atendimento"
       },
       {
         "type": "p",
-        "text": "Na ficha, toque em **Atendimento**. Informe o tipo, as medidas (peso, estatura e outras), o motivo e as observações. As medidas mais recentes passam a ser usadas no auto-preenchimento das calculadoras."
+        "text": "Na ficha, toque em **Atendimento**. Informe o tipo, as medidas (peso em kg, estatura e circunferências em centímetros), o motivo e as observações. As medidas mais recentes passam a ser usadas no auto-preenchimento das calculadoras."
       },
       {
         "type": "h2",
@@ -511,6 +541,10 @@
         "text": "**Guarde a senha do backup.** Não existe recuperação: sem ela, o arquivo não pode ser aberto, por ninguém."
       },
       {
+        "type": "note",
+        "text": "O backup automático do Android fica desligado para este app, para os dados dos pacientes não irem à nuvem sem você pedir. A única cópia é a que você faz."
+      },
+      {
         "type": "h2",
         "text": "Restaurar"
       },
@@ -551,7 +585,7 @@
       },
       {
         "type": "p",
-        "text": "Ao abrir o app do zero, o PIN é sempre pedido. Depois de 5 erros seguidos, o teclado espera 30 segundos, e a espera aumenta a cada nova sequência de erros."
+        "text": "Ao abrir o app do zero, o PIN é sempre pedido. Depois de 5 erros seguidos, o teclado espera 30 segundos, e a espera aumenta a cada nova sequência de erros. A mesma espera vale para trocar ou desligar o PIN."
       },
       {
         "type": "h2",
@@ -775,7 +809,11 @@
       },
       {
         "type": "p",
-        "text": "O app roda no Android, no iOS e no navegador. Os dados de cada aparelho são independentes: para levar as fichas de um para outro, use o backup."
+        "text": "Por enquanto, só o Android tem um arquivo pronto para instalar. O app também roda no iPhone e no navegador, mas a partir do código-fonte, o que pede conhecimento técnico."
+      },
+      {
+        "type": "p",
+        "text": "Os dados de cada aparelho são independentes: para levar as fichas de um para outro, use o backup."
       },
       {
         "type": "h2",
@@ -808,6 +846,26 @@
       {
         "type": "p",
         "text": "Em **Mais → Sobre o OpenNutri BR → Novidades**."
+      },
+      {
+        "type": "h2",
+        "text": "Como sei se há uma versão nova?"
+      },
+      {
+        "type": "p",
+        "text": "O app não acessa a internet, então não avisa sozinho. Em **Mais → Sobre o OpenNutri BR**, toque em **Ver se há versão nova** para abrir a última versão publicada. Faça um backup antes de atualizar."
+      },
+      {
+        "type": "h2",
+        "text": "Atualizei e o Android recusou a instalação. E agora?"
+      },
+      {
+        "type": "p",
+        "text": "Isso acontece quando a versão instalada veio de outro lugar (por exemplo, um APK de teste) e tem outra assinatura. Faça um backup, desinstale o app, instale a versão da página oficial e restaure o backup."
+      },
+      {
+        "type": "note",
+        "text": "Desinstalar apaga os dados do aparelho. Confira antes se o arquivo do backup foi salvo."
       },
       {
         "type": "h2",

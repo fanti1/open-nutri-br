@@ -1,40 +1,43 @@
 # Como lançar uma versão
 
-> Parte da documentação do [OpenNutri BR](../README.md).
+> Parte da documentação do [OpenNutri BR](../README.md). As decisões estão na [ADR 0018](adr/0018-versoes-e-releases.md).
 
 As versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/): o terceiro número sobe em correções, o segundo em novidades e o primeiro quando algo deixa de funcionar como antes (ex.: um backup antigo que não pode mais ser restaurado). Mudança de fórmula também sobe a `version` da calculadora (regra 4 do [CONTRIBUTING](../CONTRIBUTING.md)).
 
-A versão do app fica só no `mobile/app.json`; um teste confere que o `package.json` e a última versão do `CHANGELOG.md` batem com ela.
+O número interno do Android e do iOS sai da versão: 1.2.3 vira 10203. Por isso o segundo e o terceiro número vão até 99.
 
 ## Passo a passo
 
-Em `mobile/`:
-
-1. **Versão**: `node scripts/bump-version.mjs 1.1.0` atualiza o `app.json` e o `package.json`.
-2. **Novidades**: no [CHANGELOG.md](../CHANGELOG.md), mova os itens de "Não lançado" para `## [1.1.0] - AAAA-MM-DD`, escritos para quem usa o app. Depois, `node scripts/build-changelog.mjs`.
-3. **Citação**: no [CITATION.cff](../CITATION.cff), atualize `version` e `date-released`.
-4. **Licenças**: se as dependências mudaram, `node scripts/build-licenses.mjs`.
-5. **Prints**: se a interface mudou, `npm run web` e, em outro terminal, `npm run prints`.
-6. **Verificações**: `npm test`, `npx tsc --noEmit`, `npm run lint`, `npm run test:e2e` e, no backend, `php artisan test`.
-7. **Commit e tag**:
+1. **Novidades**: confira os itens de "Não lançado" no [CHANGELOG.md](../CHANGELOG.md), escritos para quem usa o app. Se quiser, acrescente uma frase de resumo antes da primeira seção.
+2. **Licenças e prints**, se for o caso: `node scripts/build-licenses.mjs` se as dependências mudaram; `npm run web` e, em outro terminal, `npm run prints` se a interface mudou.
+3. **Fechar a versão**, em `mobile/`:
    ```
-   git commit -am "Versão 1.1.0"
-   git tag -a v1.1.0 -m "Versão 1.1.0"
-   git push origin main v1.1.0
+   npm run release:prepare -- 1.2.0
+   ```
+   Atualiza de uma vez o `app.json`, o `package.json`, o `package-lock.json`, o CHANGELOG (data e links), o CITATION.cff e a tela Novidades. Um teste falha se algum deles divergir.
+4. **Commit na `main`**, e espere o CI ficar verde:
+   ```
+   git commit -am "Versão 1.2.0"
+   git push origin main
+   ```
+5. **Tag**, que publica a versão:
+   ```
+   git tag -a v1.2.0 -m "OpenNutri BR 1.2.0"
+   git push origin v1.2.0
    ```
 
 O push da tag dispara o workflow [Release](../.github/workflows/release.yml), que:
 
-1. roda as mesmas verificações do CI (testes do app, tipos, lint, ponta a ponta e backend);
-2. confere que a tag bate com a versão do `app.json`;
-3. gera o projeto Android (`expo prebuild`) e compila o APK assinado com a chave do projeto;
-4. cria a GitHub Release `v1.1.0` com as notas da versão tiradas do CHANGELOG (`scripts/release-notes.mjs`), instruções de instalação, o SHA-256 e o APK `OpenNutri-BR-1.1.0.apk` anexado.
+1. confere que a tag bate com o `app.json`, que o commit está na `main` e que a chave está cadastrada;
+2. roda as mesmas verificações do CI (testes do app, tipos, lint, ponta a ponta e backend);
+3. compila o APK assinado e confere o arquivo pronto (`scripts/verify-apk.mjs`): versão, certificado, backup automático desligado;
+4. registra o atestado de origem e cria a GitHub Release com as notas do CHANGELOG e o `OpenNutri-BR-1.2.0.apk`.
 
-O link "Baixar" do README aponta para a última release, então ele se atualiza sozinho.
+O link "Baixar" e os selos do README apontam para a última release e se atualizam sozinhos.
 
-Para testar o build sem lançar nada: aba **Actions → Release → Run workflow**. O APK sai como artefato do workflow (assinado com a chave de debug se os secrets não estiverem configurados).
+**Testar o build sem lançar nada**: aba **Actions → Release → Run workflow**, ou `gh workflow run release.yml`. O APK sai como artefato do workflow (com a chave de debug se os secrets não estiverem cadastrados).
 
-Se o workflow falhar depois de criar a tag, corrija, apague a tag (`git tag -d v1.1.0 && git push origin :refs/tags/v1.1.0`) e crie de novo.
+**Se o workflow falhar** antes de publicar, corrija, apague a tag (`git tag -d v1.2.0 && git push origin :refs/tags/v1.2.0`) e crie de novo. **Depois de publicada, uma versão não muda**: alguém já pode ter instalado. Lance a correção como a próxima (1.2.1).
 
 ## Chave de assinatura do Android (uma vez)
 
@@ -54,6 +57,12 @@ O Android só instala uma atualização por cima da versão anterior se as duas 
    gh secret set ANDROID_KEY_PASSWORD
    ```
    (No PowerShell, troque o primeiro comando por `[Convert]::ToBase64String([IO.File]::ReadAllBytes("opennutri-release.jks")) | gh secret set ANDROID_KEYSTORE_BASE64`.)
+
+4. Grave a impressão digital do certificado (é pública) em `mobile/release-cert.sha256`, em minúsculas e sem `:`. O workflow recusa publicar um APK assinado com outra chave:
+   ```
+   keytool -list -v -keystore opennutri-release.jks -alias opennutri | grep "SHA256:" \
+     | sed 's/.*SHA256: //; s/://g' | tr 'A-F' 'a-f' > mobile/release-cert.sha256
+   ```
 
 O plugin [`plugins/withReleaseSigning.js`](../mobile/plugins/withReleaseSigning.js) lê essas variáveis no build. Para gerar um APK assinado na sua máquina, exporte as mesmas variáveis (`ANDROID_KEYSTORE_FILE` com o caminho do `.jks`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`) antes de `./gradlew assembleRelease`. Sem elas, o release sai com a chave de debug, que serve só para testes.
 

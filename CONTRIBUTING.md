@@ -31,10 +31,12 @@ Falhas de segurança **não** vão em issue pública: veja [SECURITY.md](SECURIT
 ## Fluxo de um pull request
 
 1. Abra uma issue antes de mudanças grandes, para combinar a abordagem.
-2. Crie um ramo a partir do principal e faça commits pequenos, com mensagens em português que digam o que mudou e por quê.
+2. Crie um ramo a partir da `main` e faça commits pequenos, com mensagens em português que digam o que mudou e por quê.
 3. Rode as verificações (regra 11). O CI roda as mesmas no PR.
 4. Descreva no PR o que mudou, como você testou e, se mexer em tela, inclua um print (tema claro e escuro, quando fizer diferença).
-5. Se a mudança for visível para quem usa o app, acrescente uma linha em **Não lançado** no [CHANGELOG.md](CHANGELOG.md) e rode `node scripts/build-changelog.mjs` em `mobile/`.
+5. Se a mudança for visível para quem usa o app, acrescente uma linha em **Não lançado** no [CHANGELOG.md](CHANGELOG.md) e rode `node scripts/build-changelog.mjs` em `mobile/`. Não suba a versão do app no PR: isso é feito ao [lançar uma versão](docs/RELEASE.md).
+
+Mudou um texto? Se for um guia, rode `node scripts/build-help.mjs`. `npm test` acusa arquivo gerado desatualizado e link quebrado em qualquer `.md`.
 
 Como rodar o app e o backend, os arquivos gerados e os prints: [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md). Arquitetura e decisões: [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 

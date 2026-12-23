@@ -28,4 +28,14 @@ Fora do escopo: aparelho com root ou jailbreak, acesso físico ao aparelho desbl
 
 ## Versões com suporte
 
-Só a versão mais recente recebe correções de segurança. Veja as versões em [CHANGELOG.md](CHANGELOG.md).
+Só a [versão mais recente](https://github.com/fanti1/open-nutri-br/releases/latest) recebe correções de segurança. O que mudou em cada uma está no [CHANGELOG.md](CHANGELOG.md).
+
+## APK autêntico
+
+Instale só o APK da [página de versões](https://github.com/fanti1/open-nutri-br/releases). Ele é compilado pelo GitHub Actions a partir do código da tag, sempre com a mesma chave de assinatura, e as notas trazem o SHA-256 do arquivo e do certificado. Para confirmar a origem:
+
+```
+gh attestation verify OpenNutri-BR-<versão>.apk --repo fanti1/open-nutri-br
+```
+
+Se o Android recusar a atualização por conflito de assinatura, o arquivo não foi assinado com a chave do projeto: não o instale, e avise pelo relato privado.

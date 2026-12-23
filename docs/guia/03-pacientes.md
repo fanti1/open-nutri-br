@@ -7,9 +7,11 @@ A ficha reúne tudo de um paciente, em abas: **Resumo** (com a evolução), **At
 
 Na aba **Pacientes**, toque em **Novo paciente**. Nome completo e data de nascimento são obrigatórios. Com a data de nascimento e o sexo, as calculadoras já abrem com o perfil certo.
 
+A busca não diferencia acentos: "joao" acha "João".
+
 ## Registrar um atendimento
 
-Na ficha, toque em **Atendimento**. Informe o tipo, as medidas (peso, estatura e outras), o motivo e as observações. As medidas mais recentes passam a ser usadas no auto-preenchimento das calculadoras.
+Na ficha, toque em **Atendimento**. Informe o tipo, as medidas (peso em kg, estatura e circunferências em centímetros), o motivo e as observações. As medidas mais recentes passam a ser usadas no auto-preenchimento das calculadoras.
 
 ## Evolução
 
