@@ -131,7 +131,7 @@ Um erro numa calculadora clínica é um risco para o paciente, não só um bug. 
 
 - **Nenhuma constante de memória**: coeficientes, tabelas e cortes são conferidos na fonte primária; o que não pôde ser conferido fica de fora e é registrado numa ADR.
 - **Duas implementações, os mesmos vetores**: cada calculadora existe em PHP e em TypeScript, e as duas têm de bater **exatamente** com os casos de teste compartilhados, inclusive com o gabarito da própria OMS nas curvas de crescimento.
-- **Testado pelo caminho da tela**: os vetores também são digitados no formulário do app antes de calcular, e cerca de 200 testes ponta a ponta usam o app de verdade no navegador. Eles digitam o exemplo publicado de cada uma das 55 calculadoras e percorrem pacientes, planos, agenda, backup e bloqueio a cada mudança no código.
+- **Testado pelo caminho da tela**: os vetores também são digitados no formulário do app antes de calcular, e cerca de 220 testes ponta a ponta usam o app de verdade no navegador. Eles digitam o exemplo publicado de cada uma das 55 calculadoras e percorrem pacientes, planos, agenda, backup e bloqueio a cada mudança no código.
 - **Auditoria pública**: 37 métodos conferidos na fonte, 18 conferidos com ressalvas, nenhum pendente e nenhuma divergência em aberto. Qualquer pessoa pode contestar pelo modelo de issue "Divergência científica".
 
 Detalhes em [docs/CONFIABILIDADE.md](docs/CONFIABILIDADE.md) e, método a método, em [docs/METODOS.md](docs/METODOS.md).
@@ -149,7 +149,7 @@ Papéis, base legal, direitos do titular e segurança: [docs/PRIVACIDADE.md](doc
 | App (Android, iOS, web) | [Expo](https://expo.dev) · React Native · TypeScript · expo-router · SQLite local · Zustand |
 | Criptografia do backup | AES-256-GCM e PBKDF2-SHA256 com [@noble/ciphers](https://github.com/paulmillr/noble-ciphers) e [@noble/hashes](https://github.com/paulmillr/noble-hashes) (auditadas) |
 | Implementação de referência das fórmulas | PHP 8.4 · Laravel · PHPUnit |
-| Testes | Jest (≈780 testes) · Playwright (≈200 ponta a ponta) · vetores compartilhados entre PHP e TypeScript |
+| Testes | Jest (≈840 testes) · Playwright (≈220 ponta a ponta) · vetores compartilhados entre PHP e TypeScript |
 | Integração contínua e releases | GitHub Actions: testes a cada mudança e APK assinado gerado a cada tag |
 
 ```

@@ -116,8 +116,14 @@ export function ageInYearsDecimal(birthDate: string, at = new Date()): number {
 export function formatAge(birthDate: string, at = new Date()): string {
   const { years, months } = ageParts(birthDate, at);
   if (years >= 3) return `${years} anos`;
-  if (years === 0) return months === 1 ? '1 mês' : `${months} meses`;
-  return `${years} ${years === 1 ? 'ano' : 'anos'} e ${months} ${months === 1 ? 'mês' : 'meses'}`;
+  if (years === 0 && months === 0) {
+    const days = Math.max(0, Math.round((startOfDay(at).getTime() - startOfDay(parseDate(birthDate)).getTime()) / 86_400_000));
+    return days === 1 ? '1 dia' : `${days} dias`;
+  }
+  const monthsText = months === 1 ? '1 mês' : `${months} meses`;
+  if (years === 0) return monthsText;
+  const yearsText = years === 1 ? '1 ano' : `${years} anos`;
+  return months === 0 ? yearsText : `${yearsText} e ${monthsText}`;
 }
 
 export function initials(name: string): string {

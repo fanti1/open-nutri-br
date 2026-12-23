@@ -1,6 +1,6 @@
 import type { MealPlan, MealPlanItem } from '../../../data/models';
 import { buildMealPlanHtml } from '../mealPlanReport';
-import { itemsByMeal, parseKcal, planTotals } from '../planTotals';
+import { itemsByMeal, parseGrams, parseKcal, planTotals } from '../planTotals';
 
 const plan: MealPlan = {
   id: 'p1',
@@ -51,6 +51,18 @@ describe('meal plan totals and PDF', () => {
     expect(html).toContain('CRN SP 123');
     expect(html).toContain('&lt;por dia&gt;');
     expect(html).not.toContain('Lanche da tarde');
+  });
+});
+
+describe('parseGrams (quantidade digitada)', () => {
+  it('ponto de milhar é milhar; decimal com ponto ou vírgula continua decimal', () => {
+    expect(parseGrams('1.500')).toBe(1500);
+    expect(parseGrams('1.500,5')).toBe(1500.5);
+    expect(parseGrams('150,5')).toBe(150.5);
+    expect(parseGrams('12.5')).toBe(12.5);
+    expect(parseGrams('0.500')).toBe(0.5);
+    expect(parseGrams('6.000')).toBeNull();
+    expect(parseGrams('')).toBeNull();
   });
 });
 

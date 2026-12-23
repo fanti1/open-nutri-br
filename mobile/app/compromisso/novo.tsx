@@ -1,22 +1,25 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useData } from '../../src/data/DataProvider';
 import { usePatient } from '../../src/data/hooks';
 import { AppointmentForm } from '../../src/features/agenda/AppointmentForm';
-import { parseDate } from '../../src/lib/format';
+import { toastAppointmentSaved } from '../../src/features/agenda/reminderToast';
+import { isSameDay, parseDate } from '../../src/lib/format';
+import { useGoBack } from '../../src/lib/useGoBack';
 import { Screen } from '../../src/ui/Screen';
-import { toast } from '../../src/ui/Toast';
 
 function initialStart(date?: string): string {
-  const start = date ? parseDate(date) : new Date();
-  if (date) start.setHours(9, 0, 0, 0);
-  else start.setHours(start.getHours() + 1, 0, 0, 0);
+  const now = new Date();
+  const start = date ? parseDate(date) : now;
+  // Outro dia: 9h. Hoje: a próxima hora cheia, porque as 9h podem já ter passado.
+  if (date && !isSameDay(start, now)) start.setHours(9, 0, 0, 0);
+  else start.setHours(now.getHours() + 1, 0, 0, 0);
   return start.toISOString();
 }
 
 export default function NewAppointmentScreen() {
   const { date, patientId } = useLocalSearchParams<{ date?: string; patientId?: string }>();
-  const router = useRouter();
-  const { agenda } = useData();
+  const goBack = useGoBack();
+  const { agenda, appointments } = useData();
   const { data: patient, loading } = usePatient(patientId);
 
   return (
@@ -26,9 +29,9 @@ export default function NewAppointmentScreen() {
           initial={{ starts_at: initialStart(date), patient_id: patient?.id ?? null, patient_name: patient?.name ?? null }}
           submitLabel="Agendar"
           onSubmit={async (input) => {
-            await agenda.create(input);
-            toast.success('Compromisso agendado');
-            router.back();
+            const id = await agenda.create(input);
+            toastAppointmentSaved('Compromisso agendado', await appointments.get(id));
+            goBack();
           }}
         />
       )}

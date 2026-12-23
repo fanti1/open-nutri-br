@@ -1,3 +1,4 @@
+import { Directory, Paths } from 'expo-file-system';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
@@ -7,6 +8,14 @@ export async function exportPdf(html: string): Promise<void> {
   if (Platform.OS === 'web') {
     await printHtmlOnWeb(html);
     return;
+  }
+
+  // Os PDFs anteriores (fichas de pacientes) não se acumulam no cache do aparelho.
+  try {
+    const folder = new Directory(Paths.cache, 'Print');
+    if (folder.exists) folder.delete();
+  } catch {
+    // O sistema também limpa o cache; o PDF novo sai do mesmo jeito.
   }
 
   const { uri } = await Print.printToFileAsync({ html });

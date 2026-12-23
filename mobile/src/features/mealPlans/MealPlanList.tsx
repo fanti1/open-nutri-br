@@ -37,7 +37,7 @@ export function MealPlanList({ patientId, showPatient }: { patientId?: string; s
   const { mealPlans } = useData();
   const create = useCreateMealPlan();
 
-  const { data: plans = [] } = useLiveQuery(
+  const { data: plans = [], loading } = useLiveQuery(
     ['meal_plans', 'meal_plan_items', 'patients'],
     async () => {
       const list = await mealPlans.list(patientId);
@@ -53,7 +53,7 @@ export function MealPlanList({ patientId, showPatient }: { patientId?: string; s
         <Button label="Recordatório 24 h" icon="time-outline" size="sm" variant="secondary" onPress={() => create('recordatorio', patientId ?? null)} style={{ flex: 1 }} />
       </View>
 
-      {plans.length === 0 ? (
+      {loading ? null : plans.length === 0 ? (
         <EmptyState
           icon="restaurant-outline"
           title="Nenhum plano ainda"

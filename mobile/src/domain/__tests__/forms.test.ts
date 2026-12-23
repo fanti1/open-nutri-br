@@ -138,6 +138,8 @@ describe('age helpers', () => {
     expect(formatAge('2024-03-25', at)).toBe('2 anos e 5 meses');
     expect(formatAge('1990-01-01', at)).toBe('36 anos');
     expect(formatAge('2026-06-10', at)).toBe('3 meses');
+    expect(formatAge('2025-09-01', at)).toBe('1 ano');
+    expect(formatAge('2024-09-01', at)).toBe('2 anos');
   });
 
   it('computes fractional months the way the WHO does (days / 30.4375)', () => {

@@ -5,13 +5,15 @@ import { Pressable, View } from 'react-native';
 import { formatTacoValue, searchTaco, tacoGroups } from '../../src/domain/foods';
 import { useTheme } from '../../src/theme/ThemeProvider';
 import { AppText } from '../../src/ui/AppText';
+import { Button } from '../../src/ui/Button';
 import { Card } from '../../src/ui/Card';
 import { EmptyState } from '../../src/ui/EmptyState';
 import { Screen } from '../../src/ui/Screen';
 import { Section } from '../../src/ui/Section';
 import { TextField } from '../../src/ui/TextField';
 
-const MAX_RESULTS = 60;
+/** Alimentos desenhados de cada vez. */
+const PAGE = 60;
 
 /** Tabela TACO completa no aparelho: busca por nome ou navegação por grupo, sem internet. */
 export default function FoodsScreen() {
@@ -24,6 +26,8 @@ export default function FoodsScreen() {
   const query = useDeferredValue(search);
   const groups = useMemo(() => tacoGroups(), []);
   const browsing = !query.trim() && !group;
+  const [shown, setShown] = useState({ query, group, count: PAGE });
+  if (shown.query !== query || shown.group !== group) setShown({ query, group, count: PAGE });
   const results = useMemo(() => (browsing ? [] : searchTaco(query, group ?? undefined)), [browsing, query, group]);
 
   return (
@@ -75,9 +79,9 @@ export default function FoodsScreen() {
           </Card>
         </Section>
       ) : results.length ? (
-        <Section title={`${results.length} ${results.length === 1 ? 'alimento' : 'alimentos'}${results.length > MAX_RESULTS ? ` — mostrando ${MAX_RESULTS}` : ''}`}>
+        <Section title={`${results.length} ${results.length === 1 ? 'alimento' : 'alimentos'}${results.length > shown.count ? ` — mostrando ${shown.count}` : ''}`}>
           <Card padded={false} style={{ overflow: 'hidden' }}>
-            {results.slice(0, MAX_RESULTS).map((food, index) => (
+            {results.slice(0, shown.count).map((food, index) => (
               <Pressable
                 key={food.id}
                 accessibilityRole="button"
@@ -104,6 +108,14 @@ export default function FoodsScreen() {
               </Pressable>
             ))}
           </Card>
+          {results.length > shown.count && (
+            <Button
+              label="Mostrar mais"
+              icon="chevron-down"
+              variant="secondary"
+              onPress={() => setShown((current) => ({ ...current, count: current.count + PAGE }))}
+            />
+          )}
         </Section>
       ) : (
         <EmptyState icon="nutrition-outline" title="Nenhum alimento encontrado" message="Tente outro termo, sem acento ou com menos palavras." />

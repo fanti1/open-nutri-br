@@ -1,13 +1,14 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useData } from '../../../src/data/DataProvider';
 import { usePatient } from '../../../src/data/hooks';
 import { PatientForm } from '../../../src/features/patients/PatientForm';
+import { useGoBack } from '../../../src/lib/useGoBack';
 import { Screen } from '../../../src/ui/Screen';
 import { toast } from '../../../src/ui/Toast';
 
 export default function EditPatientScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const router = useRouter();
+  const goBack = useGoBack();
   const { patients } = useData();
   const { data: patient } = usePatient(id);
 
@@ -20,7 +21,7 @@ export default function EditPatientScreen() {
           onSubmit={async (input) => {
             await patients.update(id, input);
             toast.success('Ficha atualizada');
-            router.back();
+            goBack();
           }}
         />
       )}

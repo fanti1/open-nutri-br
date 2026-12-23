@@ -19,7 +19,8 @@ interface DateTimeFieldProps {
   placeholder?: string;
 }
 
-const HOURS = Array.from({ length: 16 }, (_, i) => String(i + 6).padStart(2, '0'));
+/** As 24 horas, a partir das 6h (o começo do dia de trabalho fica à vista). */
+const HOURS = Array.from({ length: 24 }, (_, i) => String((i + 6) % 24).padStart(2, '0'));
 const MINUTES = ['00', '15', '30', '45'];
 
 /**
@@ -100,7 +101,15 @@ export function DateTimeField({ label, value, onChange, mode = 'date', clearable
             }}
             error={typed.length === 10 && !parseTypedDate(typed) ? 'Data inválida.' : null}
           />
-          <MonthCalendar month={month} onMonthChange={setMonth} selected={draft} onSelect={setDay} />
+          <MonthCalendar
+            month={month}
+            onMonthChange={setMonth}
+            selected={draft}
+            onSelect={(day) => {
+              setTyped('');
+              setDay(day);
+            }}
+          />
 
           {mode === 'datetime' && (
             <View style={{ gap: 10 }}>
@@ -124,6 +133,8 @@ export function DateTimeField({ label, value, onChange, mode = 'date', clearable
           <Button
             label="Confirmar"
             fullWidth
+            // Data pela metade ou inexistente: sem isto, confirmaria o dia que estava no calendário.
+            disabled={!!typed && !parseTypedDate(typed)}
             onPress={() => {
               onChange(mode === 'date' ? startOfDay(draft) : draft);
               setOpen(false);

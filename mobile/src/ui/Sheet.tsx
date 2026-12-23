@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAppLocked } from '../lib/appLocked';
 import { useReducedMotion } from '../lib/useReducedMotion';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from './AppText';
@@ -15,12 +16,14 @@ export function Sheet({ visible, onClose, title, children }: { visible: boolean;
   const { colors, radius } = useTheme();
   const insets = useSafeAreaInsets();
   const reducedMotion = useReducedMotion();
+  // O Modal fica acima da tela de bloqueio: com o app trancado, some (e volta como estava ao desbloquear).
+  const locked = useAppLocked((state) => state.locked);
 
   return (
     // Na web, sem animação: se o painel fecha junto com uma navegação (ex.: "Editar dados" no menu),
     // a tela fica oculta, a animação de saída nunca termina e o fundo escuro ficava preso por cima.
     <Modal
-      visible={visible}
+      visible={visible && !locked}
       transparent
       animationType={reducedMotion || Platform.OS === 'web' ? 'none' : 'slide'}
       onRequestClose={onClose}

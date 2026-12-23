@@ -13,10 +13,15 @@ import { tasksRepository } from './repositories/tasks';
 import { agendaService } from './services/agendaService';
 import { backupService } from './services/backupService';
 import { configureForegroundNotifications, deviceReminderScheduler } from './services/reminders';
+import { restoreBackup } from './services/restoreBackup';
 import { taskService } from './services/taskService';
 import { favoritesQuery, settingsQuery } from './sharedQuery';
 
 function createAppData(db: SqlDatabase) {
+  const agenda = agendaService(db, deviceReminderScheduler);
+  const taskActions = taskService(db, deviceReminderScheduler);
+  const backup = backupService(db);
+
   return {
     db,
     patients: patientsRepository(db),
@@ -27,9 +32,10 @@ function createAppData(db: SqlDatabase) {
     appointments: appointmentsRepository(db),
     mealPlans: mealPlansRepository(db),
     settings: settingsRepository(db),
-    agenda: agendaService(db, deviceReminderScheduler),
-    taskActions: taskService(db, deviceReminderScheduler),
-    backup: backupService(db),
+    agenda,
+    taskActions,
+    backup,
+    restoreBackup: (json: string) => restoreBackup({ backup, agenda, taskActions, reminders: deviceReminderScheduler }, json),
   };
 }
 

@@ -1,6 +1,7 @@
 import { notifyChange } from '../changes';
 import type { SqlDatabase } from '../db/types';
 import { newId, nowIso } from '../ids';
+import { matchesSearch, normalizeSearch } from '../../lib/text';
 import type { Patient, Sex } from '../models';
 
 export interface PatientInput {
@@ -16,11 +17,19 @@ export interface PatientInput {
 /** Fichas de pacientes (dados cadastrais). Tudo local, no aparelho. */
 export function patientsRepository(db: SqlDatabase) {
   return {
-    list(search = ''): Promise<Patient[]> {
-      return db.getAllAsync<Patient>(
-        `SELECT * FROM patients WHERE archived = 0 AND name LIKE ? ORDER BY name COLLATE NOCASE`,
-        [`%${search.trim()}%`],
-      );
+    /**
+     * Fichas em ordem alfabética. Filtro e ordem são feitos aqui, e não no SQL: o
+     * SQLite só ignora maiúsculas em letras sem acento ("erica" não acharia "Érica",
+     * e "Ágata" viria depois do Z).
+     */
+    async list(search = ''): Promise<Patient[]> {
+      const rows = await db.getAllAsync<Patient>('SELECT * FROM patients WHERE archived = 0');
+      const term = search.trim();
+      return rows
+        .filter((patient) => !term || matchesSearch(patient.name, term))
+        .map((patient) => ({ patient, key: normalizeSearch(patient.name) }))
+        .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+        .map(({ patient }) => patient);
     },
 
     recent(limit = 5): Promise<Patient[]> {

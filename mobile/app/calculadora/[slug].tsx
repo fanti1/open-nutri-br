@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useData } from '../../src/data/DataProvider';
 import { useCalculatorProfile, useFavorites, usePatient } from '../../src/data/hooks';
@@ -20,7 +20,7 @@ import { catalogEntry, catalogIcon, moduleInfo } from '../../src/domain/catalog'
 import { computeLocally } from '../../src/domain/computeCalculation';
 import { fieldHint, fieldLabel, optionLabel } from '../../src/domain/forms/fieldLabels';
 import { AUDIT_STATUS_LABELS } from '../../src/domain/methodAudit';
-import { missingFieldsMessage, parseCalculatorForm } from '../../src/domain/forms/parseForm';
+import { missingFieldsMessage, parseCalculatorForm, type ParsedForm } from '../../src/domain/forms/parseForm';
 import { isFieldActive, schemaToFields, type FieldDescriptor } from '../../src/domain/forms/schemaToFields';
 import { CalculatorProfileCard } from '../../src/features/calculators/CalculatorProfileCard';
 import { MethodAuditPanel } from '../../src/features/calculators/MethodAuditPanel';
@@ -58,7 +58,11 @@ export default function CalculatorScreen() {
   const [typed, setValues] = useState<Record<string, string>>({});
   const [autofilled, setAutofilled] = useState<Set<string>>(new Set());
   const [saving, setSaving] = useState(false);
-  const [savedId, setSavedId] = useState<string | null>(null);
+  // Resultado já salvo: guarda o que foi calculado e para quem; qualquer mudança (campo, perfil, paciente) volta a permitir salvar.
+  const [saved, setSaved] = useState<{ inputs: ParsedForm; patientId: string | null } | null>(null);
+  // Aberta a partir de um atendimento: valem as medidas e a idade daquele dia.
+  const [measuredAt, setMeasuredAt] = useState<string | null>(null);
+  const selection = useRef(0);
   const [aboutOpen, setAboutOpen] = useState(false);
 
   // Vindo da escolha de público (aba Calculadoras), a faixa etária já está decidida;
@@ -73,7 +77,7 @@ export default function CalculatorScreen() {
         : null;
 
   // Com paciente, o perfil vem da ficha; sem paciente, do perfil guardado desta calculadora.
-  const profile: CalculatorProfile | null = patient ? profileFromPatient(patient) : savedForAudience;
+  const profile: CalculatorProfile | null = patient ? profileFromPatient(patient, measuredAt ? new Date(measuredAt) : undefined) : savedForAudience;
 
   useEffect(() => {
     if (savedProfile && hubStage && savedProfile.stage !== hubStage) void saveProfile({ ...savedProfile, stage: hubStage });
@@ -115,16 +119,23 @@ export default function CalculatorScreen() {
   }
 
   async function selectPatient(selected: Patient | null) {
-    setPatient(selected);
-    setSavedId(null);
-    if (!selected) {
+    const current = ++selection.current;
+    // Nada do paciente anterior pode sobrar no formulário (nem o que foi digitado para ele).
+    if (patient || !selected) {
       setValues({});
       setAutofilled(new Set());
-      return;
     }
-    const measurements = await consultations.latestMeasurements(selected.id);
-    const filled = autofillFromPatient(entry!.input_schema, selected, measurements);
-    setValues((current) => ({ ...current, ...filled }));
+    setPatient(selected);
+    setMeasuredAt(null);
+    if (!selected) return;
+
+    const consultation = consultationId && selected.id === patientId ? await consultations.get(consultationId) : null;
+    const until = consultation?.occurred_at;
+    const measurements = await consultations.latestMeasurements(selected.id, until);
+    if (current !== selection.current) return; // outro paciente foi escolhido enquanto isso
+    const filled = autofillFromPatient(entry!.input_schema, selected, measurements, until ? new Date(until) : undefined);
+    setMeasuredAt(until ?? null);
+    setValues((typedNow) => ({ ...typedNow, ...filled }));
     setAutofilled(new Set(Object.keys(filled)));
   }
 
@@ -135,16 +146,15 @@ export default function CalculatorScreen() {
       next.delete(name);
       return next;
     });
-    setSavedId(null);
   };
 
   const save = async () => {
     if (!outcome) return;
     setSaving(true);
     try {
-      const id = await calculations.create({
+      await calculations.create({
         patient_id: patient?.id ?? null,
-        consultation_id: consultationId ?? null,
+        consultation_id: measuredAt && consultationId ? consultationId : null,
         calculator_slug: slug,
         calculator_name: entry.name,
         inputs: parsed.inputs,
@@ -152,13 +162,14 @@ export default function CalculatorScreen() {
         classification: outcome.classification,
         formula_version: outcome.formulaVersion,
       });
-      setSavedId(id);
+      setSaved({ inputs: parsed, patientId: patient?.id ?? null });
       toast.success(patient ? 'Salvo na ficha do paciente' : 'Salvo no histórico');
     } finally {
       setSaving(false);
     }
   };
 
+  const isSaved = saved?.inputs === parsed && saved.patientId === (patient?.id ?? null);
   const favorite = favoriteSlugs.includes(slug);
   const module = moduleInfo(entry.module);
   const area = module ? areaColors(colors, module.colorKey) : undefined;
@@ -186,12 +197,12 @@ export default function CalculatorScreen() {
     <>
       <ResultSummary outcome={outcome} />
       <Button
-        label={savedId ? 'Salvo' : 'Salvar'}
-        icon={savedId ? 'checkmark-circle' : 'save-outline'}
-        accessibilityLabel={savedId ? 'Cálculo salvo' : patient ? 'Salvar na ficha do paciente' : 'Salvar no histórico'}
+        label={isSaved ? 'Salvo' : 'Salvar'}
+        icon={isSaved ? 'checkmark-circle' : 'save-outline'}
+        accessibilityLabel={isSaved ? 'Cálculo salvo' : patient ? 'Salvar na ficha do paciente' : 'Salvar no histórico'}
         onPress={save}
         loading={saving}
-        disabled={!!savedId}
+        disabled={isSaved}
       />
     </>
   ) : (
@@ -238,6 +249,7 @@ export default function CalculatorScreen() {
         <CalculatorProfileCard
           entry={entry}
           patient={patient}
+          measuredAt={measuredAt}
           saved={savedForAudience}
           preferredStage={hubStage}
           onSave={saveProfile}
@@ -286,7 +298,7 @@ export default function CalculatorScreen() {
           {outcome ? (
             <View style={{ gap: 12 }}>
               <ResultCard outcome={outcome} />
-              {savedId && patient && (
+              {isSaved && patient && (
                 <Button label="Ver na ficha do paciente" icon="person-outline" variant="secondary" onPress={() => router.push(`/paciente/${patient.id}`)} />
               )}
             </View>

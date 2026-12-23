@@ -18,6 +18,8 @@ export function measuresSummary(c: Consultation): string {
     c.weight_kg != null && `${formatNumber(c.weight_kg)} kg`,
     c.height_cm != null && `${formatNumber(c.height_cm)} cm`,
     c.waist_cm != null && `cintura ${formatNumber(c.waist_cm)} cm`,
+    c.hip_cm != null && `quadril ${formatNumber(c.hip_cm)} cm`,
+    c.head_circumference_cm != null && `perímetro cefálico ${formatNumber(c.head_circumference_cm)} cm`,
   ]
     .filter(Boolean)
     .join(' · ');

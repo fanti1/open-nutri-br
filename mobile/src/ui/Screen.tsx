@@ -1,8 +1,9 @@
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
 import { setStatusBarStyle } from 'expo-status-bar';
 import { useCallback, type ReactNode } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useGoBack } from '../lib/useGoBack';
 import { useTheme } from '../theme/ThemeProvider';
 import { elevation } from '../theme/tokens';
 import { AppText } from './AppText';
@@ -45,9 +46,10 @@ interface ScreenProps {
 export function Screen({ title, subtitle, back, right, children, scroll = true, footer, floating, hero }: ScreenProps) {
   const { colors, spacing, layout, dark, radius } = useTheme();
   const insets = useSafeAreaInsets();
-  const router = useRouter();
+  const goBack = useGoBack();
 
   const column = { width: '100%', maxWidth: layout.maxContentWidth, alignSelf: 'center' } as const;
+  const hasHero = !!hero;
   const heroColor = hero?.color ?? colors.hero;
   const onHero = hero?.onColor ?? colors.onHero;
   const lightIcons = !!hero && onHero.toUpperCase() === '#FFFFFF';
@@ -55,10 +57,10 @@ export function Screen({ title, subtitle, back, right, children, scroll = true, 
   // Com cabeçalho colorido, os ícones da barra de status ficam claros enquanto a tela está em foco.
   useFocusEffect(
     useCallback(() => {
-      if (!hero) return undefined;
+      if (!hasHero) return undefined;
       setStatusBarStyle(lightIcons ? 'light' : 'dark');
       return () => setStatusBarStyle(dark ? 'light' : 'dark');
-    }, [hero, lightIcons, dark]),
+    }, [hasHero, lightIcons, dark]),
   );
 
   const titleBlock = (title || subtitle) && (
@@ -81,7 +83,7 @@ export function Screen({ title, subtitle, back, right, children, scroll = true, 
       icon="chevron-back"
       label="Voltar"
       variant={hero ? 'onHero' : 'filled'}
-      onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+      onPress={goBack}
     />
   );
 

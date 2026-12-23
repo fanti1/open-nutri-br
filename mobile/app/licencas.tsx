@@ -3,7 +3,7 @@ import { FlatList, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ThirdPartyLicense } from '../scripts/lib/licenses';
 import licenses from '../src/data/licenses.json';
-import { normalizeSearch } from '../src/domain/catalog';
+import { normalizeSearch } from '../src/lib/text';
 import { openExternal } from '../src/lib/links';
 import { useTheme } from '../src/theme/ThemeProvider';
 import { AppText } from '../src/ui/AppText';

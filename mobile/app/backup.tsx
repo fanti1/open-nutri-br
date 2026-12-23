@@ -29,7 +29,7 @@ import { toast } from '../src/ui/Toast';
 
 export default function BackupScreen() {
   const { colors } = useTheme();
-  const { backup, agenda, taskActions, settings } = useData();
+  const { backup, restoreBackup, settings } = useData();
   const { data: appSettings } = useSettings();
   const [busy, setBusy] = useState<'export' | 'import' | null>(null);
   const [protect, setProtect] = useState(true);
@@ -69,10 +69,9 @@ export default function BackupScreen() {
   };
 
   const restoreJson = async (json: string) => {
-    await backup.restore(backup.parse(json));
-    await agenda.rescheduleAll();
-    await taskActions.rescheduleAll();
-    toast.success('Backup restaurado');
+    const remindersOk = await restoreBackup(json);
+    if (remindersOk) toast.success('Backup restaurado');
+    else toast.error('Backup restaurado, mas os lembretes não puderam ser reagendados.');
   };
 
   const restoreEncrypted = async () => {

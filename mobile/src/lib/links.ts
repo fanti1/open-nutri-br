@@ -21,7 +21,7 @@ export type IssueTemplate = 'bug.yml' | 'sugestao.yml' | 'divergencia-cientifica
 /** Abaixo do limite prático de URL de navegadores e do GitHub. */
 export const MAX_ISSUE_URL_LENGTH = 7500;
 
-const CUT_MARK = '\n… (cortado para caber no link; use "Enviar de outro jeito" para o texto completo)';
+const CUT_MARK = '\n… (cortado para caber no link; use "Copiar ou compartilhar o texto" para o texto completo)';
 
 /**
  * Link de uma issue nova já preenchida. Se passar do limite, corta o campo

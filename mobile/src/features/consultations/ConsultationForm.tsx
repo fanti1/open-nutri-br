@@ -15,23 +15,24 @@ interface ConsultationFormProps {
   onSubmit: (input: ConsultationInput) => Promise<void>;
 }
 
-const MEASURES: { key: keyof ConsultationInput; label: string; unit: string }[] = [
-  { key: 'weight_kg', label: 'Peso', unit: 'kg' },
-  { key: 'height_cm', label: 'Estatura/comprimento', unit: 'cm' },
-  { key: 'waist_cm', label: 'Cintura', unit: 'cm' },
-  { key: 'hip_cm', label: 'Quadril', unit: 'cm' },
-  { key: 'head_circumference_cm', label: 'Perímetro cefálico', unit: 'cm' },
+/** As faixas são as mais largas aceitas pelas calculadoras: pegam erro de digitação (1,70 em vez de 170), não casos raros. */
+const MEASURES: { key: keyof ConsultationInput; label: string; unit: string; min: number; max: number }[] = [
+  { key: 'weight_kg', label: 'Peso', unit: 'kg', min: 0.5, max: 500 },
+  { key: 'height_cm', label: 'Estatura/comprimento', unit: 'cm', min: 30, max: 250 },
+  { key: 'waist_cm', label: 'Cintura', unit: 'cm', min: 20, max: 300 },
+  { key: 'hip_cm', label: 'Quadril', unit: 'cm', min: 30, max: 250 },
+  { key: 'head_circumference_cm', label: 'Perímetro cefálico', unit: 'cm', min: 20, max: 65 },
 ];
 
 function toText(value: number | null | undefined): string {
   return value == null ? '' : String(value).replace('.', ',');
 }
 
-/** Vazio = não medido (null); texto que não é um número positivo = erro no campo (undefined). */
-function toMeasure(text: string): number | null | undefined {
+/** Vazio = não medido (null); texto que não é um número dentro da faixa = erro no campo (undefined). */
+function toMeasure(text: string, min: number, max: number): number | null | undefined {
   if (!text.trim()) return null;
   const value = parseDecimal(text);
-  return value !== null && value > 0 ? value : undefined;
+  return value !== null && value >= min && value <= max ? value : undefined;
 }
 
 /** Registro do atendimento: motivo, evolução, conduta e as medidas do dia (que alimentam as calculadoras). */
@@ -47,7 +48,7 @@ export function ConsultationForm({ patientId, initial, onSubmit }: ConsultationF
   const [saving, setSaving] = useState(false);
 
   // Uma medida digitada errado não pode sumir em silêncio: ela alimenta as calculadoras.
-  const parsed = Object.fromEntries(MEASURES.map((m) => [m.key, toMeasure(measures[m.key])])) as Record<string, number | null | undefined>;
+  const parsed = Object.fromEntries(MEASURES.map((m) => [m.key, toMeasure(measures[m.key], m.min, m.max)])) as Record<string, number | null | undefined>;
   const invalid = MEASURES.some((m) => parsed[m.key] === undefined);
 
   const submit = async () => {
@@ -96,7 +97,7 @@ export function ConsultationForm({ patientId, initial, onSubmit }: ConsultationF
               unit={measure.unit}
               keyboardType="decimal-pad"
               value={measures[measure.key]}
-              error={parsed[measure.key] === undefined ? 'Digite um número maior que zero.' : null}
+              error={parsed[measure.key] === undefined ? `Entre ${toText(measure.min)} e ${toText(measure.max)} ${measure.unit}.` : null}
               onChangeText={(text) => setMeasures((current) => ({ ...current, [measure.key]: text }))}
             />
           </View>

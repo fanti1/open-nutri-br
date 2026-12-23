@@ -78,7 +78,11 @@ test.describe('Segurança: bloqueio com PIN', () => {
     await onboard(page);
     await enableLock(page, '2580');
     await page.goto('/');
-    for (let attempt = 0; attempt < 5; attempt++) await typePin(page, '1111');
+    for (let attempt = 0; attempt < 5; attempt++) {
+      await typePin(page, '1111');
+      // Conferido e zerado: só então começa a próxima tentativa.
+      await expect(page.getByLabel('0 de 4 dígitos')).toBeVisible();
+    }
     await expect(page.getByText(/Aguarde|tente de novo em/i)).toBeVisible();
   });
 });

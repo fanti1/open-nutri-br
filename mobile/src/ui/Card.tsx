@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
 import { elevation } from '../theme/tokens';
+import { usePressAction } from './usePressAction';
 
 interface CardProps {
   children: ReactNode;
@@ -15,6 +16,7 @@ interface CardProps {
 
 export function Card({ children, onPress, style, padded = true, tone = 'surface', accessibilityLabel, accessibilityHint }: CardProps) {
   const { colors, radius, dark } = useTheme();
+  const press = usePressAction(onPress);
 
   const background = tone === 'alt' ? colors.surfaceAlt : tone === 'primary' ? colors.primary : colors.surface;
 
@@ -35,7 +37,7 @@ export function Card({ children, onPress, style, padded = true, tone = 'surface'
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={accessibilityHint}
-      onPress={onPress}
+      onPress={press}
       style={({ pressed }) => [
         base,
         style,

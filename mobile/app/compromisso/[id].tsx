@@ -5,12 +5,15 @@ import type { AppointmentStatus } from '../../src/data/models';
 import { useLiveQuery } from '../../src/data/useLiveQuery';
 import { AppointmentForm } from '../../src/features/agenda/AppointmentForm';
 import { STATUS_LABELS, useStatusColor } from '../../src/features/agenda/AppointmentRow';
+import { toastAppointmentSaved } from '../../src/features/agenda/reminderToast';
 import { formatDateTime } from '../../src/lib/format';
+import { useGoBack } from '../../src/lib/useGoBack';
 import { AppText } from '../../src/ui/AppText';
 import { Badge } from '../../src/ui/Badge';
 import { Button } from '../../src/ui/Button';
 import { Card } from '../../src/ui/Card';
 import { confirm } from '../../src/ui/dialogs';
+import { EmptyState } from '../../src/ui/EmptyState';
 import { Screen } from '../../src/ui/Screen';
 import { Section } from '../../src/ui/Section';
 import { toast } from '../../src/ui/Toast';
@@ -18,11 +21,18 @@ import { toast } from '../../src/ui/Toast';
 export default function AppointmentScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const goBack = useGoBack();
   const { appointments, agenda } = useData();
-  const { data: appointment } = useLiveQuery(['appointments', 'patients'], () => appointments.get(id), [id]);
+  const { data: appointment, loading } = useLiveQuery(['appointments', 'patients'], () => appointments.get(id), [id]);
   const statusColor = useStatusColor(appointment?.status ?? 'agendado');
 
-  if (!appointment) return <Screen back title="Compromisso" />;
+  if (!appointment) {
+    return (
+      <Screen back title="Compromisso">
+        {!loading && <EmptyState icon="calendar-outline" title="Compromisso não encontrado" />}
+      </Screen>
+    );
+  }
 
   const setStatus = async (status: AppointmentStatus) => {
     await agenda.setStatus(appointment.id, status);
@@ -33,7 +43,7 @@ export default function AppointmentScreen() {
     if (!(await confirm('Excluir compromisso', 'O compromisso e o lembrete serão removidos.', 'Excluir', true))) return;
     await agenda.remove(appointment.id);
     toast.success('Compromisso excluído');
-    router.back();
+    goBack();
   };
 
   return (
@@ -76,7 +86,7 @@ export default function AppointmentScreen() {
           submitLabel="Salvar alterações"
           onSubmit={async (input) => {
             await agenda.update(appointment.id, input);
-            toast.success('Compromisso atualizado');
+            toastAppointmentSaved('Compromisso atualizado', await appointments.get(appointment.id));
           }}
         />
       </Section>

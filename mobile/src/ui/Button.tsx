@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from './AppText';
+import { usePressAction } from './usePressAction';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
@@ -21,6 +22,7 @@ interface ButtonProps {
 
 export function Button({ label, onPress, variant = 'primary', size = 'md', icon, loading, disabled, fullWidth, style, accessibilityLabel }: ButtonProps) {
   const { colors, radius, layout } = useTheme();
+  const press = usePressAction(onPress);
 
   const palette = {
     primary: { bg: colors.primary, pressed: colors.primary, fg: colors.onPrimary, border: colors.primary },
@@ -37,7 +39,7 @@ export function Button({ label, onPress, variant = 'primary', size = 'md', icon,
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: !!inactive, busy: !!loading }}
-      onPress={onPress}
+      onPress={press}
       disabled={inactive}
       style={({ pressed }) => [
         styles.base,

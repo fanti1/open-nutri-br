@@ -21,10 +21,11 @@
 - **Eliminação**: excluir a ficha apaga do aparelho todos os atendimentos, cálculos, arquivos e planos do paciente. Compromissos e tarefas ligados a ele continuam na agenda, sem o vínculo — apague-os também se o título ou as observações identificarem o paciente. Backups guardados fora do app continuam com os dados e precisam ser apagados à parte.
 
 ## Segurança (art. 46)
-- **Bloqueio do app** com PIN de 4 a 6 dígitos e digital/rosto. O PIN nunca é gravado — só um hash PBKDF2-SHA256 com sal aleatório, comparado em tempo constante. Depois de 5 erros seguidos o teclado espera 30 s, e a espera dobra a cada 5 novos erros (até 15 min), mesmo que o app seja fechado. Enquanto bloqueado, o conteúdo fica oculto também para leitores de tela.
+- **Bloqueio do app** com PIN de 4 a 6 dígitos e digital/rosto. O PIN nunca é gravado — só um hash PBKDF2-SHA256 com sal aleatório, comparado em tempo constante. Depois de 5 erros seguidos o teclado espera 30 s, e a espera dobra a cada 5 novos erros (até 15 min), mesmo que o app seja fechado. Enquanto bloqueado, o conteúdo fica oculto também para leitores de tela, e os painéis abertos somem.
 - **Backup com senha** (marcado por padrão): AES-256-GCM com chave PBKDF2-SHA256 (200.000 iterações, sal e IV aleatórios a cada backup). Senha errada ou arquivo alterado são recusados. Não existe recuperação de senha, por construção.
 - O PIN do aparelho **não vai no backup**: quem esqueceu o PIN reinstala o app e restaura o backup.
-- Arquivos temporários de compartilhamento (backup, anexos) não se acumulam no aparelho: a pasta é esvaziada a cada novo envio.
+- Arquivos temporários (backup, anexos, PDFs) não se acumulam no aparelho: as pastas são esvaziadas a cada novo envio, e a cópia de um arquivo escolhido é apagada depois de lida.
+- O **backup automático do Android** (cópia dos dados dos apps na conta Google) fica desligado para este app: a única cópia é a que o profissional gera.
 - A restauração valida o arquivo antes de apagar qualquer coisa, só grava colunas que existem no banco e roda numa transação: se algo falhar, os dados atuais ficam como estavam.
 - **Limitação conhecida**: o bloqueio protege a interface, não cifra o banco. A proteção do arquivo em repouso fica com o isolamento de apps e a criptografia de disco do Android/iOS — mantenha o aparelho com senha de tela e o sistema atualizado.
 - Sem backup, perder o aparelho é perder os dados. O Início lembra de fazer backup quando há pacientes e o último tem mais de 7 dias.

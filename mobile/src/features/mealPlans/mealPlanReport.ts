@@ -79,7 +79,7 @@ export function buildMealPlanHtml(input: {
     Lipídios ${formatNumber(Math.round(totals.values.lipid_g))} g (${formatNumber(Math.round(split.lipid))}%) ·
     Fibras ${formatNumber(Math.round(totals.values.fiber_g))} g
   </div>
-  ${plan.notes ? `<p><b>Orientações:</b><br>${escape(plan.notes)}</p>` : ''}
+  ${plan.notes ? `<p><b>${plan.kind === 'plano' ? 'Orientações' : 'Observações'}:</b><br>${escape(plan.notes)}</p>` : ''}
   <footer>Composição calculada com a TACO — Tabela Brasileira de Composição de Alimentos, 4ª ed. (NEPA-UNICAMP, 2011). Gerado pelo OpenNutri BR em ${escape(
     formatDate(generatedAt.toISOString()),
   )}.</footer>

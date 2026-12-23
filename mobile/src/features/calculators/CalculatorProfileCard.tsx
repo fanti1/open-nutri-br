@@ -14,7 +14,7 @@ import {
 import { LIFE_STAGE_LABELS, LIFE_STAGE_PLURAL, LIFE_STAGE_SHORT_LABELS, STAGE_COLOR_KEY } from '../../domain/calculators/support/lifeStage';
 import type { LifeStage } from '../../domain/calculators/types';
 import type { CatalogEntry } from '../../domain/catalog';
-import { formatAge } from '../../lib/format';
+import { formatAge, formatDate } from '../../lib/format';
 import { useTheme } from '../../theme/ThemeProvider';
 import { AppText } from '../../ui/AppText';
 import { Avatar } from '../../ui/Avatar';
@@ -29,6 +29,8 @@ interface CalculatorProfileCardProps {
   entry: Pick<CatalogEntry, 'life_stages'>;
   /** Paciente vinculado — quando existe, o perfil vem da ficha. */
   patient: Patient | null;
+  /** Data do atendimento de onde vêm as medidas (null = as últimas da ficha, com a idade de hoje). */
+  measuredAt?: string | null;
   /** Perfil avulso já guardado para esta calculadora. */
   saved: CalculatorProfile | null;
   /** Faixa já escolhida antes de abrir a calculadora (aba Calculadoras). */
@@ -42,7 +44,7 @@ interface CalculatorProfileCardProps {
  * "Para quem é o cálculo?" — faixa etária e sexo, escolhidos uma vez por
  * calculadora e guardados, ou herdados da ficha de um paciente.
  */
-export function CalculatorProfileCard({ entry, patient, saved, preferredStage, onSave, onPickPatient, onClearPatient }: CalculatorProfileCardProps) {
+export function CalculatorProfileCard({ entry, patient, measuredAt, saved, preferredStage, onSave, onPickPatient, onClearPatient }: CalculatorProfileCardProps) {
   const { colors } = useTheme();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Partial<CalculatorProfile>>(() => saved ?? { ...initialDraft(entry), ...(preferredStage ? { stage: preferredStage } : {}) });
@@ -56,7 +58,8 @@ export function CalculatorProfileCard({ entry, patient, saved, preferredStage, o
   }
 
   if (patient) {
-    const profile = profileFromPatient(patient);
+    const at = measuredAt ? new Date(measuredAt) : undefined;
+    const profile = profileFromPatient(patient, at);
     return (
       <Card style={{ gap: 12 }}>
         <Header title="Para quem é o cálculo" />
@@ -66,9 +69,9 @@ export function CalculatorProfileCard({ entry, patient, saved, preferredStage, o
             <AppText variant="bodyStrong" numberOfLines={1}>
               {patient.name}
             </AppText>
-            <ProfileLine profile={profile} extra={formatAge(patient.birth_date)} />
+            <ProfileLine profile={profile} extra={formatAge(patient.birth_date, at)} />
             <AppText variant="small" tone="subtle">
-              Idade, sexo e últimas medidas vêm da ficha
+              {measuredAt ? `Idade e medidas do atendimento de ${formatDate(measuredAt)}` : 'Idade, sexo e últimas medidas vêm da ficha'}
             </AppText>
           </View>
         </View>

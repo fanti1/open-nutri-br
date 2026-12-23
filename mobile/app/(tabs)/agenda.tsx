@@ -5,6 +5,7 @@ import { useData } from '../../src/data/DataProvider';
 import { useLiveQuery } from '../../src/data/useLiveQuery';
 import { AppointmentRow } from '../../src/features/agenda/AppointmentRow';
 import { addDays, formatWeekday, isSameDay, startOfDay, toDateOnly } from '../../src/lib/format';
+import { useNow } from '../../src/lib/useNow';
 import { AppText } from '../../src/ui/AppText';
 import { Button } from '../../src/ui/Button';
 import { Card } from '../../src/ui/Card';
@@ -16,6 +17,7 @@ import { Section } from '../../src/ui/Section';
 export default function AgendaScreen() {
   const router = useRouter();
   const { appointments } = useData();
+  const now = useNow();
   const [month, setMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const [selected, setSelected] = useState(() => startOfDay(new Date()));
 
@@ -32,7 +34,7 @@ export default function AgendaScreen() {
     () => appointments.listBetween(selected.toISOString(), addDays(selected, 1).toISOString()),
     [selected.getTime()],
   );
-  const { data: allUpcoming = [] } = useLiveQuery(['appointments', 'patients'], () => appointments.upcoming(new Date().toISOString(), 6));
+  const { data: allUpcoming = [] } = useLiveQuery(['appointments', 'patients'], () => appointments.upcoming(now.toISOString(), 6), [now.getTime()]);
   // O dia selecionado já aparece na seção acima; não repetir aqui.
   const upcoming = allUpcoming.filter((a) => !isSameDay(new Date(a.starts_at), selected)).slice(0, 5);
 
@@ -56,7 +58,7 @@ export default function AgendaScreen() {
         />
       </Card>
 
-      <Section title={isSameDay(selected, new Date()) ? 'Hoje' : formatWeekday(selected)}>
+      <Section title={isSameDay(selected, now) ? 'Hoje' : formatWeekday(selected)}>
         {dayAppointments.length ? (
           <View style={{ gap: 10 }}>
             {dayAppointments.map((appointment) => (

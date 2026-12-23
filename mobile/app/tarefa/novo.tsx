@@ -1,14 +1,15 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useData } from '../../src/data/DataProvider';
 import { usePatient } from '../../src/data/hooks';
+import { toastTaskSaved } from '../../src/features/agenda/reminderToast';
 import { TaskForm } from '../../src/features/tasks/TaskForm';
+import { useGoBack } from '../../src/lib/useGoBack';
 import { Screen } from '../../src/ui/Screen';
-import { toast } from '../../src/ui/Toast';
 
 export default function NewTaskScreen() {
   const { patientId } = useLocalSearchParams<{ patientId?: string }>();
-  const router = useRouter();
-  const { taskActions } = useData();
+  const goBack = useGoBack();
+  const { taskActions, tasks } = useData();
   const { data: patient, loading } = usePatient(patientId);
 
   return (
@@ -18,9 +19,9 @@ export default function NewTaskScreen() {
           initial={{ patient_id: patient?.id ?? null, patient_name: patient?.name ?? null }}
           submitLabel="Adicionar tarefa"
           onSubmit={async (input) => {
-            await taskActions.create(input);
-            toast.success('Tarefa adicionada');
-            router.back();
+            const id = await taskActions.create(input);
+            toastTaskSaved('Tarefa adicionada', await tasks.get(id));
+            goBack();
           }}
         />
       )}

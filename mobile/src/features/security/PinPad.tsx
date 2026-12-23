@@ -13,6 +13,7 @@ export function PinPad({
   onChange,
   onBiometrics,
   error,
+  disabled,
 }: {
   value: string;
   /** Quantas bolinhas mostrar (tamanho do PIN, ou 6 ao criar). */
@@ -20,6 +21,8 @@ export function PinPad({
   onChange: (value: string) => void;
   onBiometrics?: () => void;
   error?: boolean;
+  /** Conferindo o PIN ou em espera: os números não respondem (e nada fica guardado para depois). */
+  disabled?: boolean;
 }) {
   const { colors } = useTheme();
   // Valor mais recente, atualizado na hora do toque: toques rápidos (antes de a
@@ -31,6 +34,7 @@ export function PinPad({
 
   const press = (key: (typeof KEYS)[number]) => {
     if (key === 'bio') return onBiometrics?.();
+    if (disabled) return;
     const current = latest.current;
     const next = key === 'del' ? current.slice(0, -1) : current.length < 6 ? current + key : current;
     if (next === current) return;
@@ -65,6 +69,7 @@ export function PinPad({
               key={key}
               accessibilityRole="button"
               accessibilityLabel={label}
+              accessibilityState={{ disabled: !!disabled && key !== 'bio' }}
               testID={`pin-${key}`}
               onPress={() => press(key)}
               style={({ pressed }) => ({
@@ -73,6 +78,7 @@ export function PinPad({
                 borderRadius: 16,
                 alignItems: 'center',
                 justifyContent: 'center',
+                opacity: disabled && key !== 'bio' ? 0.4 : 1,
                 backgroundColor: key === 'del' || key === 'bio' ? 'transparent' : pressed ? colors.primarySoft : colors.surfaceAlt,
               })}
             >

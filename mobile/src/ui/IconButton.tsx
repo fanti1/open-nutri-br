@@ -3,6 +3,7 @@ import { Pressable, type StyleProp, type ViewStyle } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
 import { elevation } from '../theme/tokens';
 import type { IconName } from './IconTile';
+import { usePressAction } from './usePressAction';
 
 interface IconButtonProps {
   icon: IconName;
@@ -23,6 +24,7 @@ interface IconButtonProps {
 /** Botão só de ícone com alvo de toque de 44 pt — ações do cabeçalho (voltar, favoritar, menu). */
 export function IconButton({ icon, label, onPress, color, variant = 'plain', size = 22, selected, style }: IconButtonProps) {
   const { colors, layout, dark } = useTheme();
+  const press = usePressAction(onPress);
   const background = variant === 'filled' ? colors.surface : variant === 'onHero' ? 'rgba(255,255,255,0.2)' : 'transparent';
 
   return (
@@ -30,7 +32,7 @@ export function IconButton({ icon, label, onPress, color, variant = 'plain', siz
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={selected === undefined ? undefined : { selected }}
-      onPress={onPress}
+      onPress={press}
       hitSlop={4}
       style={({ pressed }) => [
         {

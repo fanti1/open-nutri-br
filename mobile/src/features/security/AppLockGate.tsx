@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { AppState, StyleSheet, View } from 'react-native';
+import { AppState, BackHandler, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useData } from '../../data/DataProvider';
 import { useSettings } from '../../data/hooks';
-import { recordAttempt, remainingWait, shouldLockAfter, verifyPin } from '../../data/services/appLock';
+import { shouldLockAfter } from '../../data/services/appLock';
+import { setAppLocked } from '../../lib/appLocked';
 import { useTheme } from '../../theme/ThemeProvider';
 import { AppText } from '../../ui/AppText';
 import { authenticateWithBiometrics } from './biometrics';
 import { PinPad } from './PinPad';
+import { usePinCheck } from './usePinCheck';
 
 /**
  * Cobre o app com a tela de bloqueio quando há PIN configurado: ao abrir e ao
@@ -18,17 +19,13 @@ import { PinPad } from './PinPad';
 export function AppLockGate({ children }: { children: ReactNode }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { settings: settingsRepo } = useData();
   const { data: settings } = useSettings();
   const lock = settings?.app_lock ?? null;
 
   const [locked, setLocked] = useState(true);
   const [pin, setPin] = useState('');
   const [error, setError] = useState(false);
-  const [checking, setChecking] = useState(false);
-  const [now, setNow] = useState(() => Date.now());
   const backgroundedAt = useRef<number | null>(null);
-  const verifying = useRef(false); // ref: dois toques seguidos não disparam duas conferências
   const lockRef = useRef(lock);
   useEffect(() => {
     lockRef.current = lock;
@@ -71,40 +68,34 @@ export function AppLockGate({ children }: { children: ReactNode }) {
     return () => subscription.remove();
   }, [tryBiometrics]);
 
-  // Espera depois de erros seguidos: contagem regressiva de segundo em segundo.
-  const blockedUntil = lock?.blocked_until ?? null;
-  useEffect(() => {
-    if (!blockedUntil || blockedUntil <= Date.now()) return;
-    const timer = setInterval(() => {
-      setNow(Date.now());
-      if (Date.now() >= blockedUntil) clearInterval(timer);
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [blockedUntil]);
-  const wait = remainingWait(lock, now);
+  const { wait, checking, check } = usePinCheck(lock);
 
   const onChange = async (value: string) => {
     setError(false);
-    if (wait > 0) return;
     setPin(value);
-    if (!lock || value.length !== lock.pin_length || verifying.current) return;
-    verifying.current = true;
-    setChecking(true);
-    const ok = await verifyPin(value, lock);
-    verifying.current = false;
-    setChecking(false);
-    const attemptTime = Date.now();
-    setNow(attemptTime);
+    if (!lock || value.length !== lock.pin_length) return;
+    const ok = await check(value);
+    if (ok === null) return;
     if (ok) unlock();
     else {
       setError(true);
       setPin('');
     }
-    // Erros ficam gravados: fechar e reabrir o app não zera a espera.
-    if (!ok || lock.failed_attempts) await settingsRepo.set('app_lock', recordAttempt(lock, ok, attemptTime));
   };
 
   const showLock = !!settings && !!lock && locked;
+
+  useEffect(() => {
+    setAppLocked(showLock);
+    if (!showLock) return;
+    // Trancado, o botão "voltar" do Android sai do app, em vez de mexer nas telas por baixo.
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      BackHandler.exitApp();
+      return true;
+    });
+    return () => subscription.remove();
+  }, [showLock]);
+
   const message =
     wait > 0
       ? `Muitas tentativas erradas. Tente de novo em ${wait} s.`
@@ -135,7 +126,7 @@ export function AppLockGate({ children }: { children: ReactNode }) {
               {message}
             </AppText>
           </View>
-          <PinPad value={pin} length={lock.pin_length} onChange={onChange} onBiometrics={lock.biometrics ? tryBiometrics : undefined} error={error} />
+          <PinPad value={pin} length={lock.pin_length} onChange={onChange} onBiometrics={lock.biometrics ? tryBiometrics : undefined} error={error} disabled={wait > 0 || checking} />
           <AppText variant="small" tone="subtle" align="center" style={{ paddingHorizontal: 32 }}>
             Esqueceu o PIN? Reinstale o app e restaure um backup.
           </AppText>

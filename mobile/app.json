@@ -13,6 +13,7 @@
     },
     "android": {
       "package": "br.com.opennutri.app",
+      "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#046450",
         "foregroundImage": "./assets/android-icon-foreground.png",

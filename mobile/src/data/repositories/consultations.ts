@@ -37,15 +37,17 @@ export function consultationsRepository(db: SqlDatabase) {
 
     /**
      * Medida mais recente de cada campo (podem vir de atendimentos diferentes)
-     * — alimenta o auto-preenchimento das calculadoras.
+     * — alimenta o auto-preenchimento das calculadoras. Com `until`, só valem as
+     * medidas até aquela data (ex.: calcular a partir de um atendimento antigo).
      */
-    async latestMeasurements(patientId: string): Promise<LatestMeasurements> {
+    async latestMeasurements(patientId: string, until?: string): Promise<LatestMeasurements> {
+      const limit = until ? ' AND occurred_at <= ?' : '';
       // Uma consulta só (uma subconsulta por medida) em vez de uma ida ao banco por campo.
       const row = await db.getFirstAsync<Record<MeasurementField, number | null>>(
         `SELECT ${MEASUREMENT_FIELDS.map(
-          (field) => `(SELECT ${field} FROM consultations WHERE patient_id = ? AND ${field} IS NOT NULL ORDER BY occurred_at DESC LIMIT 1) AS ${field}`,
+          (field) => `(SELECT ${field} FROM consultations WHERE patient_id = ? AND ${field} IS NOT NULL${limit} ORDER BY occurred_at DESC LIMIT 1) AS ${field}`,
         ).join(', ')}`,
-        MEASUREMENT_FIELDS.map(() => patientId),
+        MEASUREMENT_FIELDS.flatMap(() => (until ? [patientId, until] : [patientId])),
       );
 
       const result: LatestMeasurements = {};

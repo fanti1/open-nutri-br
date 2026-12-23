@@ -37,12 +37,21 @@ const DEFAULTS: AppSettings = {
   error_log: [],
 };
 
+/** Um valor ilegível (ex.: backup editado à mão) volta ao padrão, em vez de impedir o app de abrir. */
+function parseSetting({ key, value }: { key: string; value: string }): [string, unknown][] {
+  try {
+    return [[key, JSON.parse(value)]];
+  } catch {
+    return [];
+  }
+}
+
 /** Preferências e perfil do profissional (chave → JSON) e calculadoras favoritas. */
 export function settingsRepository(db: SqlDatabase) {
   return {
     async all(): Promise<AppSettings> {
       const rows = await db.getAllAsync<{ key: string; value: string }>('SELECT key, value FROM settings');
-      const stored = Object.fromEntries(rows.map((row) => [row.key, JSON.parse(row.value)]));
+      const stored = Object.fromEntries(rows.flatMap((row) => parseSetting(row)));
       return { ...DEFAULTS, ...stored };
     },
 

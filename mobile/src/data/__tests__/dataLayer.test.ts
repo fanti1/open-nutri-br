@@ -12,6 +12,7 @@ import { tasksRepository } from '../repositories/tasks';
 import { agendaService } from '../services/agendaService';
 import { backupOverdue, backupService, InvalidBackupError } from '../services/backupService';
 import type { ReminderScheduler } from '../services/reminders';
+import { restoreBackup } from '../services/restoreBackup';
 import { taskService } from '../services/taskService';
 
 async function freshDb(): Promise<SqlDatabase> {
@@ -31,6 +32,9 @@ function fakeScheduler() {
     },
     async cancel(id) {
       scheduled.delete(id);
+    },
+    async cancelAll() {
+      scheduled.clear();
     },
   };
   return { scheduler, scheduled };
@@ -64,6 +68,16 @@ describe('patients', () => {
 
     await repo.update(id, { ...maria, name: 'Maria S. Oliveira' });
     expect((await repo.get(id))?.name).toBe('Maria S. Oliveira');
+  });
+
+  it('search ignores accents and case, matches words in any order, and the list is in Portuguese alphabetical order', async () => {
+    const repo = patientsRepository(await freshDb());
+    for (const name of ['Zélia Reis', 'Érica João Ávila', 'bruno reis', 'Ágata Reis']) await repo.create({ ...maria, name });
+
+    expect((await repo.list()).map((p) => p.name)).toEqual(['Ágata Reis', 'bruno reis', 'Érica João Ávila', 'Zélia Reis']);
+    for (const term of ['erica', 'ÉRICA', 'joao', 'avila erica ']) expect((await repo.list(term)).map((p) => p.name)).toEqual(['Érica João Ávila']);
+    // Curinga do SQL é só um caractere: não lista todo mundo.
+    expect(await repo.list('%')).toEqual([]);
   });
 
   it('removing a patient removes their whole record (consultations, calculations, attachments)', async () => {
@@ -103,6 +117,20 @@ describe('consultations', () => {
 
     expect(await repo.latestMeasurements(patientId)).toEqual({ weight_kg: 70, height_cm: 165 });
     expect((await repo.measurementSeries(patientId, 'weight_kg')).map((p) => p.value)).toEqual([72, 70]);
+  });
+});
+
+describe('measurements at a given consultation', () => {
+  it('uses the values up to that date, not the latest ones', async () => {
+    const db = await freshDb();
+    const patient_id = await patientsRepository(db).create(maria);
+    const repo = consultationsRepository(db);
+    await repo.create({ patient_id, occurred_at: '2026-01-10T10:00:00.000Z', kind: 'consulta', weight_kg: 82, height_cm: 164 });
+    await repo.create({ patient_id, occurred_at: '2026-02-10T10:00:00.000Z', kind: 'retorno', weight_kg: 80 });
+    await repo.create({ patient_id, occurred_at: '2026-03-10T10:00:00.000Z', kind: 'retorno', weight_kg: 77, waist_cm: 82 });
+
+    expect(await repo.latestMeasurements(patient_id, '2026-02-10T10:00:00.000Z')).toEqual({ weight_kg: 80, height_cm: 164 });
+    expect(await repo.latestMeasurements(patient_id)).toEqual({ weight_kg: 77, height_cm: 164, waist_cm: 82 });
   });
 });
 
@@ -200,6 +228,14 @@ describe('settings and favorites', () => {
     expect(await repo.favoriteSlugs()).toEqual(['imc']);
     expect(await repo.toggleFavorite('imc')).toBe(false);
     expect(await repo.favoriteSlugs()).toEqual([]);
+  });
+
+  it('an unreadable value falls back to the default instead of keeping the app from opening', async () => {
+    const db = await freshDb();
+    const repo = settingsRepository(db);
+    await repo.set('onboarding_done', true);
+    await db.runAsync("INSERT INTO settings (key, value) VALUES ('theme', '{quebrado')");
+    expect(await repo.all()).toMatchObject({ theme: 'system', onboarding_done: true });
   });
 
   it('remembers the profile chosen for each calculator separately', async () => {
@@ -343,6 +379,33 @@ describe('backup', () => {
     await backupService(db).restore(empty);
 
     expect(await patientsRepository(db).count()).toBe(0);
+  });
+
+  it('restoring cancels the reminders of the replaced data and schedules the restored ones once', async () => {
+    const db = await freshDb();
+    const { scheduler, scheduled } = fakeScheduler();
+    const services = { backup: backupService(db), agenda: agendaService(db, scheduler), taskActions: taskService(db, scheduler), reminders: scheduler };
+    const appointment = { starts_at: '2099-01-10T13:00:00.000Z', duration_minutes: 60, reminder_minutes: 60 };
+
+    await services.agenda.create({ ...appointment, title: 'No backup' });
+    const file = JSON.stringify(await services.backup.exportData());
+    await services.agenda.create({ ...appointment, title: 'Depois do backup' });
+    expect(scheduled.size).toBe(2);
+
+    expect(await restoreBackup(services, file)).toBe(true);
+    expect([...scheduled.values()].map((n) => n.body)).toEqual(['No backup']);
+  });
+
+  it('a failure in the reminders does not turn a finished restore into an error', async () => {
+    const db = await freshDb();
+    const { scheduler } = fakeScheduler();
+    const broken: ReminderScheduler = { ...scheduler, cancelAll: () => Promise.reject(new Error('sem serviço')) };
+    const services = { backup: backupService(db), agenda: agendaService(db, broken), taskActions: taskService(db, broken), reminders: broken };
+    await patientsRepository(db).create(maria);
+    const file = JSON.stringify(await services.backup.exportData());
+
+    expect(await restoreBackup(services, file)).toBe(false);
+    expect(await patientsRepository(db).count()).toBe(1);
   });
 
   it('rejects files that are not OpenNutri backups or come from a newer app version', async () => {

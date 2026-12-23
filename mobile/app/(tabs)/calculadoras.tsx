@@ -28,12 +28,9 @@ export default function CalculatorsScreen() {
   const [search, setSearch] = useState('');
   // Vindo de um bloco de área do Início, a área já abre escolhida.
   const params = useLocalSearchParams<{ area?: string }>();
-  const [area, setArea] = useState<string | null>(params.area ?? null);
-  const [areaParam, setAreaParam] = useState(params.area);
-  if (params.area !== areaParam) {
-    setAreaParam(params.area);
-    if (params.area) setArea(params.area);
-  }
+  // A área vive no endereço: tocar de novo no mesmo bloco do Início volta para ela.
+  const area = params.area || null;
+  const setArea = (next: string | null) => router.setParams({ area: next ?? '' });
 
   const favorites = new Set(favoriteSlugs);
   const query = useDeferredValue(search);

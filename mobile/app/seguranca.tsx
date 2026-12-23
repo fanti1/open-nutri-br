@@ -3,9 +3,10 @@ import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useData } from '../src/data/DataProvider';
 import { useSettings } from '../src/data/hooks';
-import { createLock, isValidPin, LOCK_TIMEOUTS, verifyPin } from '../src/data/services/appLock';
+import { createLock, isValidPin, LOCK_TIMEOUTS } from '../src/data/services/appLock';
 import { biometricsAvailable } from '../src/features/security/biometrics';
 import { PinPad } from '../src/features/security/PinPad';
+import { usePinCheck } from '../src/features/security/usePinCheck';
 import { secureRandomBytes } from '../src/lib/random';
 import { useTheme } from '../src/theme/ThemeProvider';
 import { AppText } from '../src/ui/AppText';
@@ -29,7 +30,9 @@ export default function SecurityScreen() {
   const [step, setStep] = useState<Step>({ kind: 'idle' });
   const [pin, setPin] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const { wait, checking, check } = usePinCheck(lock);
+  const busy = saving || checking;
   const [hasBiometrics, setHasBiometrics] = useState(false);
 
   useEffect(() => {
@@ -53,18 +56,17 @@ export default function SecurityScreen() {
         setPin('');
         return setError('Os PINs não conferem. Digite de novo.');
       }
-      setBusy(true);
-      const config = await createLock(value, secureRandomBytes, hasBiometrics, lock?.timeout_s ?? 60);
+      setSaving(true);
+      const config = await createLock(value, secureRandomBytes, lock ? lock.biometrics : hasBiometrics, lock?.timeout_s ?? 60);
       await settings.set('app_lock', config);
-      setBusy(false);
+      setSaving(false);
       go({ kind: 'idle' });
       toast.success('Bloqueio ativado');
       return;
     }
     if (step.kind === 'verify' && lock) {
-      setBusy(true);
-      const ok = await verifyPin(value, lock);
-      setBusy(false);
+      const ok = await check(value);
+      if (ok === null) return;
       if (!ok) {
         setPin('');
         return setError('PIN incorreto.');
@@ -97,9 +99,9 @@ export default function SecurityScreen() {
             {title}
           </AppText>
           <AppText tone={error ? 'danger' : 'muted'} align="center">
-            {error ?? (busy ? 'Aguarde…' : step.kind === 'new' ? 'Não use datas de nascimento nem sequências (1234).' : ' ')}
+            {step.kind === 'verify' && wait > 0 ? `Muitas tentativas erradas. Tente de novo em ${wait} s.` : (error ?? (busy ? 'Aguarde…' : step.kind === 'new' ? 'Não use datas de nascimento nem sequências (1234).' : ' '))}
           </AppText>
-          <PinPad value={pin} length={length} onChange={onPinChange} error={!!error} />
+          <PinPad value={pin} length={length} onChange={onPinChange} error={!!error} disabled={busy || (step.kind === 'verify' && wait > 0)} />
           {step.kind === 'new' && <Button label="Continuar" onPress={() => submit()} disabled={pin.length < 4} style={{ minWidth: 200 }} />}
           <Button label="Cancelar" variant="ghost" onPress={() => go({ kind: 'idle' })} />
         </View>

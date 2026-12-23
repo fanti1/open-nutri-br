@@ -21,9 +21,10 @@ export default function TasksScreen() {
   const { data = [], loading } = useLiveQuery(['tasks'], () => tasks.list(filter), [filter]);
 
   const quickAdd = async () => {
-    if (!quickTitle.trim()) return;
-    await taskActions.create({ title: quickTitle });
-    setQuickTitle('');
+    const title = quickTitle.trim();
+    if (!title) return;
+    setQuickTitle(''); // antes de gravar: um segundo Enter não repete a tarefa
+    await taskActions.create({ title });
     toast.success('Tarefa adicionada');
   };
 
@@ -52,7 +53,7 @@ export default function TasksScreen() {
       {!loading && data.length === 0 && (
         <EmptyState
           icon={filter === 'concluidas' ? 'trophy-outline' : 'checkmark-done-outline'}
-          title={filter === 'concluidas' ? 'Nada concluído ainda' : 'Nenhuma tarefa pendente'}
+          title={filter === 'concluidas' ? 'Nada concluído ainda' : filter === 'todas' ? 'Nenhuma tarefa ainda' : 'Nenhuma tarefa pendente'}
           message={filter === 'pendentes' ? 'Use o campo acima para anotar algo rapidamente.' : undefined}
         />
       )}

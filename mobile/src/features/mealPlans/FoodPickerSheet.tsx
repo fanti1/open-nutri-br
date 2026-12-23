@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { formatTacoValue, searchTaco, type TacoFood } from '../../domain/foods';
-import { parseDecimal } from '../../domain/forms/parseForm';
 import { nutrientAmount } from '../../domain/nutrition';
 import { formatNumber } from '../../lib/format';
+import { parseGrams } from './planTotals';
 import { useTheme } from '../../theme/ThemeProvider';
 import { AppText } from '../../ui/AppText';
 import { Button } from '../../ui/Button';
@@ -11,18 +11,14 @@ import { ChipGroup } from '../../ui/Chips';
 import { Sheet } from '../../ui/Sheet';
 import { TextField } from '../../ui/TextField';
 
+/** Alimentos desenhados de uma vez; a busca encontra o resto. */
+const MAX_SHOWN = 30;
 const QUICK_GRAMS = ['50', '100', '150', '200'];
 
 export interface PickedPortion {
   food: TacoFood;
   grams: number;
   household: string | null;
-}
-
-/** Converte "150", "150,5" → número; vazio ou inválido → null. */
-export function parseGrams(text: string): number | null {
-  const value = parseDecimal(text);
-  return value !== null && value > 0 && value <= 5000 ? value : null;
 }
 
 /**
@@ -58,7 +54,8 @@ export function FoodPickerSheet({
     }
   }
 
-  const results = useMemo(() => (search.trim().length >= 2 ? searchTaco(search).slice(0, 30) : []), [search]);
+  const matches = useMemo(() => (search.trim().length >= 2 ? searchTaco(search) : []), [search]);
+  const results = matches.slice(0, MAX_SHOWN);
   const parsedGrams = parseGrams(grams);
   const kcal = food && parsedGrams ? nutrientAmount(food.energy_kcal, parsedGrams) : null;
 
@@ -70,7 +67,7 @@ export function FoodPickerSheet({
             {food.group} · por 100 g: {formatTacoValue(food.energy_kcal)} kcal · P {formatTacoValue(food.protein_g)} g · C{' '}
             {formatTacoValue(food.carbohydrate_g)} g · L {formatTacoValue(food.lipid_g)} g
           </AppText>
-          <TextField label="Quantidade" value={grams} onChangeText={setGrams} keyboardType="decimal-pad" unit="g" autoFocus selectTextOnFocus error={grams && !parsedGrams ? 'Informe a quantidade em gramas.' : null} />
+          <TextField label="Quantidade" value={grams} onChangeText={setGrams} keyboardType="decimal-pad" unit="g" autoFocus selectTextOnFocus error={grams && !parsedGrams ? 'Informe de 1 a 5.000 g.' : null} />
           <ChipGroup options={QUICK_GRAMS.map((g) => ({ value: g, label: `${g} g` }))} value={QUICK_GRAMS.includes(grams) ? grams : null} onChange={setGrams} />
           <TextField label="Medida caseira (opcional)" value={household} onChangeText={setHousehold} placeholder="Ex.: 4 colheres de sopa" />
           <AppText variant="bodyStrong" tone="primary">
@@ -115,6 +112,11 @@ export function FoodPickerSheet({
                   </AppText>
                 </Pressable>
               ))}
+              {matches.length > MAX_SHOWN && (
+                <AppText variant="caption" tone="muted" align="center" style={{ padding: 12 }}>
+                  Mostrando {MAX_SHOWN} de {matches.length}. Digite mais uma palavra para encontrar os outros.
+                </AppText>
+              )}
             </View>
           )}
         </View>

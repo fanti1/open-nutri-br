@@ -1,5 +1,5 @@
 import { formatNumber } from '../lib/format';
-import { normalizeSearch } from './catalog';
+import { normalizeSearch } from '../lib/text';
 
 /**
  * Tabela Brasileira de Composição de Alimentos (TACO, 4ª edição, NEPA-UNICAMP,

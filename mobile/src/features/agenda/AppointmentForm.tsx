@@ -25,11 +25,16 @@ const REMINDERS = [
   { value: '1440', label: '1 dia antes' },
 ] as const;
 
+function automaticTitle(patientName: string): string {
+  return `Atendimento — ${patientName}`;
+}
+
 export function AppointmentForm({ initial, submitLabel, onSubmit }: AppointmentFormProps) {
-  const [title, setTitle] = useState(initial?.title ?? '');
+  // Título automático não é texto do usuário: fica vazio aqui, para acompanhar a troca de paciente.
+  const [title, setTitle] = useState(initial?.patient_name && initial.title === automaticTitle(initial.patient_name) ? '' : (initial?.title ?? ''));
   const [startsAt, setStartsAt] = useState<Date | null>(initial?.starts_at ? new Date(initial.starts_at) : null);
   const [duration, setDuration] = useState(String(initial?.duration_minutes ?? 60));
-  const [reminder, setReminder] = useState(initial?.reminder_minutes != null ? String(initial.reminder_minutes) : initial ? 'none' : '60');
+  const [reminder, setReminder] = useState(initial?.reminder_minutes === undefined ? '60' : initial.reminder_minutes === null ? 'none' : String(initial.reminder_minutes));
   const [location, setLocation] = useState(initial?.location ?? '');
   const [notes, setNotes] = useState(initial?.notes ?? '');
   const [patient, setPatient] = useState<{ id: string; name: string } | null>(
@@ -39,7 +44,7 @@ export function AppointmentForm({ initial, submitLabel, onSubmit }: AppointmentF
   const [saving, setSaving] = useState(false);
   const [touched, setTouched] = useState(false);
 
-  const effectiveTitle = title.trim() || (patient ? `Atendimento — ${patient.name}` : '');
+  const effectiveTitle = title.trim() || (patient ? automaticTitle(patient.name) : '');
 
   const submit = async () => {
     setTouched(true);
@@ -78,7 +83,7 @@ export function AppointmentForm({ initial, submitLabel, onSubmit }: AppointmentF
         label={patient ? 'Título (opcional)' : 'Título *'}
         value={title}
         onChangeText={setTitle}
-        placeholder={patient ? `Atendimento — ${patient.name}` : 'Ex.: Retorno, reunião, visita domiciliar'}
+        placeholder={patient ? automaticTitle(patient.name) : 'Ex.: Retorno, reunião, visita domiciliar'}
         error={touched && !effectiveTitle ? 'Informe um título ou selecione um paciente.' : null}
       />
       <DateTimeField label="Data e hora *" value={startsAt} onChange={setStartsAt} mode="datetime" />
@@ -112,7 +117,7 @@ export function AppointmentForm({ initial, submitLabel, onSubmit }: AppointmentF
 
       <Button label={submitLabel} onPress={submit} loading={saving} fullWidth />
 
-      <PatientPicker visible={pickerOpen} onClose={() => setPickerOpen(false)} onSelect={(p: Patient | null) => setPatient(p ? { id: p.id, name: p.name } : null)} />
+      <PatientPicker visible={pickerOpen} onClose={() => setPickerOpen(false)} noneSubtitle="Compromisso pessoal" onSelect={(p: Patient | null) => setPatient(p ? { id: p.id, name: p.name } : null)} />
     </View>
   );
 }

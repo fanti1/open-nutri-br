@@ -21,8 +21,11 @@ interface TaskFormProps {
 
 function initialReminder(initial?: Partial<TaskInput>): ReminderChoice {
   if (!initial?.remind_at) return 'none';
-  if (initial.due_at === initial.remind_at) return 'at_due';
-  return 'custom';
+  if (!initial.due_at) return 'custom';
+  // "1 h antes" continua sendo "1 h antes" ao editar: mudando o prazo, o lembrete vai junto.
+  const minutesBefore = (new Date(initial.due_at).getTime() - new Date(initial.remind_at).getTime()) / 60_000;
+  if (minutesBefore === 0) return 'at_due';
+  return minutesBefore === 60 || minutesBefore === 1440 ? (String(minutesBefore) as ReminderChoice) : 'custom';
 }
 
 export function TaskForm({ initial, submitLabel, onSubmit }: TaskFormProps) {
@@ -45,9 +48,11 @@ export function TaskForm({ initial, submitLabel, onSubmit }: TaskFormProps) {
     return reminder === 'at_due' ? dueAt : new Date(dueAt.getTime() - Number(reminder) * 60_000);
   };
 
+  const missingReminderTime = reminder === 'custom' && !customReminder;
+
   const submit = async () => {
     setTouched(true);
-    if (!title.trim()) return;
+    if (!title.trim() || missingReminderTime) return;
     setSaving(true);
     try {
       await onSubmit({
@@ -87,6 +92,11 @@ export function TaskForm({ initial, submitLabel, onSubmit }: TaskFormProps) {
         <ChipGroup options={reminderOptions} value={reminderOptions.some((o) => o.value === reminder) ? reminder : 'none'} onChange={setReminder} />
       </View>
       {reminder === 'custom' && <DateTimeField label="Lembrar em" value={customReminder} onChange={setCustomReminder} mode="datetime" />}
+      {touched && missingReminderTime && (
+        <AppText variant="small" tone="danger">
+          Escolha o dia e a hora do lembrete.
+        </AppText>
+      )}
 
       <View style={{ gap: 6 }}>
         <AppText variant="caption" tone="muted">
@@ -102,7 +112,7 @@ export function TaskForm({ initial, submitLabel, onSubmit }: TaskFormProps) {
       <TextField label="Detalhes" value={notes} onChangeText={setNotes} multiline />
       <Button label={submitLabel} onPress={submit} loading={saving} fullWidth />
 
-      <PatientPicker visible={pickerOpen} onClose={() => setPickerOpen(false)} onSelect={(p: Patient | null) => setPatient(p ? { id: p.id, name: p.name } : null)} />
+      <PatientPicker visible={pickerOpen} onClose={() => setPickerOpen(false)} noneSubtitle="Tarefa sem vínculo" onSelect={(p: Patient | null) => setPatient(p ? { id: p.id, name: p.name } : null)} />
     </View>
   );
 }

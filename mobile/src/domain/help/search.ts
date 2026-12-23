@@ -1,6 +1,7 @@
 import type { HelpArticle, HelpBlock } from '../../../scripts/lib/help';
 import rawArticles from '../../data/help.json';
-import { CATALOG, normalizeSearch, type CatalogEntry } from '../catalog';
+import { normalizeSearch } from '../../lib/text';
+import { CATALOG, type CatalogEntry } from '../catalog';
 
 // Gerado por scripts/build-help.mjs a partir de docs/guia/*.md (um teste confere que está atualizado).
 export const HELP_ARTICLES = rawArticles as HelpArticle[];

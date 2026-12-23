@@ -2,6 +2,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { Directory, File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
+import { AttachmentTooLargeError, MAX_ATTACHMENT_BYTES } from '../../data/repositories/attachments';
 
 export interface PickedFile {
   name: string;
@@ -15,13 +16,36 @@ function stripDataUrl(value: string): string {
   return value.startsWith('data:') && comma >= 0 ? value.slice(comma + 1) : value;
 }
 
+/** O seletor deixa uma cópia do arquivo (exame, backup) no cache do app: depois de lida, ela é apagada. */
+function discardCopy(uri: string): void {
+  if (Platform.OS === 'web') return;
+  try {
+    new File(uri).delete();
+  } catch {
+    // O sistema também limpa o cache; não vale interromper por isso.
+  }
+}
+
+async function readCopy(uri: string, read: (file: File) => Promise<string>): Promise<string> {
+  try {
+    return await read(new File(uri));
+  } finally {
+    discardCopy(uri);
+  }
+}
+
 /** Seleciona um arquivo do aparelho/computador (exame, foto, PDF) e devolve o conteúdo em base64. */
 export async function pickFile(): Promise<PickedFile | null> {
   const result = await DocumentPicker.getDocumentAsync({ copyToCacheDirectory: true, base64: true, multiple: false });
   if (result.canceled || !result.assets?.[0]) return null;
 
   const asset = result.assets[0];
-  const base64 = Platform.OS === 'web' ? stripDataUrl(asset.base64 ?? asset.uri) : await new File(asset.uri).base64();
+  // Antes de ler: um vídeo grande inteiro na memória derrubaria o app.
+  if (asset.size && asset.size > MAX_ATTACHMENT_BYTES) {
+    discardCopy(asset.uri);
+    throw new AttachmentTooLargeError('Arquivo maior que 10 MB.');
+  }
+  const base64 = Platform.OS === 'web' ? stripDataUrl(asset.base64 ?? asset.uri) : await readCopy(asset.uri, (file) => file.base64());
 
   return {
     name: asset.name,
@@ -38,7 +62,7 @@ export async function pickTextFile(): Promise<string | null> {
 
   const asset = result.assets[0];
   if (Platform.OS === 'web') return asset.file ? asset.file.text() : fetch(asset.uri).then((r) => r.text());
-  return new File(asset.uri).text();
+  return readCopy(asset.uri, (file) => file.text());
 }
 
 function downloadOnWeb(blob: Blob, name: string): void {

@@ -19,11 +19,33 @@ Use só as seções Adicionado, Alterado, Corrigido, Removido e Segurança, e it
 - Índice de conicidade: cortes do estudo nacional de 2025 (1,344 em homens e 1,285 em mulheres), no lugar dos de uma amostra de Salvador.
 - Holliday-Segar: só para crianças e adolescentes, como na diretriz; para adultos, use Ingestão de líquidos (25 a 30 mL/kg/dia na hidratação venosa de manutenção).
 - PG-SGA SF: cada box explica se os pontos se somam ou se vale só o maior.
+- Compromisso novo já vem com lembrete de 1 hora antes, e agendar para hoje propõe a próxima hora cheia.
+- "Calcular com estas medidas" usa as medidas e a idade do atendimento aberto.
+- Busca de pacientes sem diferenciar acentos, e lista em ordem alfabética do português.
+- Tabela Nutricional: "Mostrar mais" para ver todos os alimentos de um grupo.
 
 ### Corrigido
 - Classificação de Gómez: 90%, 75% e 60% exatos seguem o artigo original (1º, 2º e 3º grau); antes saíam um grau mais leves.
 - % de perda de peso: grave só acima do corte de cada período; em mais de 6 meses, grave é mais de 20%.
 - PG-SGA SF: o box 1 aceita até 5 pontos e o box 4 até 3, como no formulário oficial.
+- Calculadora: trocar de paciente não mantém mais as medidas do paciente anterior.
+- Calculadora: mudar o perfil depois de salvar permite salvar o novo resultado.
+- Cores: "Desnutrido" (MNA-SF) em vermelho e "Baixa estatura para idade" em amarelo; antes apareciam como neutros.
+- Atendimento: estatura digitada em metros é apontada, em vez de gravada como centímetros.
+- Data digitada pela metade não é mais confirmada como o dia de hoje.
+- Compromisso: trocar o paciente troca também o nome no título automático.
+- Lembretes: o app avisa quando um lembrete não pôde ser agendado, e restaurar um backup não os duplica.
+- Tarefas: mudar o prazo leva junto o lembrete de 1 hora ou 1 dia antes.
+- Plano alimentar: o PDF sai com o que acabou de ser digitado, e "1.500" g é mil e quinhentos.
+- Início e Agenda se atualizam com o passar das horas, sem reabrir o app.
+- Dois toques rápidos não criam mais dois registros, e uma falha ao gravar é avisada.
+
+### Segurança
+- O bloqueio com PIN cobre também os painéis abertos, como a lista de pacientes.
+- O PIN certo é aceito depois da espera, mesmo que se tenha tocado no teclado durante ela.
+- Trocar o PIN mantém a escolha sobre a digital, e a tela Segurança também espera depois de erros seguidos.
+- O backup automático do Android foi desligado: os dados saem do aparelho só quando você pede.
+- PDFs e cópias de arquivos escolhidos não se acumulam no cache do aparelho.
 
 ## [1.0.0] - 2026-11-19
 

@@ -14,6 +14,7 @@ import { ConsultationsSection } from '../../src/features/patients/sections/Consu
 import { FilesSection } from '../../src/features/patients/sections/FilesSection';
 import { SummarySection } from '../../src/features/patients/sections/SummarySection';
 import { formatAge, formatDate } from '../../src/lib/format';
+import { useGoBack } from '../../src/lib/useGoBack';
 import { useTheme } from '../../src/theme/ThemeProvider';
 import { Button } from '../../src/ui/Button';
 import { Card } from '../../src/ui/Card';
@@ -33,6 +34,7 @@ type Tab = 'resumo' | 'atendimentos' | 'dieta' | 'calculos' | 'arquivos';
 export default function PatientRecordScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const goBack = useGoBack();
   const { colors } = useTheme();
   const { patients, consultations, calculations } = useData();
   const { data: patient, loading } = usePatient(id);
@@ -73,14 +75,14 @@ export default function PatientRecordScreen() {
     setMenuOpen(false);
     const ok = await confirm(
       'Excluir paciente',
-      `A ficha de ${patient.name} será apagada com todos os atendimentos, cálculos e arquivos. Esta ação não pode ser desfeita.`,
+      `A ficha de ${patient.name} será apagada com todos os atendimentos, cálculos, planos alimentares e arquivos. Os compromissos e as tarefas continuam na agenda, sem o vínculo. Esta ação não pode ser desfeita.`,
       'Excluir',
       true,
     );
     if (!ok) return;
     await patients.remove(patient.id);
     toast.success('Ficha excluída');
-    router.back();
+    goBack();
   };
 
   return (

@@ -426,7 +426,7 @@
       },
       {
         "type": "p",
-        "text": "Na aba **Agenda**, escolha o dia e toque em **Agendar**. Informe título, data, hora, local e, se quiser, o paciente e um lembrete."
+        "text": "Na aba **Agenda**, escolha o dia e toque em **Agendar**. Informe título, data, hora, local e, se quiser, o paciente. O lembrete vem marcado para 1 hora antes; mude ou escolha **Sem lembrete**."
       },
       {
         "type": "p",
@@ -438,7 +438,7 @@
       },
       {
         "type": "p",
-        "text": "Os lembretes são notificações do próprio aparelho, sem internet. Na primeira vez, o sistema pede permissão para mostrar notificações; sem ela, os lembretes não aparecem."
+        "text": "Os lembretes são notificações do próprio aparelho, sem internet. Na primeira vez, o sistema pede permissão para mostrar notificações; sem ela, os lembretes não aparecem, e o app avisa ao salvar."
       },
       {
         "type": "p",

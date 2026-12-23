@@ -25,6 +25,12 @@ describe('versão do app', () => {
   });
 });
 
+describe('privacidade no Android', () => {
+  it('o backup automático do sistema fica desligado: dados de pacientes só saem quando o profissional pede', () => {
+    expect(appConfig.expo.android.allowBackup).toBe(false);
+  });
+});
+
 describe('parseChangelog', () => {
   const sample = [
     '# Novidades',

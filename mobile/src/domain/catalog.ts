@@ -3,6 +3,7 @@ import rawCatalog from '../data/catalog.json';
 import type { AreaColor } from '../theme/tokens';
 import type { LifeStage } from './calculators/types';
 import type { MethodAudit } from './methodAudit';
+import { normalizeSearch } from '../lib/text';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -59,10 +60,6 @@ export function categoriesOf(entries: CatalogEntry[]): { category: string; label
   const groups = new Map<string, CatalogEntry[]>();
   for (const entry of entries) groups.set(entry.category, [...(groups.get(entry.category) ?? []), entry]);
   return [...groups.entries()].map(([category, list]) => ({ category, label: CATEGORY_LABELS[category] ?? category, entries: list }));
-}
-
-export function normalizeSearch(text: string): string {
-  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
 /** Texto de busca de cada calculadora, normalizado uma vez só — a busca roda a cada tecla. */
@@ -148,6 +145,10 @@ const EXPLICIT_TONES: Record<string, ResultTone> = {
   adiposidade_central_saudavel: 'success',
   adiposidade_central_aumentada: 'warning',
   adiposidade_central_alta: 'danger',
+  desnutrido: 'danger',
+  baixa_estatura_para_idade: 'warning',
+  risco_cardiovascular_elevado: 'danger',
+  // Índice de conicidade v1: cálculos já salvos continuam com esta classificação.
   risco_coronariano_elevado: 'danger',
   equacao_2003b: 'info',
   equacao_2010_idoso_com_obesidade: 'info',

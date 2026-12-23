@@ -1,9 +1,9 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { useData } from '../src/data/DataProvider';
 import { useSettings } from '../src/data/hooks';
 import type { Profile } from '../src/data/models';
+import { useGoBack } from '../src/lib/useGoBack';
 import { Button } from '../src/ui/Button';
 import { Screen } from '../src/ui/Screen';
 import { TextField } from '../src/ui/TextField';
@@ -15,7 +15,7 @@ export default function ProfileScreen() {
 }
 
 function ProfileForm({ initial }: { initial: Profile }) {
-  const router = useRouter();
+  const goBack = useGoBack();
   const { settings } = useData();
   const [profile, setProfile] = useState(initial);
   const set = (key: keyof Profile) => (value: string) => setProfile((current) => ({ ...current, [key]: value }));
@@ -36,9 +36,14 @@ function ProfileForm({ initial }: { initial: Profile }) {
         label="Salvar"
         fullWidth
         onPress={async () => {
-          await settings.set('profile', { ...profile, crn_state: profile.crn_state.trim().toUpperCase() });
+          await settings.set('profile', {
+            name: profile.name.trim(),
+            crn_number: profile.crn_number.trim(),
+            crn_state: profile.crn_state.trim().toUpperCase(),
+            specialty: profile.specialty.trim(),
+          });
           toast.success('Perfil atualizado');
-          router.back();
+          goBack();
         }}
       />
     </View>

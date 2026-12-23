@@ -20,9 +20,11 @@ interface PatientPickerProps {
   onClose: () => void;
   onSelect: (patient: Patient | null) => void;
   allowNone?: boolean;
+  /** Explica a opção "Sem paciente" no contexto da tela. */
+  noneSubtitle?: string;
 }
 
-export function PatientPicker({ visible, onClose, onSelect, allowNone = true }: PatientPickerProps) {
+export function PatientPicker({ visible, onClose, onSelect, allowNone = true, noneSubtitle = 'Cálculo avulso' }: PatientPickerProps) {
   const { patients } = useData();
   const [search, setSearch] = useState('');
   const query = useDeferredValue(search);
@@ -40,7 +42,7 @@ export function PatientPicker({ visible, onClose, onSelect, allowNone = true }: 
       <View style={{ gap: 8 }}>
         <TextField value={search} onChangeText={setSearch} placeholder="Buscar pelo nome" icon="search" clearable />
         {allowNone && (
-          <ListItem title="Sem paciente" subtitle="Cálculo avulso" left={<NoneIcon />} onPress={() => choose(null)} divider />
+          <ListItem title="Sem paciente" subtitle={noneSubtitle} left={<NoneIcon />} onPress={() => choose(null)} divider />
         )}
         {shown?.map((patient) => (
           <ListItem

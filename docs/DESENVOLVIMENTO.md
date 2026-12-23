@@ -15,7 +15,7 @@ npm run android         # ou: npm run ios (exige Mac) / npm run web
 Verificações (rode antes de enviar mudanças):
 
 ```
-npm test                # 741 testes: as 55 calculadoras contra os vetores compartilhados (direto e pelo
+npm test                # cerca de 840 testes: as 55 calculadoras contra os vetores compartilhados (direto e pelo
                         # formulário), auditoria e exemplos publicados, curvas OMS, TACO, SQLite real,
                         # backup e criptografia, bloqueio, ajuda, relato de problemas, versão e licenças
 npx tsc --noEmit        # tipos
@@ -28,7 +28,7 @@ npm run lint            # ESLint (expo lint)
 npm run test:e2e        # gera o build web de produção, sobe um servidor local e roda os testes
 ```
 
-São cerca de 200 testes em `e2e/web/specs/`, com [Playwright](https://playwright.dev). Eles usam o Edge (Windows) ou o Chrome instalado, sem janela e sem baixar navegador; para escolher, use `E2E_BROWSER=chrome`. Cobrem:
+São cerca de 220 testes em `e2e/web/specs/`, com [Playwright](https://playwright.dev). Eles usam o Edge (Windows) ou o Chrome instalado, sem janela e sem baixar navegador; para escolher, use `E2E_BROWSER=chrome`. Cobrem:
 
 - primeiro acesso;
 - **as 55 calculadoras**, com o exemplo publicado de cada uma digitado na tela e o resultado e a classificação conferidos;
@@ -39,6 +39,7 @@ São cerca de 200 testes em `e2e/web/specs/`, com [Playwright](https://playwrigh
 - backup com e sem senha, e restauração;
 - bloqueio com PIN;
 - perfil, aparência, ajuda, relato de problemas, Sobre, Novidades e Licenças;
+- situações comuns fora do caminho feliz, vindas da ADR 0017 (trocar de paciente, bloqueio com painel aberto, app aberto por horas, toque duplo);
 - toda tela do app aberta nos temas claro e escuro (a lista sai da pasta `app/`: tela nova entra sozinha).
 
 Todo teste falha se o app fizer uma requisição para fora, tiver um erro de JavaScript ou registrar erro no console. Os dados de exemplo vêm de `e2e/web/demo-backup.json` (fictícios), restaurado pela própria tela de Backup.

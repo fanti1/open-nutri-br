@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '../theme/ThemeProvider';
 import { AppText } from './AppText';
+import { usePressAction } from './usePressAction';
 
 interface ListItemProps {
   title: string;
@@ -19,13 +20,14 @@ interface ListItemProps {
 
 export function ListItem({ title, subtitle, left, right, onPress, chevron = !!onPress, divider, danger, external }: ListItemProps) {
   const { colors } = useTheme();
+  const press = usePressAction(onPress);
 
   return (
     <Pressable
       accessibilityRole={onPress ? (external ? 'link' : 'button') : undefined}
       accessibilityLabel={subtitle ? `${title}. ${subtitle}` : title}
       accessibilityHint={external ? 'Abre no navegador' : undefined}
-      onPress={onPress}
+      onPress={press}
       disabled={!onPress}
       style={({ pressed }) => [
         styles.row,

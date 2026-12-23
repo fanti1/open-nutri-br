@@ -8,11 +8,12 @@ import type { MealPlanItem } from '../../src/data/models';
 import { useLiveQuery } from '../../src/data/useLiveQuery';
 import { macroDistribution, proteinPerKg, TRACKED_NUTRIENTS } from '../../src/domain/nutrition';
 import { exportPdf } from '../../src/features/files/printService';
-import { FoodPickerSheet, parseGrams } from '../../src/features/mealPlans/FoodPickerSheet';
+import { FoodPickerSheet } from '../../src/features/mealPlans/FoodPickerSheet';
 import { buildMealPlanHtml } from '../../src/features/mealPlans/mealPlanReport';
-import { itemKcal, itemsByMeal, parseKcal, planTotals } from '../../src/features/mealPlans/planTotals';
+import { itemKcal, itemsByMeal, parseGrams, parseKcal, planTotals } from '../../src/features/mealPlans/planTotals';
 import { formatDate, formatNumber } from '../../src/lib/format';
 import { useDebouncedCallback } from '../../src/lib/useDebouncedCallback';
+import { useGoBack } from '../../src/lib/useGoBack';
 import { useTheme } from '../../src/theme/ThemeProvider';
 import { AppText } from '../../src/ui/AppText';
 import { Button } from '../../src/ui/Button';
@@ -32,6 +33,7 @@ import { toast } from '../../src/ui/Toast';
 export default function MealPlanScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const goBack = useGoBack();
   const { colors } = useTheme();
   const { mealPlans, consultations, calculations } = useData();
   const { data: settings } = useSettings();
@@ -71,7 +73,7 @@ export default function MealPlanScreen() {
   // Lida aqui, com `?.`: o React Compiler transforma `pickerMeal.key` usado dentro de um
   // callback em dependência lida durante a renderização, e com o painel fechado (null) a tela quebrava.
   const pickerMealKey = pickerMeal?.key;
-  const target = targetDraft ??(plan.target_kcal ? String(plan.target_kcal).replace('.', ',') : '');
+  const target = targetDraft ?? (plan.target_kcal ? String(plan.target_kcal).replace('.', ',') : '');
   const notes = notesDraft ?? plan.notes ?? '';
   const totals = planTotals(items);
   const split = macroDistribution(totals.values);
@@ -95,11 +97,15 @@ export default function MealPlanScreen() {
 
   const exportPlan = async () => {
     setMenuOpen(false);
-    await exportPdf(buildMealPlanHtml({ plan, items, patientName: plan.patient_name, profile: settings!.profile }));
+    // O que está na tela, inclusive o que acabou de ser digitado e ainda não foi gravado.
+    const current = { ...plan, target_kcal: parseKcal(target), notes: notes.trim() || null };
+    await exportPdf(buildMealPlanHtml({ plan: current, items, patientName: plan.patient_name, profile: settings!.profile }));
   };
 
   const duplicate = async () => {
     setMenuOpen(false);
+    targetSave.flush();
+    notesSave.flush();
     const copyId = await mealPlans.duplicate(plan.id, `${plan.title} (cópia)`);
     toast.success('Plano duplicado');
     router.replace(`/plano/${copyId}`);
@@ -110,7 +116,7 @@ export default function MealPlanScreen() {
     if (!(await confirm('Excluir', `“${plan.title}” será apagado com todos os alimentos.`, 'Excluir', true))) return;
     await mealPlans.remove(plan.id);
     toast.success('Excluído');
-    router.back();
+    goBack();
   };
 
   return (
@@ -179,6 +185,7 @@ export default function MealPlanScreen() {
           keyboardType="decimal-pad"
           unit="kcal"
           placeholder="Opcional"
+          error={target.trim() && parseKcal(target) === null ? 'Informe de 1 a 10.000 kcal.' : null}
         />
         {context?.savedKcal ? (
           <Button

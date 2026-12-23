@@ -13,6 +13,7 @@ import { CalculatorGroup } from '../../src/features/calculators/CalculatorRow';
 import { PatientRow } from '../../src/features/patients/PatientRow';
 import { TaskRow } from '../../src/features/tasks/TaskRow';
 import { addDays, formatTime, formatWeekday, startOfDay } from '../../src/lib/format';
+import { useNow } from '../../src/lib/useNow';
 import { useTheme } from '../../src/theme/ThemeProvider';
 import { elevation } from '../../src/theme/tokens';
 import { AppText } from '../../src/ui/AppText';
@@ -25,8 +26,8 @@ import { Section } from '../../src/ui/Section';
 
 const DEFAULT_CALCULATORS = ['imc', 'mifflin-st-jeor', 'nrs-2002', 'oms-imc-idade-5-19'];
 
-function greeting(): string {
-  const hour = new Date().getHours();
+function greeting(now: Date): string {
+  const hour = now.getHours();
   return hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
 }
 
@@ -43,18 +44,19 @@ export default function HomeScreen() {
   const { data: favoriteSlugs = [] } = useFavorites();
   const openPatient = (id: string) => router.push(`/paciente/${id}`);
 
-  const today = startOfDay(new Date());
+  const now = useNow();
+  const today = startOfDay(now);
   const { data: dashboard } = useLiveQuery(['patients', 'appointments', 'tasks', 'calculations'], async () => {
     const [todayAppointments, upcoming, openTasks, pendingTasks, recentPatients, mostUsed] = await Promise.all([
       appointments.listBetween(today.toISOString(), addDays(today, 1).toISOString()),
-      appointments.upcoming(new Date().toISOString(), 3),
+      appointments.upcoming(now.toISOString(), 3),
       tasks.countOpen(),
       tasks.list('pendentes'),
       patients.recent(3),
       calculations.mostUsedSlugs(5),
     ]);
     return { todayAppointments, upcoming, openTasks, pendingTasks: pendingTasks.slice(0, 3), recentPatients, mostUsed };
-  });
+  }, [now.getTime()]);
 
   const quickEntries = [...new Set([...favoriteSlugs, ...(dashboard?.mostUsed ?? []), ...DEFAULT_CALCULATORS])]
     .slice(0, 4)
@@ -62,7 +64,7 @@ export default function HomeScreen() {
     .filter((entry): entry is CatalogEntry => !!entry);
 
   const profileName = settings?.profile.name ?? '';
-  const firstName = profileName.split(' ')[0];
+  const firstName = profileName.trim().split(/\s+/)[0];
   const scheduledToday = dashboard?.todayAppointments.filter((a) => a.status === 'agendado') ?? [];
   const next = dashboard?.upcoming[0];
   const nextLabel = next ? `${formatTime(next.starts_at)} · ${next.patient_name ? `${next.title} com ${next.patient_name}` : next.title}` : null;
@@ -71,8 +73,8 @@ export default function HomeScreen() {
 
   return (
     <Screen
-      title={`${greeting()}${firstName ? `, ${firstName}` : ''}!`}
-      subtitle={formatWeekday(new Date())}
+      title={`${greeting(now)}${firstName ? `, ${firstName}` : ''}!`}
+      subtitle={formatWeekday(now)}
       hero={{ overlap: 64 }}
       right={
         <Pressable accessibilityRole="button" accessibilityLabel="Perfil profissional" onPress={() => router.push('/perfil')} hitSlop={8}>

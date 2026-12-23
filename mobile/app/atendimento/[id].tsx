@@ -4,25 +4,34 @@ import { useData } from '../../src/data/DataProvider';
 import { usePatient } from '../../src/data/hooks';
 import { useLiveQuery } from '../../src/data/useLiveQuery';
 import { ConsultationForm } from '../../src/features/consultations/ConsultationForm';
+import { useGoBack } from '../../src/lib/useGoBack';
 import { Button } from '../../src/ui/Button';
 import { confirm } from '../../src/ui/dialogs';
+import { EmptyState } from '../../src/ui/EmptyState';
 import { Screen } from '../../src/ui/Screen';
 import { toast } from '../../src/ui/Toast';
 
 export default function ConsultationScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const goBack = useGoBack();
   const { consultations } = useData();
-  const { data: consultation } = useLiveQuery(['consultations'], () => consultations.get(id), [id]);
+  const { data: consultation, loading } = useLiveQuery(['consultations'], () => consultations.get(id), [id]);
   const { data: patient } = usePatient(consultation?.patient_id);
 
-  if (!consultation) return <Screen back title="Atendimento" />;
+  if (!consultation) {
+    return (
+      <Screen back title="Atendimento">
+        {!loading && <EmptyState icon="document-text-outline" title="Atendimento não encontrado" />}
+      </Screen>
+    );
+  }
 
   const remove = async () => {
     if (!(await confirm('Excluir atendimento', 'O registro e as medidas deste atendimento serão apagados.', 'Excluir', true))) return;
     await consultations.remove(consultation.id);
     toast.success('Atendimento excluído');
-    router.back();
+    goBack();
   };
 
   return (
